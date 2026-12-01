@@ -6340,10 +6340,44 @@
     },
     "2026-12-01": {
       "date": "2026-12-01",
-      "cursor": 0,
+      "cursor": 6,
       "sweeps": 0,
-      "symbols": {},
-      "counts": {},
+      "symbols": {
+        "360ONE": {
+          "checked_at": "2026-12-01T09:20:12.838110+05:30",
+          "status": "chain_received"
+        },
+        "ABB": {
+          "checked_at": "2026-12-01T09:20:16.299017+05:30",
+          "status": "chain_received"
+        },
+        "ABCAPITAL": {
+          "checked_at": "2026-12-01T09:20:19.812718+05:30",
+          "status": "chain_received"
+        },
+        "ACUTAAS": {
+          "checked_at": "2026-12-01T09:20:23.324115+05:30",
+          "status": "chain_received"
+        },
+        "ADANIENSOL": {
+          "checked_at": "2026-12-01T09:20:25.643459+05:30",
+          "status": "chain_received"
+        },
+        "ADANIENT": {
+          "checked_at": "2026-12-01T09:20:29.161630+05:30",
+          "status": "chain_received"
+        }
+      },
+      "counts": {
+        "chains_received": 6,
+        "stale_option_or_missing_quote": 10,
+        "non_atm_excluded": 31,
+        "insufficient_peer_iv": 2,
+        "sell_direction_excluded": 4,
+        "liquidity": 1,
+        "gap_below_threshold": 2,
+        "no_liquid_contracts": 1
+      },
       "last_error": null,
       "universe_count": 218,
       "filter_policy": "BUY_ATM_ACTIVITY_V7",
@@ -6367,7 +6401,10 @@
         "max_spread_pct": 1.0,
         "max_trade_age_s": 40.0,
         "min_depth_lots": 1.0
-      }
+      },
+      "sweep_started": "2026-12-01T09:20:12.542347+05:30",
+      "recorded_events": 5,
+      "observed_rows": 43
     }
   },
   "watches": [
