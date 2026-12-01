@@ -7261,6 +7261,37 @@
       "last_sweep_finished": "2026-12-01T15:15:24.507709+05:30",
       "last_sweep_seconds": 1010,
       "reported": true
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "cursor": 0,
+      "sweeps": 0,
+      "symbols": {},
+      "counts": {},
+      "last_error": null,
+      "universe_count": 218,
+      "filter_policy": "BUY_ATM_ACTIVITY_V7",
+      "filter_settings": {
+        "rule": "R+IV",
+        "min_volume_oi_ratio": 3.0,
+        "max_option_iv_pct": 30.0,
+        "entry_before_ist": "15:00",
+        "first_qualifying_contract_signal_per_day": true,
+        "target_definition": "fixed_model_value_at_entry",
+        "separate_study_target_pct_from_ask": 5.0
+      },
+      "v5_comparison_settings": {
+        "gap_min_pct": 5.0,
+        "gap_max_exclusive_pct": 7.0,
+        "min_ask_upside_pct": 5.0,
+        "min_abs_delta": 0.5,
+        "max_iv_pct": 28.0,
+        "min_oi_lots": 500.0,
+        "min_volume_lots": 100.0,
+        "max_spread_pct": 1.0,
+        "max_trade_age_s": 40.0,
+        "min_depth_lots": 1.0
+      }
     }
   },
   "watches": [
@@ -50576,6 +50607,11 @@
     {
       "id": "report-2026-12-01:7",
       "text": "WHY CONTRACTS WERE SKIPPED (checks, not unique contracts)\natm_shift_during_request: 21\nchains_received: 4635\nexisting_open_stock_watch: 42\ngap_below_threshold: 1980\ninsufficient_peer_iv: 2144\nliquidity: 123\nnew_alerts: 6\nnew_silent_records: 44\nno_liquid_contracts: 40\nnon_atm_excluded: 20384\nsell_direction_excluded: 2239\nstale_option_or_missing_quote: 18416\nstale_underlying: 26\n",
+      "sent": true
+    },
+    {
+      "id": "online-BUY_ATM_ACTIVITY_V7-2026-12-02:0",
+      "text": "S3 STOCK OPTIONS ONLINE | 2026-12-02 | ACTIVITY RESEARCH V7\nBUY-ONLY ATM: CE or PE, only when its premium must RISE to the target.\nUniverse: 218 NSE F&O stocks; expiry more than 5 calendar days away (automatic rollover). ATM \u00b12 supplies IV peers; only ATM can alert.\nMain alert filter (X = R + IV): R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day\nBroader research candidate gap: 5% to below 30%. Candidates failing X are recorded silently; R and V5 Q are comparison only.\nRules: T=tier OI (gap below 17%: any; 17-<30%: >= 2000 lots) | D=depth >= 3 lots on best bid AND ask | O=OI >= 500 lots | A=last trade <= 10 s old | V=volume/OI <= 3 | G=gamma >= 0.006 | E=|delta| >= 0.35 | I=IV <= 28% | P=gap 15% to below 17% AND depth >= 3 lots on best bid and ask | S=gap 5% to 8% AND alert before 15:00 IST | Q=5<=gap<7%; ask upside>=5%; |delta|>=0.50; IV<=28%; OI>=500 lots; volume>=100 lots; spread<=1%; trade age 0..40s; depth>=1 lot each | R=volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day | X=R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day\nR entries 09:20 to before 15:00 IST, Mon-Fri. Scanning and silent recording continue until 15:20 IST. Every ATM contract and available peer band scanned is logged for later filter checks. One active MAIN and one active SILENT record per stock. Daily report around 16:15 IST.\n",
       "sent": true
     }
   ]
