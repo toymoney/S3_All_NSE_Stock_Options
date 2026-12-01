@@ -90,7 +90,7 @@ try:
 except ValueError:
     raise ValueError("RULE_S_CUTOFF must look like 15:00")
 
-RULE_ORDER = "TDOAVGEIPSQR"
+RULE_ORDER = "TDOAVGEIPSQRX"
 
 QUALITY_SETTINGS = {
     "gap_min_pct": 5.0,
@@ -105,6 +105,8 @@ QUALITY_SETTINGS = {
     "min_depth_lots": 1.0,
 }
 
+RESEARCH_MAX_IV_PCT = 30.0
+
 RESEARCH_SETTINGS = {
     "min_volume_oi_ratio": 3.0,
     "entry_before_ist": "15:00",
@@ -113,7 +115,17 @@ RESEARCH_SETTINGS = {
     "separate_study_target_pct_from_ask": 5.0,
 }
 
-MAIN_RULES = os.getenv("MAIN_RULES", "R").strip().upper()
+RESEARCH_IV_SETTINGS = {
+    "rule": "R+IV",
+    "min_volume_oi_ratio": 3.0,
+    "max_option_iv_pct": RESEARCH_MAX_IV_PCT,
+    "entry_before_ist": "15:00",
+    "first_qualifying_contract_signal_per_day": True,
+    "target_definition": "fixed_model_value_at_entry",
+    "separate_study_target_pct_from_ask": 5.0,
+}
+
+MAIN_RULES = os.getenv("MAIN_RULES", "X").strip().upper()
 MAIN_ALSO_IF = os.getenv("MAIN_ALSO_IF", "").strip().upper()
 
 OBSERVE_ALL = (
@@ -153,7 +165,7 @@ if (
 ):
     raise ValueError(
         "Invalid MAIN_RULES or rule thresholds. "
-        "Letters must come from TDOAVGEIPSQR without repeats."
+        "Letters must come from TDOAVGEIPSQRX without repeats."
     )
 
 MAX_SPREAD = float(os.getenv("MAX_SPREAD", "0.05"))
@@ -418,6 +430,7 @@ RULE_TEXT = {
         f"{RULE_S_CUTOFF_MIN % 60:02d} IST"
     ),
     "R": "volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day",
+    "X": "R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day",
     "Q": (
         "5<=gap<7%; ask upside>=5%; |delta|>=0.50; "
         "IV<=28%; OI>=500 lots; volume>=100 lots; "
@@ -511,7 +524,27 @@ def research_failures(metrics):
     return [name for name, passed in checks.items() if not passed]
 
 
+def research_iv_failures(metrics):
+    """R plus option IV <= 30%. R itself is unchanged above."""
+    value = metrics.get("iv")
+    iv_ok = (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+        and 0 < value <= RESEARCH_MAX_IV_PCT
+    )
+    failures = research_failures(metrics)
+
+    if not iv_ok:
+        failures = failures + ["option_iv_up_to_30"]
+
+    return failures
+
+
 def active_filter_settings():
+    if MAIN_RULES == "X":
+        return dict(RESEARCH_IV_SETTINGS)
+
     return dict(RESEARCH_SETTINGS if MAIN_RULES == "R" else QUALITY_SETTINGS)
 
 
@@ -610,6 +643,7 @@ def evaluate_rules(metrics):
         ),
         "Q": not quality_failures(metrics),
         "R": not research_failures(metrics),
+        "X": not research_iv_failures(metrics),
     }
 
     return {k: flags[k] for k in RULE_ORDER}
@@ -772,7 +806,7 @@ def candidate(c, band, spot, t):
     )
     executable_gap = (fair - executable) / fair
 
-    if MAIN_RULES in ("Q", "R") and not MAIN_ALSO_IF:
+    if MAIN_RULES in ("Q", "R", "X") and not MAIN_ALSO_IF:
         executable_too_small = fair + 1e-10 < executable * 1.05
     else:
         executable_too_small = abs(executable_gap) < GAP
@@ -819,6 +853,7 @@ def candidate(c, band, spot, t):
         "quality_failures": quality_failures(metrics),
         "filter_settings": active_filter_settings(),
         "research_failures": research_failures(metrics),
+        "research_iv_failures": research_iv_failures(metrics),
         "entry_ask": executable,
         "fixed_5pct_target": round(executable * 1.05, 6),
         "spot": spot,
@@ -949,6 +984,7 @@ def snapshot_row(
                 "failed": value.get("rules_failed"),
                 "quality_failures": value.get("quality_failures"),
                 "research_failures": value.get("research_failures"),
+                "research_iv_failures": value.get("research_iv_failures"),
                 "metrics": value.get("metrics"),
                 "entry_ask": value.get("entry_ask"),
                 "fixed_5pct_target": value.get("fixed_5pct_target"),
@@ -969,6 +1005,7 @@ def snapshot_row(
         )
         row["quality_failures"] = quality_failures(metrics)
         row["research_failures"] = research_failures(metrics)
+        row["research_iv_failures"] = research_iv_failures(metrics)
         row["metrics"] = metrics
 
     return row
@@ -2854,11 +2891,11 @@ class Scanner:
                 "expiry more than 5 calendar days away "
                 "(automatic rollover). "
                 "ATM ±2 supplies IV peers; only ATM can alert.\n"
-                "R research alert filter: "
-                f'{RULE_TEXT["R"]}\n'
+                "Main alert filter (X = R + IV): "
+                f'{RULE_TEXT["X"]}\n'
                 "Broader research candidate gap: "
                 f"{GAP * 100:g}% to below {MAX_GAP * 100:g}%. "
-                "Candidates failing R are recorded silently; V5 Q is comparison only.\n"
+                "Candidates failing X are recorded silently; R and V5 Q are comparison only.\n"
                 f"{rule_legend()}\n"
                 "R entries 09:20 to before 15:00 IST, Mon-Fri. "
                 "Scanning and silent recording continue until 15:20 IST. "
@@ -2928,7 +2965,7 @@ def main():
                 f"{len(chain)} contracts in full chain; "
                 f"{band_count} IV-support contracts at ATM ±2.\n"
                 "New alerts: BUY-ONLY ATM CE or PE.\n"
-                f'R research filter: {RULE_TEXT["R"]}\n'
+                f'Main filter X (R + IV): {RULE_TEXT["X"]}\n'
                 "This verifies connectivity, not signal quality."
             ),
         )
