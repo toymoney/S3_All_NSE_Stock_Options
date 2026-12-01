@@ -6348,7 +6348,9 @@
       "universe_count": 218,
       "filter_policy": "BUY_ATM_ACTIVITY_V7",
       "filter_settings": {
+        "rule": "R+IV",
         "min_volume_oi_ratio": 3.0,
+        "max_option_iv_pct": 30.0,
         "entry_before_ist": "15:00",
         "first_qualifying_contract_signal_per_day": true,
         "target_definition": "fixed_model_value_at_entry",
@@ -43607,6 +43609,11 @@
     {
       "id": "online-BUY_ATM_ACTIVITY_V7-2026-12-01:0",
       "text": "S3 STOCK OPTIONS ONLINE | 2026-12-01 | ACTIVITY RESEARCH V7\nBUY-ONLY ATM: CE or PE, only when its premium must RISE to the target.\nUniverse: 218 NSE F&O stocks; expiry more than 5 calendar days away (automatic rollover). ATM \u00b12 supplies IV peers; only ATM can alert.\nR research alert filter: volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day\nBroader research candidate gap: 5% to below 30%. Candidates failing R are recorded silently; V5 Q is comparison only.\nRules: T=tier OI (gap below 17%: any; 17-<30%: >= 2000 lots) | D=depth >= 3 lots on best bid AND ask | O=OI >= 500 lots | A=last trade <= 10 s old | V=volume/OI <= 3 | G=gamma >= 0.006 | E=|delta| >= 0.35 | I=IV <= 28% | P=gap 15% to below 17% AND depth >= 3 lots on best bid and ask | S=gap 5% to 8% AND alert before 15:00 IST | Q=5<=gap<7%; ask upside>=5%; |delta|>=0.50; IV<=28%; OI>=500 lots; volume>=100 lots; spread<=1%; trade age 0..40s; depth>=1 lot each | R=volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day\nR entries 09:20 to before 15:00 IST, Mon-Fri. Scanning and silent recording continue until 15:20 IST. Every ATM contract and available peer band scanned is logged for later filter checks. One active MAIN and one active SILENT record per stock. Daily report around 16:15 IST.\n",
+      "sent": true
+    },
+    {
+      "id": "test-2026-12-01T07:50:08.334575+05:30:0",
+      "text": "S3 stock scanner connection OK. Discovered 218 stock-option underlyings.\nSample API check 360ONE: 44 contracts in full chain; 10 IV-support contracts at ATM \u00b12.\nNew alerts: BUY-ONLY ATM CE or PE.\nMain filter X (R + IV): R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day\nThis verifies connectivity, not signal quality.\n",
       "sent": true
     }
   ]
