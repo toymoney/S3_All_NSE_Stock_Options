@@ -74,8 +74,9 @@ jobs:
           SCANNER_MODE: ${{ inputs.mode || 'run' }}
           PYTHONUNBUFFERED: '1'
 
-          # R: volume/OI >=3, entry before 15:00, first qualifying contract/day.
-          MAIN_RULES: 'R'
+          # X = R + IV: volume/OI >=3, entry before 15:00, option IV <=30%,
+          # first qualifying contract/day. R and Q stay recorded for comparison.
+          MAIN_RULES: 'X'
 
           # Disable the alternative P alert route.
           MAIN_ALSO_IF: ''
