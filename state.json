@@ -43615,6 +43615,11 @@
       "id": "test-2026-12-01T07:50:08.334575+05:30:0",
       "text": "S3 stock scanner connection OK. Discovered 218 stock-option underlyings.\nSample API check 360ONE: 44 contracts in full chain; 10 IV-support contracts at ATM \u00b12.\nNew alerts: BUY-ONLY ATM CE or PE.\nMain filter X (R + IV): R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day\nThis verifies connectivity, not signal quality.\n",
       "sent": true
+    },
+    {
+      "id": "test-2026-12-01T07:57:22.727615+05:30:0",
+      "text": "S3 stock scanner connection OK. Discovered 218 stock-option underlyings.\nSample API check 360ONE: 44 contracts in full chain; 10 IV-support contracts at ATM \u00b12.\nNew alerts: BUY-ONLY ATM CE or PE.\nMain filter X (R + IV): R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day\nThis verifies connectivity, not signal quality.\n",
+      "sent": true
     }
   ]
 }
