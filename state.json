@@ -8188,7 +8188,7 @@
     },
     "2026-12-03": {
       "date": "2026-12-03",
-      "cursor": 12,
+      "cursor": 13,
       "sweeps": 17,
       "symbols": {
         "360ONE": {
@@ -8240,7 +8240,7 @@
           "status": "chain_received"
         },
         "ANANDRATHI": {
-          "checked_at": "2026-12-03T13:21:31.768740+05:30",
+          "checked_at": "2026-12-03T13:38:10.898314+05:30",
           "status": "chain_received"
         },
         "ANGELONE": {
@@ -9065,13 +9065,13 @@
         }
       },
       "counts": {
-        "chains_received": 3718,
+        "chains_received": 3719,
         "no_liquid_contracts": 67,
-        "stale_option_or_missing_quote": 14742,
-        "non_atm_excluded": 16187,
+        "stale_option_or_missing_quote": 14747,
+        "non_atm_excluded": 16190,
         "gap_below_threshold": 1563,
         "sell_direction_excluded": 1735,
-        "insufficient_peer_iv": 1810,
+        "insufficient_peer_iv": 1812,
         "liquidity": 143,
         "new_silent_records": 48,
         "existing_open_stock_watch": 27,
@@ -9103,8 +9103,8 @@
         "min_depth_lots": 1.0
       },
       "sweep_started": "2026-12-03T13:37:17.427889+05:30",
-      "observed_rows": 23623,
-      "recorded_events": 12374,
+      "observed_rows": 23628,
+      "recorded_events": 12376,
       "last_sweep_finished": "2026-12-03T13:37:17.427884+05:30",
       "last_sweep_seconds": 997
     }
@@ -56769,13 +56769,13 @@
       "last_price": 3.96,
       "last_observed_at": "2026-12-03T11:56:15.414145+05:30",
       "checked_until": "2026-12-03T11:54:00+05:30",
-      "last_candle_attempt": "2026-12-03T13:33:01.152314+05:30",
+      "last_candle_attempt": "2026-12-03T13:38:09.461291+05:30",
       "hit_time": "2026-12-03T11:56:15.414145+05:30",
       "hit_price": 3.96,
       "hit_evidence": "fresh polled LTP",
       "hit_candle_close": null,
       "candle_error": false,
-      "recorded_candle_until": "2026-12-03T13:32:00+05:30",
+      "recorded_candle_until": "2026-12-03T13:37:00+05:30",
       "sampled_ltp_max_return_pct": 10.626702997275196,
       "sampled_ltp_min_return_pct": -1.6348773841961872,
       "fixed_5pct_ltp_touch": {
