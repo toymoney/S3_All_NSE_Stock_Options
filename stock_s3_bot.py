@@ -90,7 +90,7 @@ try:
 except ValueError:
     raise ValueError("RULE_S_CUTOFF must look like 15:00")
 
-RULE_ORDER = "TDOAVGEIPSQRX"
+RULE_ORDER = "TDOAVGEIPSQRXY"
 
 QUALITY_SETTINGS = {
     "gap_min_pct": 5.0,
@@ -106,6 +106,22 @@ QUALITY_SETTINGS = {
 }
 
 RESEARCH_MAX_IV_PCT = 30.0
+
+# Rule D (letter Y), frozen on 3 Dec 2026. UP watches on calls only:
+# target / entry LTP - 1 >= 7.39%, spread <= 0.978%, and the call is
+# out of the money by at least 0.424% of spot (strike above spot).
+RULE_D_MIN_TARGET_VS_ENTRY_PCT = 7.39
+RULE_D_MAX_SPREAD_PCT = 0.978
+RULE_D_MIN_OTM_PCT = 0.424
+
+RULE_D_SETTINGS = {
+    "rule": "D",
+    "letter": "Y",
+    "side": "CE",
+    "min_target_vs_entry_pct": RULE_D_MIN_TARGET_VS_ENTRY_PCT,
+    "max_spread_pct": RULE_D_MAX_SPREAD_PCT,
+    "min_call_otm_pct_of_spot": RULE_D_MIN_OTM_PCT,
+}
 
 RESEARCH_SETTINGS = {
     "min_volume_oi_ratio": 3.0,
@@ -165,7 +181,7 @@ if (
 ):
     raise ValueError(
         "Invalid MAIN_RULES or rule thresholds. "
-        "Letters must come from TDOAVGEIPSQRX without repeats."
+        "Letters must come from TDOAVGEIPSQRXY without repeats."
     )
 
 MAX_SPREAD = float(os.getenv("MAX_SPREAD", "0.05"))
@@ -431,6 +447,7 @@ RULE_TEXT = {
     ),
     "R": "volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day",
     "X": "R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day",
+    "Y": "Rule D: call only; target/entry LTP-1>=7.39%; spread<=0.978%; call OTM by >=0.424% of spot",
     "Q": (
         "5<=gap<7%; ask upside>=5%; |delta|>=0.50; "
         "IV<=28%; OI>=500 lots; volume>=100 lots; "
@@ -541,11 +558,54 @@ def research_iv_failures(metrics):
     return failures
 
 
+def rule_d_failures(metrics):
+    """Rule D (Y). Missing or non-finite inputs fail."""
+
+    def valid(key):
+        v = metrics.get(key)
+        return (
+            isinstance(v, (int, float))
+            and not isinstance(v, bool)
+            and math.isfinite(v)
+        )
+
+    def at_least(key, floor):
+        return valid(key) and (
+            metrics[key] >= floor
+            or math.isclose(
+                metrics[key], floor, rel_tol=0, abs_tol=1e-10
+            )
+        )
+
+    checks = {
+        "call_only": valid("is_call") and metrics["is_call"] == 1,
+        "target_vs_entry_at_least_7_39_pct": at_least(
+            "target_vs_entry_pct", RULE_D_MIN_TARGET_VS_ENTRY_PCT
+        ),
+        "spread_up_to_0_978_pct": (
+            valid("spread_pct")
+            and 0 <= metrics["spread_pct"] <= RULE_D_MAX_SPREAD_PCT
+        ),
+        "call_otm_at_least_0_424_pct": at_least(
+            "otm_pct", RULE_D_MIN_OTM_PCT
+        ),
+    }
+
+    return [name for name, ok in checks.items() if not ok]
+
+
 def active_filter_settings():
     if MAIN_RULES == "X":
-        return dict(RESEARCH_IV_SETTINGS)
+        settings = dict(RESEARCH_IV_SETTINGS)
+    else:
+        settings = dict(
+            RESEARCH_SETTINGS if MAIN_RULES == "R" else QUALITY_SETTINGS
+        )
 
-    return dict(RESEARCH_SETTINGS if MAIN_RULES == "R" else QUALITY_SETTINGS)
+    if "Y" in MAIN_ALSO_IF or "Y" in MAIN_RULES:
+        settings["also_alert_rule_d"] = dict(RULE_D_SETTINGS)
+
+    return settings
 
 
 def main_rule_text():
@@ -644,6 +704,7 @@ def evaluate_rules(metrics):
         "Q": not quality_failures(metrics),
         "R": not research_failures(metrics),
         "X": not research_iv_failures(metrics),
+        "Y": not rule_d_failures(metrics),
     }
 
     return {k: flags[k] for k in RULE_ORDER}
@@ -806,7 +867,7 @@ def candidate(c, band, spot, t):
     )
     executable_gap = (fair - executable) / fair
 
-    if MAIN_RULES in ("Q", "R", "X") and not MAIN_ALSO_IF:
+    if MAIN_RULES in ("Q", "R", "X") and MAIN_ALSO_IF in ("", "Y"):
         executable_too_small = fair + 1e-10 < executable * 1.05
     else:
         executable_too_small = abs(executable_gap) < GAP
@@ -825,6 +886,17 @@ def candidate(c, band, spot, t):
     metrics["ask_upside_pct"] = (
         (fair - executable) / executable * 100
         if executable > 0
+        else None
+    )
+    metrics["target_vs_entry_pct"] = (
+        (fair / ltp - 1) * 100 if ltp > 0 else None
+    )
+    metrics["is_call"] = 1 if c["side"] == "CE" else 0
+    metrics["otm_pct"] = (
+        ((c["strike"] - spot) if c["side"] == "CE" else (spot - c["strike"]))
+        / spot
+        * 100
+        if spot > 0
         else None
     )
 
@@ -854,6 +926,7 @@ def candidate(c, band, spot, t):
         "filter_settings": active_filter_settings(),
         "research_failures": research_failures(metrics),
         "research_iv_failures": research_iv_failures(metrics),
+        "rule_d_failures": rule_d_failures(metrics),
         "entry_ask": executable,
         "fixed_5pct_target": round(executable * 1.05, 6),
         "spot": spot,
@@ -985,6 +1058,7 @@ def snapshot_row(
                 "quality_failures": value.get("quality_failures"),
                 "research_failures": value.get("research_failures"),
                 "research_iv_failures": value.get("research_iv_failures"),
+                "rule_d_failures": value.get("rule_d_failures"),
                 "metrics": value.get("metrics"),
                 "entry_ask": value.get("entry_ask"),
                 "fixed_5pct_target": value.get("fixed_5pct_target"),
@@ -1006,9 +1080,144 @@ def snapshot_row(
         row["quality_failures"] = quality_failures(metrics)
         row["research_failures"] = research_failures(metrics)
         row["research_iv_failures"] = research_iv_failures(metrics)
+
+        # Rule D inputs (need a model value; otherwise they stay missing).
+        ltp = num(m.get("ltp"))
+        metrics["is_call"] = 1 if c["side"] == "CE" else 0
+        metrics["otm_pct"] = (
+            ((c["strike"] - spot) if c["side"] == "CE" else (spot - c["strike"]))
+            / spot
+            * 100
+            if spot and spot > 0
+            else None
+        )
+        metrics["target_vs_entry_pct"] = (
+            (fair / ltp - 1) * 100 if fair and ltp > 0 else None
+        )
+        row["rule_d_failures"] = rule_d_failures(metrics)
         row["metrics"] = metrics
 
     return row
+
+
+
+# ---------------------------------------------------------------------
+# Market context recording (index, sector, breadth, stock movement)
+# ---------------------------------------------------------------------
+CONTEXT_POLL_SECONDS = int(os.getenv("CONTEXT_POLL_SECONDS", "60"))
+CANDLE_BUDGET_SECONDS = int(os.getenv("CANDLE_BUDGET_SECONDS", "300"))
+
+CONTEXT_INDEX_NAMES = [
+    "Nifty 50", "Nifty Bank", "India VIX", "Nifty Pvt Bank",
+    "Nifty PSU Bank", "Nifty Fin Service", "Nifty Capital Mkt",
+    "Nifty IT", "Nifty Auto", "Nifty FMCG", "Nifty Pharma",
+    "NIFTY HEALTHCARE", "Nifty Metal", "Nifty Realty",
+    "Nifty Energy", "NIFTY OIL AND GAS", "Nifty Cement",
+    "Nifty Infra", "Nifty Media", "Nifty Consumption",
+    "NIFTY CONSR DURBL", "NIFTY INDIA MFG", "Nifty Ind Defence",
+    "Nifty Next 50", "NIFTY MIDCAP 100",
+]
+
+_B, _PB, _FS, _CM, _AU, _FM, _EN, _OG = (
+    "Nifty Bank", "Nifty Pvt Bank", "Nifty Fin Service",
+    "Nifty Capital Mkt", "Nifty Auto", "Nifty FMCG", "Nifty Energy",
+    "NIFTY OIL AND GAS",
+)
+_CD, _MF, _CE, _CO, _RE = (
+    "NIFTY CONSR DURBL", "NIFTY INDIA MFG", "Nifty Cement",
+    "Nifty Consumption", "Nifty Realty",
+)
+
+# Sector index of each stock seen so far; unknown stocks get no sector.
+SECTOR_OF = {
+    "360ONE": _CM, "ABB": _MF, "ADANIGREEN": _EN, "AMBER": _CD,
+    "AMBUJACEM": _CE, "ANANDRATHI": _CM, "APOLLOHOSP": "NIFTY HEALTHCARE",
+    "ASTRAL": _MF, "AUBANK": _PB, "BAJAJ-AUTO": _AU, "BAJAJFINSV": _FS,
+    "BAJFINANCE": _FS, "BANDHANBNK": _PB, "BDL": "Nifty Ind Defence",
+    "BHARATFORG": _AU, "BHARTIARTL": "Nifty 50", "BLUESTARCO": _CD,
+    "BOSCHLTD": _AU, "BRITANNIA": _FM, "COALINDIA": _EN,
+    "COFORGE": "Nifty IT", "COLPAL": _FM, "CONCOR": "Nifty Infra",
+    "CUB": _PB, "DABUR": _FM, "DIXON": _CD, "DMART": _CO,
+    "EICHERMOT": _AU, "FEDERALBNK": _PB, "GAIL": _OG, "GODREJCP": _FM,
+    "GODREJPROP": _RE, "GRASIM": _CE, "HAVELLS": _CD, "HDFCAMC": _CM,
+    "HDFCBANK": _B, "HINDZINC": "Nifty Metal", "HYUNDAI": _AU,
+    "ICICIGI": _FS, "ICICILIFE": _FS, "IRFC": _FS, "KAYNES": _MF,
+    "KFINTECH": _CM, "KOTAKBANK": _B, "LICI": _FS, "LODHA": _RE,
+    "LTF": _FS, "M&M": _AU, "MARICO": _FM, "MARUTI": _AU, "NHPC": _EN,
+    "NTPC": _EN, "OBEROIRLTY": _RE, "OIL": _OG, "ONGC": _OG,
+    "PATANJALI": _FM, "PERSISTENT": "Nifty IT", "POWERGRID": _EN,
+    "PREMIERENE": _EN, "RBLBANK": _PB, "RECLTD": _FS, "SBICARD": _FS,
+    "SBILIFE": _FS, "SHRIRAMFIN": _FS, "SIEMENS": _MF,
+    "SUNPHARMA": "Nifty Pharma", "TITAN": _CO, "ULTRACEMCO": _CE,
+    "VMM": _CO, "WAAREEENER": _EN, "ALKEM": "Nifty Pharma",
+}
+
+
+def resolve_context_indices(rows):
+    """Map wanted index names to Upstox instrument keys (master rows)."""
+    by_name = {}
+
+    for r in rows or []:
+        if not isinstance(r, dict) or r.get("segment") != "NSE_INDEX":
+            continue
+
+        for field in ("name", "trading_symbol", "short_name"):
+            v = str(r.get(field) or "").strip().lower()
+
+            if v and v not in by_name and r.get("instrument_key"):
+                by_name[v] = (
+                    r.get("name") or r.get("trading_symbol"),
+                    r["instrument_key"],
+                )
+
+    found = {}
+
+    for want in CONTEXT_INDEX_NAMES:
+        hit = by_name.get(want.lower())
+
+        if hit:
+            found[want] = {"name": hit[0], "key": hit[1]}
+
+    return found
+
+
+def compact_quote(q):
+    """Small, stable view of a raw Upstox market quote."""
+    o = q.get("ohlc") or {}
+    depth = q.get("depth") or {}
+
+    def side_qty(name):
+        return sum(num(x.get("quantity")) for x in depth.get(name) or [])
+
+    ltp = num(q.get("last_price"))
+
+    return {
+        "ltp": ltp or None,
+        "open": num(o.get("open")) or None,
+        "high": num(o.get("high")) or None,
+        "low": num(o.get("low")) or None,
+        "ohlc_close": num(o.get("close")) or None,
+        "net_change": q.get("net_change"),
+        "volume": q.get("volume"),
+        "avg_price": num(q.get("average_price")) or None,
+        "total_buy_qty": q.get("total_buy_quantity"),
+        "total_sell_qty": q.get("total_sell_quantity"),
+        "depth_buy_qty": side_qty("buy") or None,
+        "depth_sell_qty": side_qty("sell") or None,
+        "ts": q.get("timestamp"),
+        "last_trade_time": q.get("last_trade_time"),
+    }
+
+
+def pct_change(now_value, before):
+    if (
+        isinstance(now_value, (int, float))
+        and isinstance(before, (int, float))
+        and before
+    ):
+        return round((now_value / before - 1) * 100, 4)
+
+    return None
 
 
 class APIError(RuntimeError):
@@ -1244,6 +1453,13 @@ class Scanner:
         self.last_sync = 0.0
         self.last_quotes = float("-inf")
 
+        # Market context (recording only; never changes an alert).
+        self.index_map = {}
+        self.index_last = {}
+        self.stock_last = {}
+        self.hist = {}
+        self.last_context_poll = None
+
     def save(self):
         temporary = self.path.with_suffix(".tmp")
         temporary.write_text(
@@ -1396,14 +1612,312 @@ class Scanner:
             if sent >= 5:
                 break
 
+    def note_history(self, key, minute, ltp):
+        if not ltp:
+            return
+
+        rows = self.hist.setdefault(key, [])
+
+        if rows and rows[-1][0] == minute:
+            rows[-1] = (minute, ltp)
+        else:
+            rows.append((minute, ltp))
+
+        if len(rows) > 600:
+            del rows[:100]
+
+    def change_over(self, key, minute, back):
+        """% change between the latest price and the one `back` minutes
+        earlier; None when the history is not long enough."""
+        rows = self.hist.get(key) or []
+        target = minute - back
+        before = None
+
+        for m, price in rows:
+            if m <= target:
+                before = price
+            else:
+                break
+
+        if before is None or not rows:
+            return None
+
+        return pct_change(rows[-1][1], before)
+
+    def note_stock(self, symbol, quote, t):
+        compact = compact_quote(quote)
+        minute = t.hour * 60 + t.minute + t.second / 60
+        self.stock_last[symbol] = {"minute": minute, "q": compact}
+        self.note_history(("STK", symbol), minute, compact["ltp"])
+
+    def poll_market_context(self, day, t):
+        """Record raw index and sector-index quotes about once a minute."""
+        if not self.index_map:
+            return
+
+        if (
+            self.last_context_poll is not None
+            and time.monotonic() - self.last_context_poll
+            < CONTEXT_POLL_SECONDS
+        ):
+            return
+
+        self.last_context_poll = time.monotonic()
+
+        try:
+            quotes = self.api.quotes(
+                [v["key"] for v in self.index_map.values()]
+            )
+        except AuthError:
+            raise
+        except APIError:
+            self.count(day, "context_poll_error")
+            return
+
+        minute = t.hour * 60 + t.minute + t.second / 60
+
+        for name, info in self.index_map.items():
+            q = quotes.get(info["key"])
+
+            if not q:
+                continue
+
+            compact = compact_quote(q)
+            self.index_last[name] = {"minute": minute, "q": compact}
+            self.note_history(("IDX", name), minute, compact["ltp"])
+
+        self.record_event(
+            day,
+            {"type": "index_quotes", "t": iso(t), "quotes": quotes},
+        )
+        self.count(day, "context_polls")
+
+    def level(self, compact, hist_key, minute):
+        ltp = compact.get("ltp")
+        net = compact.get("net_change")
+        prev = (
+            ltp - net
+            if isinstance(net, (int, float)) and ltp
+            else None
+        )
+
+        return {
+            "ltp": ltp,
+            "open": compact.get("open"),
+            "high": compact.get("high"),
+            "low": compact.get("low"),
+            "prev_close": prev,
+            "chg_open_pct": pct_change(ltp, compact.get("open")),
+            "chg_prev_pct": pct_change(ltp, prev),
+            "chg_15m_pct": self.change_over(hist_key, minute, 15),
+            "chg_30m_pct": self.change_over(hist_key, minute, 30),
+            "volume": compact.get("volume"),
+            "ts": compact.get("ts"),
+        }
+
+    def context_for(self, c, t):
+        """Stock, sector, index and breadth snapshot for one alert.
+        Raw signs: positive means the price rose (not trade direction)."""
+        minute = t.hour * 60 + t.minute + t.second / 60
+        symbol = c["symbol"]
+        out = {"recorded_at": iso(t)}
+
+        entry = self.stock_last.get(symbol)
+
+        if entry:
+            q = entry["q"]
+            stock = self.level(q, ("STK", symbol), entry["minute"])
+            stock.update(
+                {
+                    "age_min": round(minute - entry["minute"], 2),
+                    "turnover_cr": (
+                        round(q["volume"] * q["ltp"] / 1e7, 3)
+                        if q.get("volume") and q.get("ltp")
+                        else None
+                    ),
+                    "avg_price": q.get("avg_price"),
+                    "vs_vwap_pct": pct_change(
+                        q.get("ltp"), q.get("avg_price")
+                    ),
+                    "range_pos": (
+                        round(
+                            (q["ltp"] - q["low"]) / (q["high"] - q["low"]),
+                            4,
+                        )
+                        if q.get("high")
+                        and q.get("low")
+                        and q.get("ltp")
+                        and q["high"] > q["low"]
+                        else None
+                    ),
+                    "total_buy_qty": q.get("total_buy_qty"),
+                    "total_sell_qty": q.get("total_sell_qty"),
+                    "depth_buy_qty": q.get("depth_buy_qty"),
+                    "depth_sell_qty": q.get("depth_sell_qty"),
+                }
+            )
+            out["stock"] = stock
+
+        sector_name = SECTOR_OF.get(symbol)
+        out["sector_index"] = sector_name
+        names = {
+            "sector": sector_name,
+            "nifty50": "Nifty 50",
+            "banknifty": "Nifty Bank",
+            "vix": "India VIX",
+        }
+
+        for label, name in names.items():
+            last = self.index_last.get(name) if name else None
+
+            if last:
+                out[label] = self.level(
+                    last["q"], ("IDX", name), last["minute"]
+                )
+
+        def diff(a, b, key):
+            x = (a or {}).get(key)
+            y = (b or {}).get(key)
+            return (
+                round(x - y, 4)
+                if isinstance(x, (int, float))
+                and isinstance(y, (int, float))
+                else None
+            )
+
+        stock = out.get("stock")
+        out["relative"] = {
+            "vs_sector_prev_pct": diff(
+                stock, out.get("sector"), "chg_prev_pct"
+            ),
+            "vs_sector_open_pct": diff(
+                stock, out.get("sector"), "chg_open_pct"
+            ),
+            "vs_nifty_prev_pct": diff(
+                stock, out.get("nifty50"), "chg_prev_pct"
+            ),
+            "vs_nifty_open_pct": diff(
+                stock, out.get("nifty50"), "chg_open_pct"
+            ),
+        }
+
+        moves = []
+
+        for e in self.stock_last.values():
+            if minute - e["minute"] > 60:
+                continue
+
+            v = pct_change(e["q"].get("ltp"), e["q"].get("open"))
+
+            if v is not None:
+                moves.append(v)
+
+        if len(moves) >= 30:
+            moves.sort()
+            mid = len(moves) // 2
+            median = (
+                moves[mid]
+                if len(moves) % 2
+                else (moves[mid - 1] + moves[mid]) / 2
+            )
+            out["breadth"] = {
+                "n_stocks": len(moves),
+                "median_chg_open_pct": round(median, 4),
+                "share_up_from_open": round(
+                    sum(1 for v in moves if v > 0) / len(moves), 4
+                ),
+            }
+
+        return out
+
+    def record_day_candles(self, day):
+        """After the close, save 1-minute candles of every stock that had
+        a watch, plus all context indices, to <day>.candles.jsonl.gz."""
+        if day.get("candles_recorded"):
+            return
+
+        fetch = getattr(self.api, "candles", None)
+
+        if fetch is None:
+            return
+
+        date = day["date"]
+        targets, seen = [], set()
+
+        for w in self.state["watches"]:
+            key = w.get("underlying")
+
+            if w.get("day") == date and key and key not in seen:
+                seen.add(key)
+                targets.append(("stock", w["symbol"], key))
+
+        for info in self.index_map.values():
+            targets.append(("index", info["name"], info["key"]))
+
+        if not targets:
+            return
+
+        folder = self.directory / "observations"
+        folder.mkdir(exist_ok=True)
+        started = time.monotonic()
+        saved = failed = 0
+
+        try:
+            with gzip.open(
+                folder / f"{date}.candles.jsonl.gz",
+                "at",
+                encoding="utf-8",
+            ) as stream:
+                for kind, name, key in targets:
+                    if time.monotonic() - started > CANDLE_BUDGET_SECONDS:
+                        failed += 1
+                        continue
+
+                    try:
+                        bars = fetch(key, date)
+                    except AuthError:
+                        raise
+                    except APIError:
+                        failed += 1
+                        continue
+
+                    stream.write(
+                        json.dumps(
+                            {
+                                "type": "day_candles",
+                                "kind": kind,
+                                "name": name,
+                                "key": key,
+                                "date": date,
+                                "columns": [
+                                    "time", "open", "high", "low",
+                                    "close", "volume", "oi",
+                                ],
+                                "candles": bars,
+                            },
+                            separators=(",", ":"),
+                            allow_nan=False,
+                        )
+                        + "\n"
+                    )
+                    saved += 1
+        except (OSError, TypeError, ValueError) as error:
+            day["last_error"] = f"day candles: {type(error).__name__}"
+
+        day["candles_recorded"] = True
+        day["candles_saved"] = saved
+        day["candles_failed"] = failed
+
     def prepare(self, t):
         date = t.date().isoformat()
 
         if self.master_day != date:
+            master_rows = self.api.master()
             self.universe, self.metadata = universe_from_master(
-                self.api.master(),
+                master_rows,
                 date,
             )
+            self.index_map = resolve_context_indices(master_rows)
 
             if not self.universe:
                 raise APIError(
@@ -1827,6 +2341,11 @@ class Scanner:
             "hit_candle_close": None,
         }
 
+        try:
+            watch["context"] = self.context_for(c, t)
+        except Exception as error:  # recording must never block an alert
+            watch["context"] = {"error": type(error).__name__}
+
         self.state["watches"].append(watch)
 
         self.record_event(
@@ -2071,6 +2590,13 @@ class Scanner:
             if spot <= 0:
                 drop("invalid_spot")
                 return
+
+            try:
+                self.note_stock(
+                    underlying["symbol"], underlying_quote, checked
+                )
+            except (TypeError, ValueError, KeyError):
+                self.count(day, "stock_context_error")
 
             desired = select_band(chain, spot)
 
@@ -2667,6 +3193,14 @@ class Scanner:
         if day.get("reported"):
             return
 
+        try:
+            self.record_day_candles(day)
+        except AuthError:
+            raise
+        except Exception:  # candles are recording only
+            day["candles_recorded"] = True
+            self.count(day, "candle_record_error")
+
         rows = [
             watch for watch in self.state["watches"]
             if watch["day"] == day["date"]
@@ -2895,7 +3429,13 @@ class Scanner:
                 f'{RULE_TEXT["X"]}\n'
                 "Broader research candidate gap: "
                 f"{GAP * 100:g}% to below {MAX_GAP * 100:g}%. "
-                "Candidates failing X are recorded silently; R and V5 Q are comparison only.\n"
+                + (
+                    "Also alerts (MAIN via Y) when Rule D passes: "
+                    f'{RULE_TEXT["Y"]}\n'
+                    if "Y" in MAIN_ALSO_IF
+                    else ""
+                )
+                + "Candidates failing the main filter are recorded silently; R, Q and Y are comparison only unless set as an alert route.\n"
                 f"{rule_legend()}\n"
                 "R entries 09:20 to before 15:00 IST, Mon-Fri. "
                 "Scanning and silent recording continue until 15:20 IST. "
@@ -2924,6 +3464,14 @@ class Scanner:
             now(),
             budget=1 if t.time() <= stock_close(t) else 10,
         )
+
+        if t.time() <= stock_close(t):
+            try:
+                self.poll_market_context(day, now())
+            except AuthError:
+                raise
+            except Exception:  # context is recording only
+                self.count(day, "context_error")
 
         if t.time() <= alert_cutoff(t):
             self.scan_one(day, now())
