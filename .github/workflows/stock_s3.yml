@@ -78,8 +78,10 @@ jobs:
           # first qualifying contract/day. R and Q stay recorded for comparison.
           MAIN_RULES: 'X'
 
-          # Disable the alternative P alert route.
-          MAIN_ALSO_IF: ''
+          # Y = Rule D (call only; target/entry-1 >= 7.39%; spread <= 0.978%;
+          # call OTM by >= 0.424% of spot). It also sends a Telegram alert
+          # labelled "MAIN via Y". Set to '' to record Rule D silently only.
+          MAIN_ALSO_IF: 'Y'
 
           # Keep observations for accepted and rejected candidates.
           OBSERVE_ALL: 'true'
