@@ -1333,7 +1333,7 @@ class StockTests(unittest.TestCase):
                 "0.05",
                 "0.08",
                 "900",
-                "TDOAVGEIPSQRX",
+                "TDOAVGEIPSQRXY",
             ],
             result.stderr,
         )
