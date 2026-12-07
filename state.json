@@ -10033,6 +10033,58 @@
       "last_sweep_finished": "2026-12-04T15:02:32.530121+05:30",
       "last_sweep_seconds": 1100,
       "reported": true
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "cursor": 1,
+      "sweeps": 0,
+      "symbols": {
+        "360ONE": {
+          "checked_at": "2026-12-07T10:30:11.908947+05:30",
+          "status": "chain_received"
+        }
+      },
+      "counts": {
+        "context_polls": 1,
+        "chains_received": 1,
+        "stale_option_or_missing_quote": 9,
+        "non_atm_excluded": 1
+      },
+      "last_error": null,
+      "universe_count": 218,
+      "filter_policy": "BUY_ATM_ACTIVITY_V7",
+      "filter_settings": {
+        "rule": "R+IV",
+        "min_volume_oi_ratio": 3.0,
+        "max_option_iv_pct": 30.0,
+        "entry_before_ist": "15:00",
+        "first_qualifying_contract_signal_per_day": true,
+        "target_definition": "fixed_model_value_at_entry",
+        "separate_study_target_pct_from_ask": 5.0,
+        "also_alert_rule_d": {
+          "rule": "D",
+          "letter": "Y",
+          "side": "CE",
+          "min_target_vs_entry_pct": 7.39,
+          "max_spread_pct": 0.978,
+          "min_call_otm_pct_of_spot": 0.424
+        }
+      },
+      "v5_comparison_settings": {
+        "gap_min_pct": 5.0,
+        "gap_max_exclusive_pct": 7.0,
+        "min_ask_upside_pct": 5.0,
+        "min_abs_delta": 0.5,
+        "max_iv_pct": 28.0,
+        "min_oi_lots": 500.0,
+        "min_volume_lots": 100.0,
+        "max_spread_pct": 1.0,
+        "max_trade_age_s": 40.0,
+        "min_depth_lots": 1.0
+      },
+      "recorded_events": 2,
+      "sweep_started": "2026-12-07T10:30:10.759312+05:30",
+      "observed_rows": 3
     }
   },
   "watches": [
@@ -74449,6 +74501,11 @@
     {
       "id": "report-2026-12-04:9",
       "text": "Rule values: OI 281 lots | last trade 26.1s ago | vol/OI 3.95 | depth 2 lots | gamma 0.00380; last observed \u20b939.40 at 15:40:00; gap +13.6%\n\nWHY CONTRACTS WERE SKIPPED (checks, not unique contracts)\natm_shift_during_request: 23\nchains_received: 3696\nexisting_open_stock_watch: 25\ngap_below_threshold: 1458\ninsufficient_peer_iv: 1734\nliquidity: 86\nnew_alerts: 5\nnew_silent_records: 67\nno_liquid_contracts: 47\nnon_atm_excluded: 15833\nsell_direction_excluded: 1690\nstale_option_or_missing_quote: 15018\nstale_underlying: 24\n",
+      "sent": true
+    },
+    {
+      "id": "online-BUY_ATM_ACTIVITY_V7-2026-12-07:0",
+      "text": "S3 STOCK OPTIONS ONLINE | 2026-12-07 | ACTIVITY RESEARCH V7\nBUY-ONLY ATM: CE or PE, only when its premium must RISE to the target.\nUniverse: 218 NSE F&O stocks; expiry more than 5 calendar days away (automatic rollover). ATM \u00b12 supplies IV peers; only ATM can alert.\nMain alert filter (X = R + IV): R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day\nBroader research candidate gap: 5% to below 30%. Also alerts (MAIN via Y) when Rule D passes: Rule D: call only; target/entry LTP-1>=7.39%; spread<=0.978%; call OTM by >=0.424% of spot\nCandidates failing the main filter are recorded silently; R, Q and Y are comparison only unless set as an alert route.\nRules: T=tier OI (gap below 17%: any; 17-<30%: >= 2000 lots) | D=depth >= 3 lots on best bid AND ask | O=OI >= 500 lots | A=last trade <= 10 s old | V=volume/OI <= 3 | G=gamma >= 0.006 | E=|delta| >= 0.35 | I=IV <= 28% | P=gap 15% to below 17% AND depth >= 3 lots on best bid and ask | S=gap 5% to 8% AND alert before 15:00 IST | Q=5<=gap<7%; ask upside>=5%; |delta|>=0.50; IV<=28%; OI>=500 lots; volume>=100 lots; spread<=1%; trade age 0..40s; depth>=1 lot each | R=volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day | X=R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day | Y=Rule D: call only; target/entry LTP-1>=7.39%; spread<=0.978%; call OTM by >=0.424% of spot\nR entries 09:20 to before 15:00 IST, Mon-Fri. Scanning and silent recording continue until 15:20 IST. Every ATM contract and available peer band scanned is logged for later filter checks. One active MAIN and one active SILENT record per stock. Daily report around 16:15 IST.\n",
       "sent": true
     }
   ]
