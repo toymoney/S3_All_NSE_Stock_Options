@@ -74,14 +74,19 @@ jobs:
           SCANNER_MODE: ${{ inputs.mode || 'run' }}
           PYTHONUNBUFFERED: '1'
 
-          # X = R + IV: volume/OI >=3, entry before 15:00, option IV <=30%,
-          # first qualifying contract/day. R and Q stay recorded for comparison.
-          MAIN_RULES: 'X'
+          # Z = Rule D12: calls only; target/entry LTP-1 between 7.39% and 12%;
+          # spread <= 0.978%; call OTM by >= 0.424% of spot. First qualifying
+          # contract per day. Rules X, Y (Rule D) and R stay recorded.
+          MAIN_RULES: 'Z'
 
-          # Y = Rule D (call only; target/entry-1 >= 7.39%; spread <= 0.978%;
-          # call OTM by >= 0.424% of spot). It also sends a Telegram alert
-          # labelled "MAIN via Y". Set to '' to record Rule D silently only.
-          MAIN_ALSO_IF: 'Y'
+          # Optional extra alert route (letters like 'Y' or 'X'); '' = none.
+          MAIN_ALSO_IF: ''
+
+          # Exit plan printed in every alert (0 switches a part off):
+          # stoploss = entry ask minus this % (rounded down to 0.05);
+          # time exit = this many minutes after the alert (never after 15:15).
+          STOPLOSS_PCT: '15'
+          EXIT_MINUTES: '90'
 
           # Keep observations for accepted and rejected candidates.
           OBSERVE_ALL: 'true'
