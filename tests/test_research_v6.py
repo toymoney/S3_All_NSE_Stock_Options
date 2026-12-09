@@ -12,8 +12,8 @@ import stock_s3_bot as b
 class ResearchV7Tests(unittest.TestCase):
     def test_default_route(self):
         self.assertEqual(b.FILTER_POLICY, 'BUY_ATM_ACTIVITY_V7')
-        # X = R + option IV <= 30% is the shipped main rule.
-        self.assertEqual(b.MAIN_RULES, 'X')
+        # Z = Rule D12 is the shipped main rule.
+        self.assertEqual(b.MAIN_RULES, 'Z')
         self.assertEqual(b.MAIN_ALSO_IF, '')
         self.assertTrue(b.OBSERVE_ALL)
         self.assertTrue(b.OBSERVE_BAND)
