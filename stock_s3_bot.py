@@ -90,7 +90,7 @@ try:
 except ValueError:
     raise ValueError("RULE_S_CUTOFF must look like 15:00")
 
-RULE_ORDER = "TDOAVGEIPSQRXY"
+RULE_ORDER = "TDOAVGEIPSQRXYZ"
 
 QUALITY_SETTINGS = {
     "gap_min_pct": 5.0,
@@ -113,6 +113,27 @@ RESEARCH_MAX_IV_PCT = 30.0
 RULE_D_MIN_TARGET_VS_ENTRY_PCT = 7.39
 RULE_D_MAX_SPREAD_PCT = 0.978
 RULE_D_MIN_OTM_PCT = 0.424
+
+# Rule D12 (letter Z) = Rule D plus a cap on the target gap. Across 287
+# call watches, targets more than 12% above entry hit only 19% (11 of 59).
+RULE_D_MAX_TARGET_VS_ENTRY_PCT = 12.0
+
+# Exit plan shown in every alert. Data: on the 12 Rule D alerts with price
+# paths a -15% stop cost 2 trades (one later hit) and a 90 min time exit
+# 2 hits, so both are RISK LIMITS, not edge. Set to 0 to switch off.
+STOPLOSS_PCT = float(os.getenv("STOPLOSS_PCT", "15"))
+EXIT_MINUTES = int(os.getenv("EXIT_MINUTES", "90"))
+LAST_EXIT_TIME = dt_time(15, 15)
+
+if not 0 <= STOPLOSS_PCT < 90:
+    raise ValueError("STOPLOSS_PCT must be from 0 to below 90")
+
+if not 0 <= EXIT_MINUTES <= 330:
+    raise ValueError("EXIT_MINUTES must be from 0 to 330")
+
+RULE_SHORT = {
+    "Z": "D12", "Y": "D", "X": "R+IV", "R": "R", "Q": "Q",
+}
 
 RULE_D_SETTINGS = {
     "rule": "D",
@@ -141,7 +162,7 @@ RESEARCH_IV_SETTINGS = {
     "separate_study_target_pct_from_ask": 5.0,
 }
 
-MAIN_RULES = os.getenv("MAIN_RULES", "X").strip().upper()
+MAIN_RULES = os.getenv("MAIN_RULES", "Z").strip().upper()
 MAIN_ALSO_IF = os.getenv("MAIN_ALSO_IF", "").strip().upper()
 
 OBSERVE_ALL = (
@@ -181,7 +202,7 @@ if (
 ):
     raise ValueError(
         "Invalid MAIN_RULES or rule thresholds. "
-        "Letters must come from TDOAVGEIPSQRXY without repeats."
+        "Letters must come from TDOAVGEIPSQRXYZ without repeats."
     )
 
 MAX_SPREAD = float(os.getenv("MAX_SPREAD", "0.05"))
@@ -448,6 +469,7 @@ RULE_TEXT = {
     "R": "volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day",
     "X": "R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day",
     "Y": "Rule D: call only; target/entry LTP-1>=7.39%; spread<=0.978%; call OTM by >=0.424% of spot",
+    "Z": "Rule D12 = Rule D and target/entry LTP-1<=12%; first qualifying contract alert/day",
     "Q": (
         "5<=gap<7%; ask upside>=5%; |delta|>=0.50; "
         "IV<=28%; OI>=500 lots; volume>=100 lots; "
@@ -594,8 +616,33 @@ def rule_d_failures(metrics):
     return [name for name, ok in checks.items() if not ok]
 
 
+def rule_d12_failures(metrics):
+    """Rule D (Y) plus target / entry LTP - 1 <= 12%."""
+    failures = rule_d_failures(metrics)
+    v = metrics.get("target_vs_entry_pct")
+    ok = (
+        isinstance(v, (int, float))
+        and not isinstance(v, bool)
+        and math.isfinite(v)
+        and v <= RULE_D_MAX_TARGET_VS_ENTRY_PCT
+    )
+
+    if not ok:
+        failures = failures + ["target_vs_entry_up_to_12_pct"]
+
+    return failures
+
+
 def active_filter_settings():
-    if MAIN_RULES == "X":
+    if MAIN_RULES == "Z":
+        settings = {
+            **RULE_D_SETTINGS,
+            "rule": "D12",
+            "letter": "Z",
+            "max_target_vs_entry_pct": RULE_D_MAX_TARGET_VS_ENTRY_PCT,
+            "first_qualifying_contract_signal_per_day": True,
+        }
+    elif MAIN_RULES == "X":
         settings = dict(RESEARCH_IV_SETTINGS)
     else:
         settings = dict(
@@ -705,6 +752,7 @@ def evaluate_rules(metrics):
         "R": not research_failures(metrics),
         "X": not research_iv_failures(metrics),
         "Y": not rule_d_failures(metrics),
+        "Z": not rule_d12_failures(metrics),
     }
 
     return {k: flags[k] for k in RULE_ORDER}
@@ -867,7 +915,7 @@ def candidate(c, band, spot, t):
     )
     executable_gap = (fair - executable) / fair
 
-    if MAIN_RULES in ("Q", "R", "X") and MAIN_ALSO_IF in ("", "Y"):
+    if MAIN_RULES in ("Q", "R", "X", "Y", "Z") and MAIN_ALSO_IF in ("", "X", "Y", "Z"):
         executable_too_small = fair + 1e-10 < executable * 1.05
     else:
         executable_too_small = abs(executable_gap) < GAP
@@ -927,6 +975,7 @@ def candidate(c, band, spot, t):
         "research_failures": research_failures(metrics),
         "research_iv_failures": research_iv_failures(metrics),
         "rule_d_failures": rule_d_failures(metrics),
+        "rule_d12_failures": rule_d12_failures(metrics),
         "entry_ask": executable,
         "fixed_5pct_target": round(executable * 1.05, 6),
         "spot": spot,
@@ -1059,6 +1108,7 @@ def snapshot_row(
                 "research_failures": value.get("research_failures"),
                 "research_iv_failures": value.get("research_iv_failures"),
                 "rule_d_failures": value.get("rule_d_failures"),
+                "rule_d12_failures": value.get("rule_d12_failures"),
                 "metrics": value.get("metrics"),
                 "entry_ask": value.get("entry_ask"),
                 "fixed_5pct_target": value.get("fixed_5pct_target"),
@@ -1095,6 +1145,7 @@ def snapshot_row(
             (fair / ltp - 1) * 100 if fair and ltp > 0 else None
         )
         row["rule_d_failures"] = rule_d_failures(metrics)
+        row["rule_d12_failures"] = rule_d12_failures(metrics)
         row["metrics"] = metrics
 
     return row
@@ -1151,6 +1202,31 @@ SECTOR_OF = {
     "SUNPHARMA": "Nifty Pharma", "TITAN": _CO, "ULTRACEMCO": _CE,
     "VMM": _CO, "WAAREEENER": _EN, "ALKEM": "Nifty Pharma",
 }
+
+_MORE = {
+    "ABCAPITAL": _FS, "ADANIENT": "Nifty 50", "ADANIPORTS": "Nifty Infra",
+    "ADANIPOWER": _EN, "ASHOKLEY": _AU, "ASIANPAINT": _CO, "AXISBANK": _B,
+    "BHEL": _MF, "BIOCON": "Nifty Pharma", "BPCL": _OG, "CAMS": _CM,
+    "CHOLAFIN": _FS, "DELHIVERY": "Nifty Infra", "DIVISLAB": "Nifty Pharma",
+    "DLF": _RE, "FORCEMOT": _AU, "GLENMARK": "Nifty Pharma",
+    "GMRAIRPORT": "Nifty Infra", "HAL": "Nifty Ind Defence", "HDFCLIFE": _FS,
+    "HEROMOTOCO": _AU, "HINDALCO": "Nifty Metal", "ICICIBANK": _B,
+    "IDFCFIRSTB": _PB, "INDIGO": "Nifty Infra", "INDUSTOWER": "Nifty Infra",
+    "IOC": _OG, "ITC": _FM, "JINDALSTEL": "Nifty Metal", "JIOFIN": _FS,
+    "JSWSTEEL": "Nifty Metal", "JUBLFOOD": _CO, "KEI": _MF,
+    "LICHSGFIN": _FS, "LT": "Nifty Infra", "LTM": "Nifty IT",
+    "LUPIN": "Nifty Pharma", "MANAPPURAM": _FS, "MOTHERSON": _AU,
+    "MPHASIS": "Nifty IT", "NAUKRI": _CO, "NMDC": "Nifty Metal",
+    "OFSS": "Nifty IT", "PAYTM": _FS, "PFC": _FS, "PGEL": _CD,
+    "PIDILITIND": _CO, "PIIND": "NIFTY MIDCAP 100", "PNB": "Nifty PSU Bank",
+    "PNBHOUSING": _FS, "POLYCAB": _MF, "RELIANCE": _EN, "RVNL": "Nifty Infra",
+    "SBIN": "Nifty PSU Bank", "SONACOMS": _AU, "SRF": _MF, "SUPREMEIND": _MF,
+    "TATACONSUM": _FM, "TATASTEEL": "Nifty Metal", "TMPV": _AU,
+    "TORNTPHARM": "Nifty Pharma", "TVSMOTOR": _AU,
+    "UNIONBANK": "Nifty PSU Bank", "VBL": _FM, "VEDL": "Nifty Metal",
+    "VOLTAS": _CD, "WIPRO": "Nifty IT", "ZYDUSLIFE": "Nifty Pharma",
+}
+SECTOR_OF.update({k: v for k, v in _MORE.items() if k not in SECTOR_OF})
 
 
 def resolve_context_indices(rows):
@@ -1218,6 +1294,44 @@ def pct_change(now_value, before):
         return round((now_value / before - 1) * 100, 4)
 
     return None
+
+
+def round_tick_down(price, step=0.05):
+    return round(math.floor(price / step + 1e-9) * step, 2)
+
+
+def exit_plan(entry_ref, t):
+    """Stoploss price and time-exit moment for one alert."""
+    plan = {}
+
+    if STOPLOSS_PCT > 0 and entry_ref > 0:
+        plan["stoploss_pct"] = STOPLOSS_PCT
+        plan["stoploss_price"] = round_tick_down(
+            entry_ref * (1 - STOPLOSS_PCT / 100)
+        )
+
+    if EXIT_MINUTES > 0:
+        limit = t.replace(
+            hour=LAST_EXIT_TIME.hour,
+            minute=LAST_EXIT_TIME.minute,
+            second=0,
+            microsecond=0,
+        )
+        plan["exit_minutes"] = EXIT_MINUTES
+        plan["exit_by"] = iso(
+            min(t + timedelta(minutes=EXIT_MINUTES), max(limit, t))
+        )
+
+    return plan
+
+
+def alert_rule_name(header):
+    if header and header.startswith("MAIN via "):
+        letter = header.split()[2]
+    else:
+        letter = MAIN_RULES
+
+    return "+".join(RULE_SHORT.get(k, k) for k in letter)
 
 
 class APIError(RuntimeError):
@@ -2341,6 +2455,13 @@ class Scanner:
             "hit_candle_close": None,
         }
 
+        ref = (
+            num(value.get("entry_ask"))
+            or num(c["market"].get("ask_price"))
+            or num(value["entry"])
+        )
+        watch.update(exit_plan(ref, t))
+
         try:
             watch["context"] = self.context_for(c, t)
         except Exception as error:  # recording must never block an alert
@@ -2360,64 +2481,27 @@ class Scanner:
         if channel == "SILENT":
             return watch
 
-        if value.get("policy") == FILTER_POLICY:
-            label = "BUY-ONLY ATM RESEARCH WATCH"
-        elif value["direction"] == "UP":
-            label = "BELOW MODEL VALUE"
-        else:
-            label = "ABOVE MODEL VALUE"
+        ref = (
+            num(value.get("entry_ask"))
+            or num(c["market"].get("ask_price"))
+            or num(value["entry"])
+        )
+        line = (
+            f'BUY {c["symbol"]} {c["strike"]:g} {c["side"]} '
+            f'AT {ref:.2f} TARGET {value["target"]:.2f}'
+        )
 
-        greeks = c["greeks"]
-        market = c["market"]
-        header = value.get("header")
+        if watch.get("stoploss_price"):
+            line += f' STOPLOSS {watch["stoploss_price"]:.2f}'
+
+        if watch.get("exit_by"):
+            line += f' | TIME EXIT {parse(watch["exit_by"]):%H:%M}'
 
         text = (
-            f'S3 STOCK OPTIONS | {c["symbol"]} '
-            f'{c["strike"]:g} {c["side"]}\n'
-        )
-
-        if header:
-            text += header + "\n"
-
-        text += (
-            f'{label} | expiry {c["expiry"]}\n'
-            f'Signal time {iso(t)} | volume/OI '
-            f'{value.get("metrics", {}).get("vol_oi", 0):.3f}\n'
-            f'LTP ₹{value["entry"]:.2f} | '
-            f'fixed model target ₹{value["target"]:.2f}\n'
-            f'Gap {abs(value["gap_pct"]):.1f}% of model value | '
-            f'direction {value["direction"]}\n'
-            f'Bid ₹{num(market["bid_price"]):.2f} | '
-            f'ask ₹{num(market["ask_price"]):.2f}\n'
-        )
-
-        if value.get("entry_ask"):
-            text += (
-                f'Entry ask reference ₹{value["entry_ask"]:.2f} | '
-                f'separate +5% study target '
-                f'₹{value["fixed_5pct_target"]:.2f}\n'
-            )
-
-        text += (
-            "Best-level depth: "
-            f'bid {num(market["bid_qty"]) / c["lot"]:g} lots | '
-            f'ask {num(market["ask_qty"]) / c["lot"]:g} lots\n'
-            f'IV {num(greeks.get("iv")):.2f}% | '
-            f'peer IV {value["peer_iv"]:.2f}%\n'
-            f'Delta {num(greeks.get("delta")):.3f} | '
-            f'Gamma {num(greeks.get("gamma")):.5f}\n'
-            f'Theta {num(greeks.get("theta")):.2f} | '
-            f'Vega {num(greeks.get("vega")):.2f}\n'
-            f'OI {num(market["oi"]):g} | '
-            f'volume {num(market["volume"]):g} | lot {c["lot"]}\n'
-        )
-
-        if value.get("metrics"):
-            text += self.value_line(value) + "\n"
-
-        text += (
-            f"{t:%H:%M:%S} IST | ID {watch_id}\n"
-            "Valuation watch only; no buy/sell execution or stop-loss."
+            line
+            + "\n"
+            + f'Rule {alert_rule_name(value.get("header"))} | '
+            f"{t:%H:%M:%S} IST | ID {watch_id}"
         )
 
         self.emit("entry-" + watch_id, text)
@@ -2470,30 +2554,16 @@ class Scanner:
         if watch.get("channel") == "SILENT":
             return
 
-        note = (
-            f"\nTouching candle close: ₹{candle_close:.2f} "
-            "(not the touch price)"
-            if candle_close is not None
+        after = (
+            " (after exit alert)"
+            if watch.get("stoploss_alert") or watch.get("time_exit_alert")
             else ""
         )
-
         text = (
-            f'S3 VALUE REACHED | {watch["symbol"]} '
-            f'{watch["strike"]:g} {watch["side"]}\n'
-        )
-
-        if watch.get("header"):
-            text += watch["header"] + "\n"
-
-        text += (
-            f'Direction {watch["direction"]} | '
-            f'reference ₹{watch["entry"]:.2f}\n'
-            f'Fixed target ₹{watch["target"]:.2f}\n'
-            f"Touch/reference price ₹{price:.2f} | "
-            f"{t:%Y-%m-%d %H:%M:%S} IST\n"
-            f"Evidence: {evidence}{note}\n"
-            f'ID {watch["id"]}\n'
-            "Model-price touch; execution and costs are not verified."
+            f'TARGET HIT{after}: SELL {watch["symbol"]} '
+            f'{watch["strike"]:g} {watch["side"]} '
+            f'AT {price:.2f} TARGET {watch["target"]:.2f}\n'
+            f'{t:%H:%M:%S} IST | ID {watch["id"]}'
         )
 
         self.emit("hit-" + watch["id"], text)
@@ -2764,6 +2834,9 @@ class Scanner:
                         },
                     )
 
+                if watch["status"] == "OPEN" and watch.get("channel") == "MAIN":
+                    self.exit_alerts(watch, q, observed, is_fresh)
+
                 if not is_fresh:
                     continue
 
@@ -2826,6 +2899,52 @@ class Scanner:
                     )
 
         self.last_quotes = time.monotonic()
+
+    def exit_alerts(self, watch, q, observed, is_fresh):
+        """One stoploss or time-exit alert per MAIN watch."""
+        if watch.get("stoploss_alert") or watch.get("time_exit_alert"):
+            return
+
+        day = self.state["days"].get(watch["day"])
+        ltp = num(q.get("last_price")) if is_fresh else 0
+        stop = watch.get("stoploss_price")
+        name = (
+            f'{watch["symbol"]} {watch["strike"]:g} {watch["side"]}'
+        )
+
+        if stop and ltp > 0 and ltp <= stop:
+            watch["stoploss_alert"] = {"t": iso(observed), "price": ltp}
+            kind = "stoploss_alert"
+            text = (
+                f"STOPLOSS HIT: SELL {name} | LTP {ltp:.2f} "
+                f"(stoploss {stop:.2f})\nID {watch['id']}"
+            )
+            key = "sl-"
+        elif watch.get("exit_by") and observed >= parse(watch["exit_by"]):
+            price = ltp or num(watch.get("last_price"))
+            watch["time_exit_alert"] = {"t": iso(observed), "price": price}
+            kind = "time_exit_alert"
+            text = (
+                f"TIME EXIT: SELL {name} | target not reached in "
+                f"{watch.get('exit_minutes', 0)} min | LTP {price:.2f}\n"
+                f"ID {watch['id']}"
+            )
+            key = "tx-"
+        else:
+            return
+
+        if day:
+            self.record_event(
+                day,
+                {
+                    "type": kind,
+                    "t": iso(observed),
+                    "watch_id": watch["id"],
+                    **watch[kind],
+                },
+            )
+
+        self.emit(key + watch["id"], text)
 
     def candle_check(self, watch, t):
         watch["last_candle_attempt"] = iso(t)
@@ -3277,336 +3396,4 @@ class Scanner:
             (
                 f'Stocks in universe: {day["universe_count"]}; '
                 "stocks with a successful latest chain check: "
-                f"{successful_chains}"
-            ),
-            (
-                f'Completed sweeps: {day["sweeps"]}; '
-                "last completed sweep: "
-                f'{day.get("last_sweep_finished", "none")}'
-            ),
-            (
-                "Last sweep duration: "
-                f'{day.get("last_sweep_seconds", "unknown")} seconds'
-            ),
-            (
-                f"All records: {len(rows)} | "
-                f'model targets touched: {counts["VALUE_REACHED"]}'
-            ),
-            (
-                "No touch in monitored full-minute bars: "
-                f'{counts["NO_TOUCH_IN_MONITORED_BARS"]} | '
-                f'unverified: {counts["UNVERIFIED_AT_REPORT"]}'
-            ),
-            (
-                "The partial entry minute is excluded from candle "
-                "checks; its unobserved movements are unknown."
-            ),
-            (
-                "A model-value touch is not a profitable buy trade. "
-                "DOWN watches describe falling option premiums."
-            ),
-            "",
-        ]
-
-        for name, group in (("MAIN", main), ("SILENT", silent)):
-            for side in ("CE", "PE"):
-                subset = [
-                    watch for watch in group
-                    if watch["side"] == side
-                ]
-                lines.append(
-                    f"{name} {side}: "
-                    f"{hits(subset)}/{len(subset)} targets touched"
-                )
-
-        lines.append("")
-        lines += self.rule_lab(rows, "RULE LAB | THIS DAY")
-
-        every = [
-            watch for watch in self.state["watches"]
-            if watch.get("policy") == FILTER_POLICY
-        ]
-        days = len({watch["day"] for watch in every})
-
-        if days > 1:
-            lines += [""] + self.rule_lab(
-                every,
-                (
-                    f"RULE LAB | ALL DAYS SO FAR "
-                    f"({days} days; this report includes today)"
-                ),
-            )
-
-        lines += [""] + self.observation_summary(day)
-
-        lines += ["", "MAIN ALERTS"]
-        lines += (
-            [self.record_line(watch) for watch in main]
-            or ["none"]
-        )
-
-        if silent:
-            lines += [
-                "",
-                "SILENT RECORDS "
-                "(header shows each rule: ✓ passed, ✗ failed)",
-            ]
-
-            if REPORT_SILENT_LINES:
-                lines += [
-                    self.record_line(watch)
-                    for watch in silent
-                ]
-            else:
-                lines += [
-                    "(per-record lines hidden; set "
-                    "REPORT_SILENT_LINES=true to list them; "
-                    "the saved JSON report has all of them)"
-                ]
-
-        if legacy:
-            lines += ["", "LEGACY WATCHES"]
-            lines += [
-                self.record_line(watch)
-                for watch in legacy
-            ]
-
-        lines += [
-            "",
-            "WHY CONTRACTS WERE SKIPPED "
-            "(checks, not unique contracts)",
-        ]
-
-        lines += [
-            f"{key}: {value}"
-            for key, value in sorted(day["counts"].items())
-        ]
-
-        if day.get("last_error"):
-            lines.append(
-                "Last data issue: " + day["last_error"]
-            )
-
-        text = "\n".join(lines)
-        folder = self.directory / "reports"
-
-        (folder / f'{day["date"]}.txt').write_text(
-            text,
-            encoding="utf-8",
-        )
-
-        (folder / f'{day["date"]}.json').write_text(
-            json.dumps(
-                {"day": day, "watches": rows},
-                indent=2,
-                ensure_ascii=False,
-            )
-        )
-
-        self.compress_observations(day)
-        self.emit("report-" + day["date"], text)
-        day["reported"] = True
-        self.save()
-
-    def tick(self, t):
-        if t.weekday() >= 5:
-            return
-
-        day = self.prepare(t)
-
-        self.emit(
-            "online-" + FILTER_POLICY + "-" + day["date"],
-            (
-                f'S3 STOCK OPTIONS ONLINE | {day["date"]} '
-                "| ACTIVITY RESEARCH V7\n"
-                "BUY-ONLY ATM: CE or PE, only when its premium "
-                "must RISE to the target.\n"
-                f"Universe: {len(self.universe)} NSE F&O stocks; "
-                "expiry more than 5 calendar days away "
-                "(automatic rollover). "
-                "ATM ±2 supplies IV peers; only ATM can alert.\n"
-                "Main alert filter (X = R + IV): "
-                f'{RULE_TEXT["X"]}\n'
-                "Broader research candidate gap: "
-                f"{GAP * 100:g}% to below {MAX_GAP * 100:g}%. "
-                + (
-                    "Also alerts (MAIN via Y) when Rule D passes: "
-                    f'{RULE_TEXT["Y"]}\n'
-                    if "Y" in MAIN_ALSO_IF
-                    else ""
-                )
-                + "Candidates failing the main filter are recorded silently; R, Q and Y are comparison only unless set as an alert route.\n"
-                f"{rule_legend()}\n"
-                "R entries 09:20 to before 15:00 IST, Mon-Fri. "
-                "Scanning and silent recording continue until 15:20 IST. "
-                "Every ATM contract and available peer band scanned "
-                "is logged for later filter checks. "
-                "One active MAIN and one active SILENT record "
-                "per stock. Daily report around 16:15 IST."
-            ),
-        )
-
-        for date, old in list(self.state["days"].items()):
-            if date < day["date"] and not old.get("reported"):
-                self.report(old, t)
-
-        if t.time() >= dt_time(16, 15):
-            self.report(day, t)
-            return
-
-        if not dt_time(9, 20) <= t.time() <= dt_time(16, 15):
-            return
-
-        if t.time() <= stock_close(t):
-            self.monitor_quotes(t)
-
-        self.monitor_candles(
-            now(),
-            budget=1 if t.time() <= stock_close(t) else 10,
-        )
-
-        if t.time() <= stock_close(t):
-            try:
-                self.poll_market_context(day, now())
-            except AuthError:
-                raise
-            except Exception:  # context is recording only
-                self.count(day, "context_error")
-
-        if t.time() <= alert_cutoff(t):
-            self.scan_one(day, now())
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--mode",
-        choices=["test", "run", "once"],
-        default="run",
-    )
-    args = parser.parse_args()
-
-    scanner = Scanner(API())
-    start = now()
-
-    if args.mode == "test":
-        scanner.prepare(start)
-        underlying = scanner.universe[0]
-        chain = scanner.api.chain(
-            underlying,
-            scanner.metadata,
-        )
-
-        band_count = (
-            len(select_band(chain, chain[0]["spot"]))
-            if chain
-            else 0
-        )
-
-        scanner.emit(
-            "test-" + iso(start),
-            (
-                "S3 stock scanner connection OK. "
-                f"Discovered {len(scanner.universe)} "
-                "stock-option underlyings.\n"
-                f'Sample API check {underlying["symbol"]}: '
-                f"{len(chain)} contracts in full chain; "
-                f"{band_count} IV-support contracts at ATM ±2.\n"
-                "New alerts: BUY-ONLY ATM CE or PE.\n"
-                f'Main filter X (R + IV): {RULE_TEXT["X"]}\n'
-                "This verifies connectivity, not signal quality."
-            ),
-        )
-
-        for _ in range(3):
-            scanner.flush()
-
-        scanner.sync(force=True)
-        return
-
-    if start.time() < dt_time(13, 30):
-        end = start.replace(
-            hour=14,
-            minute=10,
-            second=0,
-            microsecond=0,
-        )
-    else:
-        end = start.replace(
-            hour=16,
-            minute=45,
-            second=0,
-            microsecond=0,
-        )
-
-    end = min(end, start + timedelta(hours=5, minutes=15))
-    failures = 0
-
-    try:
-        while True:
-            t = now()
-
-            try:
-                scanner.tick(t)
-                scanner.flush()
-                scanner.sync()
-                failures = 0
-
-            except AuthError:
-                raise
-
-            except Exception as error:
-                failures += 1
-
-                reason = (
-                    str(error)
-                    if isinstance(error, RuntimeError)
-                    else type(error).__name__
-                )
-
-                print(f"{t:%H:%M} {reason}", flush=True)
-
-                if failures in (1, 10):
-                    scanner.emit(
-                        f"error-{t:%Y%m%d%H}-{failures}",
-                        "S3 stock scanner issue: " + reason,
-                    )
-
-                    try:
-                        scanner.flush()
-                    except Exception:
-                        pass
-
-                scanner.save()
-
-                if failures >= 20:
-                    raise RuntimeError(
-                        "20 consecutive failures; "
-                        "check workflow logs"
-                    ) from None
-
-                time.sleep(15)
-
-            if (
-                args.mode == "once"
-                or now() >= end
-                or t.weekday() >= 5
-            ):
-                break
-
-            current = now()
-
-            time.sleep(
-                2
-                if dt_time(9, 20)
-                <= current.time()
-                <= alert_cutoff(current)
-                else 15
-            )
-
-    finally:
-        scanner.sync(force=True)
-
-
-if __name__ == "__main__":
-    main()
+            
