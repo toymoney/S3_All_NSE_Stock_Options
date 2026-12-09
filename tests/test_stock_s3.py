@@ -1282,7 +1282,7 @@ class StockTests(unittest.TestCase):
                 "SILENT",
             )
 
-    def test_shipped_defaults_make_x_the_main_rule(self):
+    def test_shipped_defaults_make_z_the_main_rule(self):
         import os
         import subprocess
         import sys
@@ -1328,12 +1328,12 @@ class StockTests(unittest.TestCase):
         self.assertEqual(
             result.stdout.split(),
             [
-                "X",
+                "Z",
                 "0.05",
                 "0.05",
                 "0.08",
                 "900",
-                "TDOAVGEIPSQRXY",
+                "TDOAVGEIPSQRXYZ",
             ],
             result.stderr,
         )
@@ -1415,28 +1415,29 @@ class StockTests(unittest.TestCase):
         self.assertEqual(watch["status"], "VALUE_REACHED")
         self.assertEqual(self.s.state["outbox"], [])
 
-    def test_main_alert_message_has_header_and_rule_values(self):
+    def test_main_alert_message_is_short_buy_line(self):
         c = contract()
         band = [contract(90), c, contract(110)]
 
         with patch.object(b, "bs", return_value=12):
             value, _ = b.candidate(c, band, 100, T)
 
-        value = {**value, "policy": b.FILTER_POLICY}
+        value = {**value, "policy": b.FILTER_POLICY, "channel": "MAIN"}
         watch = self.s.add_watch(c, value, T, self.day)
         text = self.s.state["outbox"][0]["text"]
 
-        self.assertIn(
-            "MAIN | T✓ D✓ O✓ A✓ V✓ G✓ E✓ I✓ P✓ S✓ | 10/10",
-            text,
-        )
-        self.assertIn("Rule values: OI 3000 lots", text)
+        self.assertTrue(text.startswith("BUY SAMPLE 100 CE AT "), text)
+        self.assertIn(" TARGET 12.00 STOPLOSS ", text)
+        self.assertIn(" | TIME EXIT ", text)
+        self.assertNotIn("Rule values", text)
+        self.assertLessEqual(len(text.splitlines()), 2)
 
         self.s.finish(watch, T, 12, "fixture")
 
-        self.assertIn(
-            "MAIN | T✓",
-            self.s.state["outbox"][1]["text"],
+        self.assertTrue(
+            self.s.state["outbox"][1]["text"].startswith(
+                "TARGET HIT: SELL SAMPLE 100 CE AT 12.00 TARGET 12.00"
+            )
         )
 
     def test_silent_and_main_do_not_block_each_other(self):

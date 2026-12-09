@@ -105,7 +105,7 @@ class RuleXTests(unittest.TestCase):
 
     def test_rule_x_is_listed_last_and_r_is_kept(self):
         self.assertIn("R", b.RULE_ORDER)
-        self.assertTrue(b.RULE_ORDER.endswith("XY"))
+        self.assertTrue(b.RULE_ORDER.endswith("XYZ"))
         self.assertEqual(len(set(b.RULE_ORDER)), len(b.RULE_ORDER))
         self.assertIn("X", b.RULE_TEXT)
         self.assertIn("IV", b.RULE_TEXT["X"])

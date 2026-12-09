@@ -105,7 +105,7 @@ class RuleDTests(unittest.TestCase):
                 )
 
     def test_y_is_a_rule_letter_and_routes_as_main_via_y(self):
-        self.assertTrue(b.RULE_ORDER.endswith("Y"))
+        self.assertIn("Y", b.RULE_ORDER)
         self.assertIn("Rule D", b.RULE_TEXT["Y"])
 
         flags = {k: False for k in b.RULE_ORDER}
@@ -439,5 +439,297 @@ class ContextRecordingTests(unittest.TestCase):
             self.assertEqual(day["counts"].get("candle_record_error"), 1)
 
 
+class RuleD12Tests(unittest.TestCase):
+    def test_default_main_rule_is_z_and_it_is_a_letter(self):
+        self.assertEqual(b.MAIN_RULES, "Z")
+        self.assertEqual(b.MAIN_ALSO_IF, "")
+        self.assertTrue(b.RULE_ORDER.endswith("XYZ"))
+        self.assertIn("D12", b.RULE_TEXT["Z"])
+
+    def test_cap_boundary_and_missing(self):
+        m = {**good(), "target_vs_entry_pct": 12.0}
+        self.assertEqual(b.rule_d12_failures(m), [])
+        self.assertEqual(
+            b.rule_d12_failures({**m, "target_vs_entry_pct": 12.01}),
+            ["target_vs_entry_up_to_12_pct"],
+        )
+
+        for bad in (None, float("nan"), float("inf"), True):
+            with self.subTest(bad=bad):
+                self.assertTrue(
+                    b.rule_d12_failures({**m, "target_vs_entry_pct": bad})
+                )
+
+        missing = dict(m)
+        del missing["target_vs_entry_pct"]
+        self.assertTrue(b.rule_d12_failures(missing))
+
+    def test_d12_includes_every_rule_d_condition(self):
+        for key, value in (
+            ("is_call", 0), ("spread_pct", 1.0), ("otm_pct", 0.3),
+            ("target_vs_entry_pct", 7.0),
+        ):
+            with self.subTest(key=key):
+                self.assertTrue(
+                    b.rule_d12_failures({**good(), key: value})
+                )
+
+    def test_replay_of_the_12_real_rule_d_alerts(self):
+        # (name, target vs entry %, spread %, call OTM %, hit)
+        alerts = [
+            ("27 Nov COFORGE", 8.99, 0.745, 0.468, True),
+            ("27 Nov DIXON", 15.92, 0.391, 0.495, True),
+            ("30 Nov ADANIGREEN", 10.02, 0.501, 0.525, True),
+            ("1 Dec COFORGE", 7.83, 0.450, 0.459, True),
+            ("2 Dec SIEMENS", 7.44, 0.888, 0.428, True),
+            ("3 Dec DMART", 7.52, 0.801, 0.569, True),
+            ("4 Dec KOTAKBANK", 7.55, 0.930, 0.470, True),
+            ("4 Dec LODHA", 13.25, 0.920, 0.490, False),
+            ("7 Dec MPHASIS", 8.64, 0.890, 0.610, True),
+            ("7 Dec DIXON", 10.42, 0.610, 0.650, True),
+            ("7 Dec LODHA", 7.84, 0.680, 0.720, True),
+            ("7 Dec MPHASIS", 9.61, 0.940, 0.620, True),
+        ]
+        passed = []
+
+        for name, te, spr, otm, hit in alerts:
+            m = {"is_call": 1, "target_vs_entry_pct": te,
+                 "spread_pct": spr, "otm_pct": otm}
+            self.assertEqual(b.rule_d_failures(m), [], name)
+
+            if not b.rule_d12_failures(m):
+                passed.append((name, hit))
+
+        # D12 drops the two largest targets: DIXON 27 Nov (hit) and the
+        # LODHA 4 Dec miss. Everything it keeps hit.
+        self.assertEqual(len(passed), 10)
+        self.assertTrue(all(h for _, h in passed))
+
+    def test_z_routes_as_main_and_settings(self):
+        flags = {k: False for k in b.RULE_ORDER}
+        flags["Z"] = True
+
+        with patch.object(b, "MAIN_RULES", "Z"), patch.object(
+            b, "MAIN_ALSO_IF", ""
+        ):
+            self.assertEqual(b.rule_header(flags)[0], "MAIN")
+            settings = b.active_filter_settings()
+            self.assertEqual(settings["rule"], "D12")
+            self.assertEqual(settings["max_target_vs_entry_pct"], 12.0)
+            flags["Z"] = False
+            flags["X"] = flags["Y"] = True
+            self.assertEqual(b.rule_header(flags)[0], "SILENT")
+
+    def test_candidate_and_rows_record_d12(self):
+        c = contract(T)
+        c["strike"] = 101
+
+        with patch.object(b, "peer_iv", return_value=0.25), patch.object(
+            b, "bs", return_value=101.5
+        ):
+            value, reason = b.candidate(c, [c], 100, T)
+
+        self.assertIsNone(reason)
+        self.assertIn("rule_d12_failures", value)
+        self.assertEqual(
+            value["rules"]["Z"], not value["rule_d12_failures"]
+        )
+        row = b.snapshot_row(c, [c], 100, T, "non_atm")
+        self.assertIn("rule_d12_failures", row)
+        json.dumps(row, allow_nan=False)
+
+    def test_sector_map_now_covers_previously_missing_stocks(self):
+        for sym in ("SBIN", "ICICIBANK", "ITC", "RELIANCE", "MPHASIS",
+                    "WIPRO", "TATASTEEL", "SRF", "HEROMOTOCO", "LT"):
+            with self.subTest(sym=sym):
+                self.assertIn(sym, b.SECTOR_OF)
+
+        self.assertGreaterEqual(len(b.SECTOR_OF), 135)
+        self.assertEqual(b.SECTOR_OF["KOTAKBANK"], "Nifty Bank")
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class AlertFormatAndExitTests(unittest.TestCase):
+    def setup_scanner(self, directory, header="MAIN | Z✓", channel="MAIN", t=T):
+        scanner = b.Scanner(FakeAPI(), directory)
+        day = {"date": t.date().isoformat(), "counts": {}}
+        scanner.state["days"][day["date"]] = day
+        c = contract(t)
+
+        with patch.object(b, "peer_iv", return_value=0.25), patch.object(
+            b, "bs", return_value=100
+        ):
+            value, _ = b.candidate(c, [c], 100, t)
+
+        value = {
+            **value, "channel": channel, "policy": b.FILTER_POLICY,
+            "header": header,
+        }
+        return scanner, day, c, value
+
+    def test_exact_short_format(self):
+        with tempfile.TemporaryDirectory() as directory:
+            scanner, day, c, value = self.setup_scanner(directory)
+            watch = scanner.add_watch(c, value, T, day)
+            text = scanner.state["outbox"][0]["text"].rstrip("\n")
+
+        self.assertEqual(
+            text,
+            "BUY KOTAKBANK 100 CE AT 95.00 TARGET 100.00 "
+            "STOPLOSS 80.75 | TIME EXIT 11:30\n"
+            f"Rule D12 | 10:00:30 IST | ID {watch['id']}",
+        )
+        self.assertEqual(watch["stoploss_price"], 80.75)
+        self.assertEqual(watch["exit_minutes"], 90)
+
+    def test_rule_name_follows_the_alert_route(self):
+        self.assertEqual(b.alert_rule_name("MAIN via Y | x"), "D")
+        self.assertEqual(b.alert_rule_name("MAIN | x"), "D12")
+
+        with patch.object(b, "MAIN_RULES", "X"):
+            self.assertEqual(b.alert_rule_name("MAIN | x"), "R+IV")
+
+    def test_time_exit_is_capped_before_the_close(self):
+        late = datetime(2026, 12, 4, 14, 30, tzinfo=b.IST)
+        plan = b.exit_plan(100.0, late)
+        self.assertEqual(plan["exit_by"][11:16], "15:15")
+
+        very_late = datetime(2026, 12, 4, 15, 20, tzinfo=b.IST)
+        self.assertEqual(
+            b.exit_plan(100.0, very_late)["exit_by"][11:16], "15:20"
+        )
+
+    def test_stoploss_price_rounds_down_to_a_tick(self):
+        self.assertEqual(b.round_tick_down(80.78), 80.75)
+        self.assertEqual(b.round_tick_down(80.75), 80.75)
+        self.assertEqual(b.round_tick_down(7.999), 7.95)
+
+    def test_switching_off_removes_the_fields(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            b, "STOPLOSS_PCT", 0
+        ), patch.object(b, "EXIT_MINUTES", 0):
+            scanner, day, c, value = self.setup_scanner(directory)
+            watch = scanner.add_watch(c, value, T, day)
+            text = scanner.state["outbox"][0]["text"]
+
+        self.assertNotIn("STOPLOSS", text)
+        self.assertNotIn("TIME EXIT", text)
+        self.assertNotIn("stoploss_price", watch)
+        self.assertNotIn("exit_by", watch)
+
+    def quote(self, price, when):
+        return {
+            "last_price": price,
+            "last_trade_time": str(int(when.timestamp() * 1000)),
+        }
+
+    def test_stoploss_alert_once(self):
+        with tempfile.TemporaryDirectory() as directory:
+            scanner, day, c, value = self.setup_scanner(directory)
+            watch = scanner.add_watch(c, value, T, day)
+            when = datetime(2026, 12, 4, 10, 10, tzinfo=b.IST)
+            scanner.exit_alerts(watch, self.quote(85, when), when, True)
+            self.assertEqual(len(scanner.state["outbox"]), 1)
+            scanner.exit_alerts(watch, self.quote(80.7, when), when, True)
+            scanner.exit_alerts(watch, self.quote(70, when), when, True)
+
+            texts = [m["text"] for m in scanner.state["outbox"]]
+            events = [
+                e for e in self.read(directory) if e["type"] == "stoploss_alert"
+            ]
+
+        self.assertEqual(len(texts), 2)
+        self.assertTrue(
+            texts[1].startswith("STOPLOSS HIT: SELL KOTAKBANK 100 CE | LTP 80.70")
+        )
+        self.assertEqual(watch["stoploss_alert"]["price"], 80.7)
+        self.assertEqual(len(events), 1)
+
+    def read(self, directory):
+        path = Path(directory) / "observations" / "2026-12-04.events.jsonl.gz"
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            return [json.loads(x) for x in stream if x.strip()]
+
+    def test_time_exit_alert_after_exit_by_even_with_stale_quote(self):
+        with tempfile.TemporaryDirectory() as directory:
+            scanner, day, c, value = self.setup_scanner(directory)
+            watch = scanner.add_watch(c, value, T, day)
+            before = datetime(2026, 12, 4, 11, 29, tzinfo=b.IST)
+            scanner.exit_alerts(watch, self.quote(96, before), before, True)
+            self.assertEqual(len(scanner.state["outbox"]), 1)
+
+            after = datetime(2026, 12, 4, 11, 31, tzinfo=b.IST)
+            scanner.exit_alerts(watch, {}, after, False)
+            scanner.exit_alerts(watch, self.quote(97, after), after, True)
+            texts = [m["text"] for m in scanner.state["outbox"]]
+
+        self.assertEqual(len(texts), 2)
+        self.assertEqual(
+            texts[1].splitlines()[0],
+            "TIME EXIT: SELL KOTAKBANK 100 CE | target not reached in 90 min | LTP 94.00",
+        )
+        self.assertIn("time_exit_alert", watch)
+
+    def test_hit_after_exit_alert_is_labelled(self):
+        with tempfile.TemporaryDirectory() as directory:
+            scanner, day, c, value = self.setup_scanner(directory)
+            watch = scanner.add_watch(c, value, T, day)
+            when = datetime(2026, 12, 4, 11, 40, tzinfo=b.IST)
+            scanner.exit_alerts(watch, {}, when, False)
+            scanner.finish(watch, when, 100.5, "fixture")
+            text = scanner.state["outbox"][-1]["text"]
+
+        self.assertTrue(
+            text.startswith(
+                "TARGET HIT (after exit alert): SELL KOTAKBANK 100 CE AT 100.50 TARGET 100.00"
+            ),
+            text,
+        )
+
+    def test_silent_watch_records_plan_but_sends_nothing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            scanner, day, c, value = self.setup_scanner(
+                directory, header="SILENT | Z✗", channel="SILENT"
+            )
+            watch = scanner.add_watch(c, value, T, day)
+
+        self.assertEqual(scanner.state["outbox"], [])
+        self.assertEqual(watch["stoploss_price"], 80.75)
+        self.assertIn("exit_by", watch)
+
+    def test_monitor_quotes_sends_exit_alerts_only_for_main(self):
+        with tempfile.TemporaryDirectory() as directory:
+            scanner, day, c, value = self.setup_scanner(directory)
+            main = scanner.add_watch(c, value, T, day)
+            other = dict(c, key="FO|105CE", strike=105)
+            silent_value = {**value, "channel": "SILENT", "header": "SILENT | x"}
+            silent = scanner.add_watch(other, silent_value, T, day)
+            when = datetime(2026, 12, 4, 10, 20, tzinfo=b.IST)
+
+            class QuoteAPI:
+                def quotes(self, keys):
+                    return {
+                        k: {
+                            "last_price": 70,
+                            "last_trade_time": str(int(when.timestamp() * 1000)),
+                        }
+                        for k in keys
+                    }
+
+            scanner.api = QuoteAPI()
+            scanner.last_quotes = float("-inf")
+
+            with patch.object(b, "now", return_value=when):
+                scanner.monitor_quotes(when)
+
+            texts = [m["text"] for m in scanner.state["outbox"]]
+
+        # texts[0] is the BUY alert of the MAIN watch itself.
+        self.assertEqual(len(texts), 2)
+        self.assertTrue(texts[0].startswith("BUY KOTAKBANK 100 CE"))
+        self.assertTrue(texts[1].startswith("STOPLOSS HIT: SELL KOTAKBANK 100 CE"))
+        self.assertIn("stoploss_alert", main)
+        self.assertNotIn("stoploss_alert", silent)
