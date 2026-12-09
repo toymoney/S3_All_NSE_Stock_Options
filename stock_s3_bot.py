@@ -3396,4 +3396,344 @@ class Scanner:
             (
                 f'Stocks in universe: {day["universe_count"]}; '
                 "stocks with a successful latest chain check: "
-            
+                f"{successful_chains}"
+            ),
+            (
+                f'Completed sweeps: {day["sweeps"]}; '
+                "last completed sweep: "
+                f'{day.get("last_sweep_finished", "none")}'
+            ),
+            (
+                "Last sweep duration: "
+                f'{day.get("last_sweep_seconds", "unknown")} seconds'
+            ),
+            (
+                f"All records: {len(rows)} | "
+                f'model targets touched: {counts["VALUE_REACHED"]}'
+            ),
+            (
+                "No touch in monitored full-minute bars: "
+                f'{counts["NO_TOUCH_IN_MONITORED_BARS"]} | '
+                f'unverified: {counts["UNVERIFIED_AT_REPORT"]}'
+            ),
+            (
+                "The partial entry minute is excluded from candle "
+                "checks; its unobserved movements are unknown."
+            ),
+            (
+                "A model-value touch is not a profitable buy trade. "
+                "DOWN watches describe falling option premiums."
+            ),
+            "",
+        ]
+
+        for name, group in (("MAIN", main), ("SILENT", silent)):
+            for side in ("CE", "PE"):
+                subset = [
+                    watch for watch in group
+                    if watch["side"] == side
+                ]
+                lines.append(
+                    f"{name} {side}: "
+                    f"{hits(subset)}/{len(subset)} targets touched"
+                )
+
+        lines.append("")
+        lines += self.rule_lab(rows, "RULE LAB | THIS DAY")
+
+        every = [
+            watch for watch in self.state["watches"]
+            if watch.get("policy") == FILTER_POLICY
+        ]
+        days = len({watch["day"] for watch in every})
+
+        if days > 1:
+            lines += [""] + self.rule_lab(
+                every,
+                (
+                    f"RULE LAB | ALL DAYS SO FAR "
+                    f"({days} days; this report includes today)"
+                ),
+            )
+
+        lines += [""] + self.observation_summary(day)
+
+        lines += ["", "MAIN ALERTS"]
+        lines += (
+            [self.record_line(watch) for watch in main]
+            or ["none"]
+        )
+
+        if silent:
+            lines += [
+                "",
+                "SILENT RECORDS "
+                "(header shows each rule: ✓ passed, ✗ failed)",
+            ]
+
+            if REPORT_SILENT_LINES:
+                lines += [
+                    self.record_line(watch)
+                    for watch in silent
+                ]
+            else:
+                lines += [
+                    "(per-record lines hidden; set "
+                    "REPORT_SILENT_LINES=true to list them; "
+                    "the saved JSON report has all of them)"
+                ]
+
+        if legacy:
+            lines += ["", "LEGACY WATCHES"]
+            lines += [
+                self.record_line(watch)
+                for watch in legacy
+            ]
+
+        lines += [
+            "",
+            "WHY CONTRACTS WERE SKIPPED "
+            "(checks, not unique contracts)",
+        ]
+
+        lines += [
+            f"{key}: {value}"
+            for key, value in sorted(day["counts"].items())
+        ]
+
+        if day.get("last_error"):
+            lines.append(
+                "Last data issue: " + day["last_error"]
+            )
+
+        text = "\n".join(lines)
+        folder = self.directory / "reports"
+
+        (folder / f'{day["date"]}.txt').write_text(
+            text,
+            encoding="utf-8",
+        )
+
+        (folder / f'{day["date"]}.json').write_text(
+            json.dumps(
+                {"day": day, "watches": rows},
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
+
+        self.compress_observations(day)
+        self.emit("report-" + day["date"], text)
+        day["reported"] = True
+        self.save()
+
+    def tick(self, t):
+        if t.weekday() >= 5:
+            return
+
+        day = self.prepare(t)
+
+        self.emit(
+            "online-" + FILTER_POLICY + "-" + day["date"],
+            (
+                f'S3 STOCK OPTIONS ONLINE | {day["date"]} '
+                "| ACTIVITY RESEARCH V7\n"
+                "BUY-ONLY ATM: CE or PE, only when its premium "
+                "must RISE to the target.\n"
+                f"Universe: {len(self.universe)} NSE F&O stocks; "
+                "expiry more than 5 calendar days away "
+                "(automatic rollover). "
+                "ATM ±2 supplies IV peers; only ATM can alert.\n"
+                f"Main alert filter ({MAIN_RULES}): "
+                + " AND ".join(RULE_TEXT[k] for k in MAIN_RULES)
+                + "\n"
+                "Broader research candidate gap: "
+                f"{GAP * 100:g}% to below {MAX_GAP * 100:g}%. "
+                + (
+                    "Also alerts (MAIN via Y) when Rule D passes: "
+                    f'{RULE_TEXT["Y"]}\n'
+                    if "Y" in MAIN_ALSO_IF
+                    else ""
+                )
+                + (
+                    "Alert format: BUY <stock> <strike> <CE/PE> AT <ask> "
+                    "TARGET <price> STOPLOSS <price> | TIME EXIT <time>. "
+                    "Stoploss and time-exit alerts follow if they trigger.\n"
+                    if STOPLOSS_PCT > 0 or EXIT_MINUTES > 0
+                    else ""
+                )
+                + "Candidates failing the main filter are recorded silently; the other rules are comparison only unless set as an alert route.\n"
+                f"{rule_legend()}\n"
+                "R entries 09:20 to before 15:00 IST, Mon-Fri. "
+                "Scanning and silent recording continue until 15:20 IST. "
+                "Every ATM contract and available peer band scanned "
+                "is logged for later filter checks. "
+                "One active MAIN and one active SILENT record "
+                "per stock. Daily report around 16:15 IST."
+            ),
+        )
+
+        for date, old in list(self.state["days"].items()):
+            if date < day["date"] and not old.get("reported"):
+                self.report(old, t)
+
+        if t.time() >= dt_time(16, 15):
+            self.report(day, t)
+            return
+
+        if not dt_time(9, 20) <= t.time() <= dt_time(16, 15):
+            return
+
+        if t.time() <= stock_close(t):
+            self.monitor_quotes(t)
+
+        self.monitor_candles(
+            now(),
+            budget=1 if t.time() <= stock_close(t) else 10,
+        )
+
+        if t.time() <= stock_close(t):
+            try:
+                self.poll_market_context(day, now())
+            except AuthError:
+                raise
+            except Exception:  # context is recording only
+                self.count(day, "context_error")
+
+        if t.time() <= alert_cutoff(t):
+            self.scan_one(day, now())
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--mode",
+        choices=["test", "run", "once"],
+        default="run",
+    )
+    args = parser.parse_args()
+
+    scanner = Scanner(API())
+    start = now()
+
+    if args.mode == "test":
+        scanner.prepare(start)
+        underlying = scanner.universe[0]
+        chain = scanner.api.chain(
+            underlying,
+            scanner.metadata,
+        )
+
+        band_count = (
+            len(select_band(chain, chain[0]["spot"]))
+            if chain
+            else 0
+        )
+
+        scanner.emit(
+            "test-" + iso(start),
+            (
+                "S3 stock scanner connection OK. "
+                f"Discovered {len(scanner.universe)} "
+                "stock-option underlyings.\n"
+                f'Sample API check {underlying["symbol"]}: '
+                f"{len(chain)} contracts in full chain; "
+                f"{band_count} IV-support contracts at ATM ±2.\n"
+                "New alerts: BUY-ONLY ATM CE or PE.\n"
+                f'Main filter X (R + IV): {RULE_TEXT["X"]}\n'
+                "This verifies connectivity, not signal quality."
+            ),
+        )
+
+        for _ in range(3):
+            scanner.flush()
+
+        scanner.sync(force=True)
+        return
+
+    if start.time() < dt_time(13, 30):
+        end = start.replace(
+            hour=14,
+            minute=10,
+            second=0,
+            microsecond=0,
+        )
+    else:
+        end = start.replace(
+            hour=16,
+            minute=45,
+            second=0,
+            microsecond=0,
+        )
+
+    end = min(end, start + timedelta(hours=5, minutes=15))
+    failures = 0
+
+    try:
+        while True:
+            t = now()
+
+            try:
+                scanner.tick(t)
+                scanner.flush()
+                scanner.sync()
+                failures = 0
+
+            except AuthError:
+                raise
+
+            except Exception as error:
+                failures += 1
+
+                reason = (
+                    str(error)
+                    if isinstance(error, RuntimeError)
+                    else type(error).__name__
+                )
+
+                print(f"{t:%H:%M} {reason}", flush=True)
+
+                if failures in (1, 10):
+                    scanner.emit(
+                        f"error-{t:%Y%m%d%H}-{failures}",
+                        "S3 stock scanner issue: " + reason,
+                    )
+
+                    try:
+                        scanner.flush()
+                    except Exception:
+                        pass
+
+                scanner.save()
+
+                if failures >= 20:
+                    raise RuntimeError(
+                        "20 consecutive failures; "
+                        "check workflow logs"
+                    ) from None
+
+                time.sleep(15)
+
+            if (
+                args.mode == "once"
+                or now() >= end
+                or t.weekday() >= 5
+            ):
+                break
+
+            current = now()
+
+            time.sleep(
+                2
+                if dt_time(9, 20)
+                <= current.time()
+                <= alert_cutoff(current)
+                else 15
+            )
+
+    finally:
+        scanner.sync(force=True)
+
+
+if __name__ == "__main__":
+    main()
