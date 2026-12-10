@@ -1,0 +1,535 @@
+S3 STOCK OPTIONS DAILY REPORT | 2026-12-10
+MAIN ALERTS sent to Telegram (all of Z passed): 3; 1 targets touched; touch rate 33.3%
+SILENT RECORDS (failed at least one main rule; no Telegram alert): 138; 104 targets touched; touch rate 75.4%
+Legacy watches from earlier rules: 0; included separately in the full totals below.
+Stocks in universe: 218; stocks with a successful latest chain check: 218
+Completed sweeps: 18; last completed sweep: 2026-12-10T15:17:46.344548+05:30
+Last sweep duration: 1255 seconds
+All records: 141 | model targets touched: 105
+No touch in monitored full-minute bars: 36 | unverified: 0
+The partial entry minute is excluded from candle checks; its unobserved movements are unknown.
+A model-value touch is not a profitable buy trade. DOWN watches describe falling option premiums.
+
+MAIN CE: 1/3 targets touched
+MAIN PE: 0/0 targets touched
+SILENT CE: 7/22 targets touched
+SILENT PE: 97/116 targets touched
+
+RULE LAB | THIS DAY
+Rules: T=tier OI (gap below 17%: any; 17-<30%: >= 2000 lots) | D=depth >= 3 lots on best bid AND ask | O=OI >= 500 lots | A=last trade <= 10 s old | V=volume/OI <= 3 | G=gamma >= 0.006 | E=|delta| >= 0.35 | I=IV <= 28% | P=gap 15% to below 17% AND depth >= 3 lots on best bid and ask | S=gap 5% to 8% AND alert before 15:00 IST | Q=5<=gap<7%; ask upside>=5%; |delta|>=0.50; IV<=28%; OI>=500 lots; volume>=100 lots; spread<=1%; trade age 0..40s; depth>=1 lot each | R=volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day | X=R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day | Y=Rule D: call only; target/entry LTP-1>=7.39%; spread<=0.978%; call OTM by >=0.424% of spot | Z=Rule D12 = Rule D and target/entry LTP-1<=12%; first qualifying contract alert/day
+Records: 141; resolved: 141 (touch rate counts only resolved records)
+T pass 105/141 (74.5%), misses end -9% vs entry on average | fail 0/0 (n/a)
+D pass 20/21 (95.2%), misses end -4% vs entry on average | fail 85/120 (70.8%), misses end -9% vs entry on average
+O pass 64/86 (74.4%), misses end -11% vs entry on average | fail 41/55 (74.5%), misses end -6% vs entry on average
+A pass 39/51 (76.5%), misses end -10% vs entry on average | fail 66/90 (73.3%), misses end -9% vs entry on average
+V pass 99/134 (73.9%), misses end -9% vs entry on average | fail 6/7 (85.7%), misses end -6% vs entry on average
+G pass 47/56 (83.9%), misses end -14% vs entry on average | fail 58/85 (68.2%), misses end -7% vs entry on average
+E pass 105/141 (74.5%), misses end -9% vs entry on average | fail 0/0 (n/a)
+I pass 58/72 (80.6%), misses end -7% vs entry on average | fail 47/69 (68.1%), misses end -11% vs entry on average
+P pass 0/0 (n/a) | fail 105/141 (74.5%), misses end -9% vs entry on average
+S pass 85/111 (76.6%), misses end -8% vs entry on average | fail 20/30 (66.7%), misses end -12% vs entry on average
+Q pass 1/1 (100.0%) | fail 104/140 (74.3%), misses end -9% vs entry on average
+R pass 6/7 (85.7%), misses end -6% vs entry on average | fail 99/134 (73.9%), misses end -9% vs entry on average
+X pass 3/3 (100.0%) | fail 102/138 (73.9%), misses end -9% vs entry on average
+Y pass 1/3 (33.3%), misses end -11% vs entry on average | fail 104/138 (75.4%), misses end -9% vs entry on average
+Z pass 1/3 (33.3%), misses end -11% vs entry on average | fail 104/138 (75.4%), misses end -9% vs entry on average
+MAIN channel (Z): 1/3 (33.3%), misses end -11% vs entry on average
+Gap 5-8%: all records 86/113 (76.1%), misses end -8% vs entry on average | MAIN channel 0/0 (n/a)
+Gap 8-15%: all records 19/27 (70.4%), misses end -12% vs entry on average | MAIN channel 1/3 (33.3%), misses end -11% vs entry on average
+Gap 15-30%: all records 0/1 (0.0%), misses end -31% vs entry on average | MAIN channel 0/0 (n/a)
+All main rules except Z passed: 105/141 (74.5%), misses end -9% vs entry on average
+9/15 rules passed: 3/3 (100.0%)
+8/15 rules passed: 17/18 (94.4%), misses end +2% vs entry on average
+7/15 rules passed: 16/22 (72.7%), misses end -12% vs entry on average
+6/15 rules passed: 27/34 (79.4%), misses end -14% vs entry on average
+5/15 rules passed: 30/47 (63.8%), misses end -6% vs entry on average
+4/15 rules passed: 11/15 (73.3%), misses end -11% vs entry on average
+3/15 rules passed: 1/2 (50.0%), misses end -10% vs entry on average
+
+RULE LAB | ALL DAYS SO FAR (9 days; this report includes today)
+Rules: T=tier OI (gap below 17%: any; 17-<30%: >= 2000 lots) | D=depth >= 3 lots on best bid AND ask | O=OI >= 500 lots | A=last trade <= 10 s old | V=volume/OI <= 3 | G=gamma >= 0.006 | E=|delta| >= 0.35 | I=IV <= 28% | P=gap 15% to below 17% AND depth >= 3 lots on best bid and ask | S=gap 5% to 8% AND alert before 15:00 IST | Q=5<=gap<7%; ask upside>=5%; |delta|>=0.50; IV<=28%; OI>=500 lots; volume>=100 lots; spread<=1%; trade age 0..40s; depth>=1 lot each | R=volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day | X=R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day | Y=Rule D: call only; target/entry LTP-1>=7.39%; spread<=0.978%; call OTM by >=0.424% of spot | Z=Rule D12 = Rule D and target/entry LTP-1<=12%; first qualifying contract alert/day
+Records: 756; resolved: 659 (touch rate counts only resolved records)
+T pass 429/651 (65.9%), misses end -10% vs entry on average | fail 3/8 (37.5%), misses end -7% vs entry on average
+D pass 59/85 (69.4%), misses end -10% vs entry on average | fail 373/574 (65.0%), misses end -10% vs entry on average
+O pass 242/361 (67.0%), misses end -10% vs entry on average | fail 190/298 (63.8%), misses end -10% vs entry on average
+A pass 148/213 (69.5%), misses end -12% vs entry on average | fail 284/446 (63.7%), misses end -9% vs entry on average
+V pass 402/605 (66.4%), misses end -10% vs entry on average | fail 30/54 (55.6%), misses end -10% vs entry on average
+G pass 181/263 (68.8%), misses end -9% vs entry on average | fail 251/396 (63.4%), misses end -10% vs entry on average
+E pass 432/659 (65.6%), misses end -10% vs entry on average | fail 0/0 (n/a)
+I pass 256/359 (71.3%), misses end -9% vs entry on average | fail 176/300 (58.7%), misses end -10% vs entry on average
+P pass 0/0 (n/a) | fail 432/659 (65.6%), misses end -10% vs entry on average
+S pass 342/475 (72.0%), misses end -11% vs entry on average | fail 90/184 (48.9%), misses end -8% vs entry on average
+Q pass 8/11 (72.7%), misses end -7% vs entry on average | fail 424/648 (65.4%), misses end -10% vs entry on average
+R pass 27/47 (57.4%), misses end -10% vs entry on average | fail 405/612 (66.2%), misses end -10% vs entry on average
+X pass 16/27 (59.3%), misses end -7% vs entry on average | fail 416/632 (65.8%), misses end -10% vs entry on average
+Y pass 6/11 (54.5%), misses end -23% vs entry on average | fail 426/648 (65.7%), misses end -10% vs entry on average
+Z pass 1/4 (25.0%), misses end -14% vs entry on average | fail 431/655 (65.8%), misses end -10% vs entry on average
+MAIN channel (Z): 21/38 (55.3%), misses end -14% vs entry on average
+Gap 5-8%: all records 357/514 (69.5%), misses end -10% vs entry on average | MAIN channel 15/25 (60.0%), misses end -19% vs entry on average
+Gap 8-15%: all records 72/131 (55.0%), misses end -11% vs entry on average | MAIN channel 5/11 (45.5%), misses end -6% vs entry on average
+Gap 15-30%: all records 3/14 (21.4%), misses end -9% vs entry on average | MAIN channel 1/2 (50.0%), misses end -10% vs entry on average
+All main rules except Z passed: 432/659 (65.6%), misses end -10% vs entry on average
+10/15 rules passed: 0/1 (0.0%), misses end -16% vs entry on average
+9/15 rules passed: 11/13 (84.6%), misses end -4% vs entry on average
+8/15 rules passed: 49/62 (79.0%), misses end -9% vs entry on average
+7/15 rules passed: 80/116 (69.0%), misses end -12% vs entry on average
+6/15 rules passed: 118/165 (71.5%), misses end -10% vs entry on average
+5/15 rules passed: 108/175 (61.7%), misses end -10% vs entry on average
+4/15 rules passed: 54/94 (57.4%), misses end -9% vs entry on average
+3/15 rules passed: 10/29 (34.5%), misses end -8% vs entry on average
+2/15 rules passed: 2/4 (50.0%), misses end -4% vs entry on average
+
+OBSERVATION LOG | 25692 snapshots of 2452 ATM contracts in 218 stocks, each with bid, ask, depth, OI, volume, last trade, IV, greeks and model value, saved to observations/2026-12-10.jsonl.gz (every contract scanned, whether or not an alert was sent)
+Snapshots by result: non_atm 17796, stale_option_or_missing_quote 1887, insufficient_peer_iv 1878, sell_direction_excluded 1850, gap_below_threshold 1590, CANDIDATE 422, no_liquid_contracts 130, liquidity 109, atm_shift_during_request 28, stale_underlying 2
+
+FILTER FUNNEL | first sighting of each contract valued at least 5% above its price. "Later traded at/above value" is checked only at scan times, so it understates real touches
+non_atm: 235 contracts, 147 later traded at/above the model value (63%)
+silent record: 79 contracts, 47 later traded at/above the model value (59%)
+stale_option_or_missing_quote: 61 contracts, 37 later traded at/above the model value (61%)
+gap_below_threshold: 35 contracts, 23 later traded at/above the model value (66%)
+candidate not recorded (blocked_by_open_watch): 5 contracts, 4 later traded at/above the model value (80%)
+atm_shift_during_request: 1 contracts, 1 later traded at/above the model value (100%)
+liquidity: 1 contracts, 1 later traded at/above the model value (100%)
+
+MAIN ALERTS
+MAIN | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✓ Z✓ | 7/15 rules passed | MPHASIS 2450 CE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹64.50; fixed target ₹72.05
+Rule values: OI 783 lots | last trade 9.5s ago | vol/OI 2.55 | depth 1 lots | gamma 0.00210; touch ₹73.25 at 12:37:47 IST (fresh polled LTP)
+MAIN | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✓ Z✓ | 7/15 rules passed | SBILIFE 1820 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹33.80; fixed target ₹36.81
+Rule values: OI 575 lots | last trade 24.4s ago | vol/OI 0.77 | depth 1 lots | gamma 0.00420; last observed ₹25.50 at 15:45:00; gap +30.7%
+MAIN | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✓ Z✓ | 8/15 rules passed | BOSCHLTD 57000 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹1255.35; fixed target ₹1376.80
+Rule values: OI 1314 lots | last trade 3.3s ago | vol/OI 1.27 | depth 1 lots | gamma 0.00010; last observed ₹1281.05 at 15:45:00; gap +7.0%
+
+SILENT RECORDS (header shows each rule: ✓ passed, ✗ failed)
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | 360ONE 1280 CE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹35.00; fixed target ₹38.92
+Rule values: OI 288 lots | last trade 7.8s ago | vol/OI 0.39 | depth 1 lots | gamma 0.00430; touch ₹39.60 at 09:21:10 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | ADANIENT 2500 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹59.55; fixed target ₹64.66
+Rule values: OI 1537 lots | last trade 2.5s ago | vol/OI 0.08 | depth 1 lots | gamma 0.00200; touch ₹64.66 at 09:26:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹63.00
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | AMBER 6900 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹239.70; fixed target ₹259.31
+Rule values: OI 662 lots | last trade 10.2s ago | vol/OI 0.13 | depth 1 lots | gamma 0.00070; last observed ₹158.50 at 15:45:00; gap +38.9%
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | APOLLOHOSP 9300 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹176.60; fixed target ₹188.30
+Rule values: OI 684 lots | last trade 3.0s ago | vol/OI 0.04 | depth 1 lots | gamma 0.00070; touch ₹189.65 at 09:51:29 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | AXISBANK 1420 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹22.70; fixed target ₹24.58
+Rule values: OI 1615 lots | last trade 4.3s ago | vol/OI 0.15 | depth 2 lots | gamma 0.00560; touch ₹24.60 at 09:25:19 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | BOSCHLTD 57500 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹1294.15; fixed target ₹1436.35
+Rule values: OI 228 lots | last trade 5.3s ago | vol/OI 0.31 | depth 1 lots | gamma 0.00010; last observed ₹1109.65 at 15:45:00; gap +22.7%
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | DIXON 12750 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹454.10; fixed target ₹534.39
+Rule values: OI 1645 lots | last trade 3.9s ago | vol/OI 0.31 | depth 1 lots | gamma 0.00030; last observed ₹313.00 at 15:45:00; gap +41.4%
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | DLF 790 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹15.55; fixed target ₹16.74
+Rule values: OI 543 lots | last trade 65.6s ago | vol/OI 0.09 | depth 1 lots | gamma 0.00790; touch ₹16.75 at 09:39:52 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | HINDALCO 920 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹17.20; fixed target ₹18.78
+Rule values: OI 1511 lots | last trade 20.7s ago | vol/OI 0.16 | depth 2 lots | gamma 0.00720; touch ₹18.90 at 09:47:13 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | HINDZINC 550 CE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹13.85; fixed target ₹14.60
+Rule values: OI 1745 lots | last trade 3.0s ago | vol/OI 0.27 | depth 1 lots | gamma 0.01000; touch ₹14.60 at 10:32:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹14.45
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | JINDALSTEL 1140 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹28.70; fixed target ₹31.42
+Rule values: OI 381 lots | last trade 4.1s ago | vol/OI 0.35 | depth 1 lots | gamma 0.00550; touch ₹31.70 at 09:36:45 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | KALYANKJIL 720 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹25.75; fixed target ₹27.57
+Rule values: OI 447 lots | last trade 1.9s ago | vol/OI 0.28 | depth 1 lots | gamma 0.00540; touch ₹28.20 at 09:30:34 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 3/15 rules passed | KFINTECH 980 CE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹26.90; fixed target ₹30.26
+Rule values: OI 485 lots | last trade 40.6s ago | vol/OI 0.13 | depth 1 lots | gamma 0.00490; touch ₹33.90 at 12:33:32 IST (fresh polled LTP)
+SILENT | T✓ D✓ O✓ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | KOTAKBANK 515 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹7.90; fixed target ₹8.43
+Rule values: OI 609 lots | last trade 13.9s ago | vol/OI 0.16 | depth 3 lots | gamma 0.01630; touch ₹8.50 at 09:36:45 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | LT 4150 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹61.40; fixed target ₹66.54
+Rule values: OI 1296 lots | last trade 25.3s ago | vol/OI 0.11 | depth 1 lots | gamma 0.00210; touch ₹66.75 at 09:36:45 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | LTF 270 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹7.85; fixed target ₹8.32
+Rule values: OI 1047 lots | last trade 19.5s ago | vol/OI 0.25 | depth 1 lots | gamma 0.01920; last observed ₹5.70 at 15:45:00; gap +31.5%
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | LTM 4500 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹143.40; fixed target ₹155.13
+Rule values: OI 683 lots | last trade 7.1s ago | vol/OI 0.44 | depth 1 lots | gamma 0.00110; touch ₹160.00 at 09:59:51 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✓ V✓ G✓ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | MARICO 930 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹12.85; fixed target ₹14.08
+Rule values: OI 272 lots | last trade 9.4s ago | vol/OI 0.44 | depth 2 lots | gamma 0.00930; touch ₹14.10 at 10:16:44 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | MPHASIS 2450 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹70.95; fixed target ₹79.99
+Rule values: OI 685 lots | last trade 1.4s ago | vol/OI 2.15 | depth 1 lots | gamma 0.00200; last observed ₹69.15 at 15:45:00; gap +13.5%
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | NATIONALUM 305 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹7.95; fixed target ₹8.40
+Rule values: OI 349 lots | last trade 70.0s ago | vol/OI 0.12 | depth 2 lots | gamma 0.01620; touch ₹8.45 at 09:45:05 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | PIDILITIND 1600 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹31.65; fixed target ₹33.98
+Rule values: OI 262 lots | last trade 28.0s ago | vol/OI 0.05 | depth 2 lots | gamma 0.00430; last observed ₹30.10 at 15:45:00; gap +11.4%
+SILENT | T✓ D✓ O✓ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | RECLTD 290 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹5.40; fixed target ₹5.76
+Rule values: OI 737 lots | last trade 121.9s ago | vol/OI 0.11 | depth 5 lots | gamma 0.02180; touch ₹5.80 at 09:50:26 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | RELIANCE 1320 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹25.20; fixed target ₹27.59
+Rule values: OI 4388 lots | last trade 11.6s ago | vol/OI 0.19 | depth 1 lots | gamma 0.00570; touch ₹27.59 at 09:48:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹27.35
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | SBICARD 570 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹14.90; fixed target ₹16.12
+Rule values: OI 663 lots | last trade 79.4s ago | vol/OI 0.03 | depth 1 lots | gamma 0.00980; touch ₹16.55 at 09:42:56 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | SBILIFE 1820 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹39.05; fixed target ₹41.81
+Rule values: OI 554 lots | last trade 8.1s ago | vol/OI 0.50 | depth 2 lots | gamma 0.00410; last observed ₹25.50 at 15:45:00; gap +39.0%
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | SOLARINDS 20500 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹504.90; fixed target ₹534.81
+Rule values: OI 372 lots | last trade 9.4s ago | vol/OI 0.38 | depth 1 lots | gamma 0.00020; touch ₹538.60 at 09:50:26 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | SONACOMS 980 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹24.50; fixed target ₹26.49
+Rule values: OI 146 lots | last trade 98.2s ago | vol/OI 0.19 | depth 1 lots | gamma 0.00570; touch ₹26.49 at 09:38:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹26.45
+SILENT | T✓ D✓ O✓ A✓ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | TMPV 260 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹7.20; fixed target ₹7.67
+Rule values: OI 3305 lots | last trade 3.7s ago | vol/OI 0.09 | depth 7 lots | gamma 0.02150; touch ₹7.70 at 09:38:50 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | UNITDSPR 1460 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹27.45; fixed target ₹30.09
+Rule values: OI 476 lots | last trade 3.2s ago | vol/OI 0.16 | depth 1 lots | gamma 0.00450; touch ₹31.25 at 09:59:51 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | VEDL 240 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹6.39; fixed target ₹6.83
+Rule values: OI 1844 lots | last trade 20.4s ago | vol/OI 0.12 | depth 1 lots | gamma 0.02100; touch ₹6.86 at 12:08:47 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | ADANIPORTS 1900 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹39.65; fixed target ₹41.86
+Rule values: OI 1632 lots | last trade 76.6s ago | vol/OI 0.22 | depth 2 lots | gamma 0.00360; touch ₹42.65 at 09:42:56 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | ANANDRATHI 2440 CE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹34.55; fixed target ₹36.43
+Rule values: OI 557 lots | last trade 20.6s ago | vol/OI 0.05 | depth 1 lots | gamma 0.00510; touch ₹37.00 at 09:42:56 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | ASTRAL 1240 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹26.75; fixed target ₹28.97
+Rule values: OI 610 lots | last trade 28.7s ago | vol/OI 0.09 | depth 1 lots | gamma 0.00530; touch ₹29.00 at 09:59:51 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | AUROPHARMA 1900 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹33.80; fixed target ₹36.10
+Rule values: OI 612 lots | last trade 44.4s ago | vol/OI 0.29 | depth 1 lots | gamma 0.00380; touch ₹37.05 at 09:47:13 IST (fresh polled LTP)
+SILENT | T✓ D✓ O✓ A✓ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 9/15 rules passed | BEL 420 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹8.05; fixed target ₹8.63
+Rule values: OI 2100 lots | last trade 1.5s ago | vol/OI 0.45 | depth 17 lots | gamma 0.01610; touch ₹8.63 at 09:42:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹8.55
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | HAL 5700 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹146.95; fixed target ₹157.11
+Rule values: OI 471 lots | last trade 0.5s ago | vol/OI 1.58 | depth 1 lots | gamma 0.00100; touch ₹162.00 at 09:50:26 IST (fresh polled LTP)
+SILENT | T✓ D✓ O✗ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | INDUSTOWER 375 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹7.10; fixed target ₹7.55
+Rule values: OI 436 lots | last trade 79.0s ago | vol/OI 0.10 | depth 3 lots | gamma 0.01860; touch ₹7.60 at 15:01:42 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | LUPIN 2100 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹41.60; fixed target ₹44.53
+Rule values: OI 932 lots | last trade 0.6s ago | vol/OI 0.20 | depth 2 lots | gamma 0.00350; touch ₹45.60 at 09:53:34 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | NESTLEIND 1290 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹21.20; fixed target ₹22.91
+Rule values: OI 219 lots | last trade 156.0s ago | vol/OI 0.12 | depth 2 lots | gamma 0.00590; touch ₹22.91 at 12:38:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹23.00
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | NYKAA 380 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹10.30; fixed target ₹10.99
+Rule values: OI 560 lots | last trade 30.2s ago | vol/OI 1.53 | depth 2 lots | gamma 0.01600; last observed ₹6.15 at 15:45:00; gap +44.0%
+SILENT | T✓ D✓ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | RELIANCE 1310 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹22.15; fixed target ₹23.70
+Rule values: OI 1350 lots | last trade 2.7s ago | vol/OI 0.69 | depth 3 lots | gamma 0.00560; touch ₹23.70 at 10:02:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹23.60
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | SONACOMS 970 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹22.65; fixed target ₹24.57
+Rule values: OI 81 lots | last trade 27.0s ago | vol/OI 0.58 | depth 1 lots | gamma 0.00570; touch ₹24.85 at 11:53:47 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | SUPREMEIND 3100 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹77.40; fixed target ₹81.73
+Rule values: OI 292 lots | last trade 28.8s ago | vol/OI 0.46 | depth 1 lots | gamma 0.00190; touch ₹81.95 at 10:00:56 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | UNIONBANK 210 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹5.37; fixed target ₹5.73
+Rule values: OI 746 lots | last trade 23.3s ago | vol/OI 0.27 | depth 1 lots | gamma 0.02420; last observed ₹4.34 at 15:45:00; gap +24.3%
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | WAAREEENER 2400 CE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹65.05; fixed target ₹73.00
+Rule values: OI 2054 lots | last trade 10.2s ago | vol/OI 0.31 | depth 1 lots | gamma 0.00250; touch ₹73.00 at 10:38:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹70.90
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | ASHOKLEY 150 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹4.10; fixed target ₹4.35
+Rule values: OI 2660 lots | last trade 12.2s ago | vol/OI 0.11 | depth 1 lots | gamma 0.03440; touch ₹4.35 at 11:57:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹4.32
+SILENT | T✓ D✓ O✓ A✓ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | BHEL 430 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹10.20; fixed target ₹10.82
+Rule values: OI 1476 lots | last trade 5.6s ago | vol/OI 0.55 | depth 4 lots | gamma 0.01160; touch ₹10.82 at 10:03:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹10.90
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | CHOLAFIN 1760 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹44.00; fixed target ₹46.34
+Rule values: OI 342 lots | last trade 7.6s ago | vol/OI 0.18 | depth 1 lots | gamma 0.00340; last observed ₹38.00 at 15:45:00; gap +18.0%
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | CUMMINSIND 4300 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹94.90; fixed target ₹103.53
+Rule values: OI 788 lots | last trade 111.9s ago | vol/OI 0.29 | depth 1 lots | gamma 0.00130; touch ₹107.05 at 10:27:20 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | EICHERMOT 8200 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹134.65; fixed target ₹143.90
+Rule values: OI 906 lots | last trade 0.5s ago | vol/OI 0.52 | depth 1 lots | gamma 0.00090; touch ₹144.00 at 10:14:38 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | HEROMOTOCO 5450 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹107.40; fixed target ₹117.97
+Rule values: OI 254 lots | last trade 1.4s ago | vol/OI 0.60 | depth 1 lots | gamma 0.00120; touch ₹120.55 at 11:54:50 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | KALYANKJIL 710 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹27.85; fixed target ₹29.41
+Rule values: OI 631 lots | last trade 36.2s ago | vol/OI 0.97 | depth 2 lots | gamma 0.00560; last observed ₹27.00 at 15:45:00; gap +8.2%
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | LT 4100 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹54.50; fixed target ₹59.16
+Rule values: OI 2676 lots | last trade 9.2s ago | vol/OI 0.26 | depth 1 lots | gamma 0.00210; last observed ₹54.45 at 15:45:00; gap +8.0%
+SILENT | T✓ D✓ O✗ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | NTPC 317.5 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹4.65; fixed target ₹5.01
+Rule values: OI 465 lots | last trade 88.3s ago | vol/OI 1.29 | depth 3 lots | gamma 0.02660; touch ₹5.01 at 10:37:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹5.00
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | PIIND 1600 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹47.00; fixed target ₹50.31
+Rule values: OI 2500 lots | last trade 18.9s ago | vol/OI 0.11 | depth 1 lots | gamma 0.00320; touch ₹50.31 at 14:19:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹49.95
+SILENT | T✓ D✗ O✓ A✓ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | TATASTEEL 162.5 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹3.48; fixed target ₹3.73
+Rule values: OI 2398 lots | last trade 8.6s ago | vol/OI 0.22 | depth 2 lots | gamma 0.03840; touch ₹3.76 at 11:24:53 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | TVSMOTOR 4400 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹89.85; fixed target ₹96.93
+Rule values: OI 747 lots | last trade 7.8s ago | vol/OI 0.38 | depth 1 lots | gamma 0.00150; touch ₹96.93 at 10:18:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹96.05
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | CGPOWER 820 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹22.15; fixed target ₹23.68
+Rule values: OI 563 lots | last trade 142.7s ago | vol/OI 1.28 | depth 1 lots | gamma 0.00620; touch ₹23.75 at 11:05:41 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | CROMPTON 195 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹6.46; fixed target ₹7.08
+Rule values: OI 723 lots | last trade 14.6s ago | vol/OI 0.33 | depth 1 lots | gamma 0.02470; touch ₹7.15 at 13:36:13 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | DIVISLAB 12800 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹349.65; fixed target ₹371.45
+Rule values: OI 687 lots | last trade 161.2s ago | vol/OI 0.41 | depth 1 lots | gamma 0.00040; touch ₹381.40 at 13:46:12 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✗ G✗ E✓ I✓ P✗ S✓ Q✗ R✓ X✓ Y✗ Z✗ | 8/15 rules passed | HAL 5550 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹119.25; fixed target ₹125.72
+Rule values: OI 590 lots | last trade 0.8s ago | vol/OI 4.54 | depth 1 lots | gamma 0.00110; touch ₹125.72 at 10:26:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹125.75
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | MOTHERSON 172.5 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹4.70; fixed target ₹4.97
+Rule values: OI 102 lots | last trade 19.4s ago | vol/OI 2.07 | depth 1 lots | gamma 0.03250; touch ₹5.04 at 10:33:45 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | NMDC 67 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹1.59; fixed target ₹1.70
+Rule values: OI 369 lots | last trade 22.6s ago | vol/OI 0.24 | depth 1 lots | gamma 0.09470; touch ₹1.70 at 11:25:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹1.70
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | OIL 430 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹9.35; fixed target ₹10.22
+Rule values: OI 189 lots | last trade 88.1s ago | vol/OI 0.27 | depth 1 lots | gamma 0.01690; last observed ₹8.20 at 15:45:00; gap +19.8%
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | VMM 86 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹2.46; fixed target ₹2.76
+Rule values: OI 35 lots | last trade 82.5s ago | vol/OI 1.26 | depth 1 lots | gamma 0.05790; last observed ₹1.82 at 15:45:00; gap +34.0%
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | ICICIBANK 1660 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹21.00; fixed target ₹22.70
+Rule values: OI 3040 lots | last trade 15.0s ago | vol/OI 0.51 | depth 1 lots | gamma 0.00570; touch ₹22.75 at 14:57:10 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | MOTHERSON 170 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹4.17; fixed target ₹4.47
+Rule values: OI 536 lots | last trade 15.6s ago | vol/OI 1.39 | depth 1 lots | gamma 0.03200; touch ₹4.61 at 13:16:44 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | TORNTPHARM 5000 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹74.00; fixed target ₹82.59
+Rule values: OI 548 lots | last trade 51.6s ago | vol/OI 0.69 | depth 1 lots | gamma 0.00160; touch ₹83.00 at 12:25:55 IST (fresh polled LTP)
+SILENT | T✓ D✓ O✓ A✗ V✓ G✓ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | FEDERALBNK 350 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹6.30; fixed target ₹6.88
+Rule values: OI 685 lots | last trade 20.8s ago | vol/OI 0.84 | depth 16 lots | gamma 0.01800; touch ₹7.10 at 13:12:21 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | LAURUSLABS 2740 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹62.60; fixed target ₹65.92
+Rule values: OI 369 lots | last trade 22.6s ago | vol/OI 1.35 | depth 1 lots | gamma 0.00210; touch ₹69.10 at 11:35:32 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | M&M 3400 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹62.00; fixed target ₹65.83
+Rule values: OI 1793 lots | last trade 0.7s ago | vol/OI 1.28 | depth 1 lots | gamma 0.00210; touch ₹65.83 at 13:53:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹64.70
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | PERSISTENT 6300 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹158.00; fixed target ₹168.12
+Rule values: OI 1126 lots | last trade 79.5s ago | vol/OI 1.57 | depth 1 lots | gamma 0.00090; last observed ₹162.20 at 15:45:00; gap +3.5%
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | TIINDIA 2200 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹48.75; fixed target ₹52.49
+Rule values: OI 392 lots | last trade 58.0s ago | vol/OI 0.41 | depth 1 lots | gamma 0.00240; touch ₹52.90 at 11:28:06 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | ALKEM 5150 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹95.00; fixed target ₹102.56
+Rule values: OI 109 lots | last trade 113.1s ago | vol/OI 0.42 | depth 1 lots | gamma 0.00160; touch ₹104.45 at 11:54:50 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | BANKINDIA 182.5 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹5.84; fixed target ₹6.28
+Rule values: OI 101 lots | last trade 32.3s ago | vol/OI 0.23 | depth 2 lots | gamma 0.02510; touch ₹6.29 at 11:16:22 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | GRASIM 3160 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹47.50; fixed target ₹51.03
+Rule values: OI 498 lots | last trade 106.6s ago | vol/OI 1.10 | depth 1 lots | gamma 0.00260; touch ₹51.03 at 15:07:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹51.20
+SILENT | T✓ D✗ O✗ A✓ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | IDFCFIRSTB 84 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹2.08; fixed target ₹2.22
+Rule values: OI 471 lots | last trade 6.4s ago | vol/OI 0.25 | depth 1 lots | gamma 0.06540; touch ₹2.25 at 11:38:46 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | JSWENERGY 480 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹10.70; fixed target ₹11.42
+Rule values: OI 878 lots | last trade 76.4s ago | vol/OI 0.62 | depth 1 lots | gamma 0.01260; touch ₹11.80 at 12:03:26 IST (fresh polled LTP)
+SILENT | T✓ D✓ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | RELIANCE 1300 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹21.60; fixed target ₹23.44
+Rule values: OI 8442 lots | last trade 6.1s ago | vol/OI 0.56 | depth 8 lots | gamma 0.00560; touch ₹23.55 at 12:50:42 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 3/15 rules passed | 360ONE 1260 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹38.30; fixed target ₹43.43
+Rule values: OI 205 lots | last trade 29.7s ago | vol/OI 1.33 | depth 1 lots | gamma 0.00450; last observed ₹34.35 at 15:45:00; gap +20.9%
+SILENT | T✓ D✓ O✓ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | ABCAPITAL 410 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹8.95; fixed target ₹9.60
+Rule values: OI 629 lots | last trade 28.6s ago | vol/OI 0.31 | depth 6 lots | gamma 0.01510; touch ₹9.85 at 12:48:31 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | BHARTIARTL 2000 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹28.60; fixed target ₹31.01
+Rule values: OI 1770 lots | last trade 10.4s ago | vol/OI 0.67 | depth 2 lots | gamma 0.00420; touch ₹31.40 at 11:58:04 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | DRREDDY 1430 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹25.80; fixed target ₹27.53
+Rule values: OI 284 lots | last trade 22.0s ago | vol/OI 0.74 | depth 1 lots | gamma 0.00520; touch ₹27.53 at 11:46:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹27.40
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | INDHOTEL 910 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹19.95; fixed target ₹21.25
+Rule values: OI 226 lots | last trade 53.6s ago | vol/OI 0.53 | depth 1 lots | gamma 0.00730; touch ₹21.25 at 11:56:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹21.00
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | RECLTD 295 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹6.55; fixed target ₹7.38
+Rule values: OI 530 lots | last trade 18.2s ago | vol/OI 0.35 | depth 1 lots | gamma 0.02070; touch ₹7.40 at 12:14:07 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | TVSMOTOR 4350 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹84.40; fixed target ₹90.77
+Rule values: OI 376 lots | last trade 5.4s ago | vol/OI 0.73 | depth 1 lots | gamma 0.00150; touch ₹91.30 at 14:08:41 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | ANANDRATHI 2420 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹23.25; fixed target ₹25.38
+Rule values: OI 266 lots | last trade 114.8s ago | vol/OI 0.17 | depth 2 lots | gamma 0.00460; last observed ₹21.80 at 15:45:00; gap +14.1%
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | GODREJCP 900 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹20.45; fixed target ₹21.72
+Rule values: OI 549 lots | last trade 166.6s ago | vol/OI 0.64 | depth 1 lots | gamma 0.00720; touch ₹21.95 at 12:31:24 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | SIEMENS 3650 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹88.50; fixed target ₹94.74
+Rule values: OI 150 lots | last trade 35.8s ago | vol/OI 1.63 | depth 1 lots | gamma 0.00150; last observed ₹84.50 at 15:45:00; gap +10.8%
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | ADANIENT 2550 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹68.50; fixed target ₹73.58
+Rule values: OI 549 lots | last trade 38.9s ago | vol/OI 2.34 | depth 1 lots | gamma 0.00210; touch ₹73.65 at 12:27:00 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | ADANIPORTS 1920 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹40.60; fixed target ₹42.93
+Rule values: OI 651 lots | last trade 45.8s ago | vol/OI 0.53 | depth 1 lots | gamma 0.00360; touch ₹43.30 at 12:27:00 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | CUMMINSIND 4250 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹110.10; fixed target ₹116.36
+Rule values: OI 251 lots | last trade 3.7s ago | vol/OI 0.74 | depth 1 lots | gamma 0.00140; last observed ₹112.25 at 15:45:00; gap +3.5%
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | IOC 147 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹2.75; fixed target ₹2.97
+Rule values: OI 194 lots | last trade 51.2s ago | vol/OI 1.14 | depth 2 lots | gamma 0.05000; touch ₹2.98 at 13:09:07 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | OBEROIRLTY 1880 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹41.10; fixed target ₹44.14
+Rule values: OI 148 lots | last trade 54.1s ago | vol/OI 0.49 | depth 1 lots | gamma 0.00320; touch ₹47.55 at 12:57:12 IST (fresh polled LTP)
+SILENT | T✓ D✓ O✓ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | POWERGRID 265 CE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹5.65; fixed target ₹6.05
+Rule values: OI 1036 lots | last trade 20.0s ago | vol/OI 2.17 | depth 6 lots | gamma 0.02920; touch ₹6.10 at 15:10:27 IST (fresh polled LTP)
+SILENT | T✓ D✓ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | AXISBANK 1430 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹25.35; fixed target ₹27.26
+Rule values: OI 829 lots | last trade 9.2s ago | vol/OI 0.68 | depth 3 lots | gamma 0.00580; touch ₹27.45 at 13:17:50 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | CAMS 730 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹17.50; fixed target ₹18.89
+Rule values: OI 216 lots | last trade 86.5s ago | vol/OI 0.82 | depth 1 lots | gamma 0.00730; touch ₹18.90 at 14:18:38 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | CANBK 138 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹3.25; fixed target ₹3.49
+Rule values: OI 316 lots | last trade 34.9s ago | vol/OI 2.45 | depth 1 lots | gamma 0.04070; touch ₹3.53 at 13:17:50 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | DRREDDY 1420 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹25.90; fixed target ₹27.60
+Rule values: OI 318 lots | last trade 69.9s ago | vol/OI 1.06 | depth 1 lots | gamma 0.00510; touch ₹27.60 at 13:00:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹26.90
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | GLENMARK 3000 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹98.25; fixed target ₹106.82
+Rule values: OI 648 lots | last trade 54.1s ago | vol/OI 1.45 | depth 1 lots | gamma 0.00150; touch ₹107.10 at 14:16:22 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | HINDZINC 540 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹17.50; fixed target ₹18.49
+Rule values: OI 955 lots | last trade 75.7s ago | vol/OI 0.54 | depth 1 lots | gamma 0.01040; last observed ₹16.85 at 15:45:00; gap +8.9%
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | JUBLFOOD 410 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹11.85; fixed target ₹12.80
+Rule values: OI 509 lots | last trade 10.0s ago | vol/OI 0.38 | depth 2 lots | gamma 0.01360; touch ₹12.90 at 14:59:30 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | KEI 3800 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹113.80; fixed target ₹120.67
+Rule values: OI 626 lots | last trade 4.4s ago | vol/OI 2.49 | depth 1 lots | gamma 0.00130; last observed ₹99.90 at 15:45:00; gap +17.2%
+SILENT | T✓ D✓ O✓ A✓ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 9/15 rules passed | KOTAKBANK 510 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹7.15; fixed target ₹7.73
+Rule values: OI 854 lots | last trade 0.7s ago | vol/OI 0.83 | depth 4 lots | gamma 0.01620; touch ₹7.75 at 13:16:44 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | PNBHOUSING 1120 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹28.00; fixed target ₹30.35
+Rule values: OI 399 lots | last trade 2.2s ago | vol/OI 0.14 | depth 2 lots | gamma 0.00450; touch ₹30.40 at 13:57:00 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | UNITDSPR 1440 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹29.80; fixed target ₹31.37
+Rule values: OI 291 lots | last trade 70.5s ago | vol/OI 1.03 | depth 1 lots | gamma 0.00480; last observed ₹30.20 at 15:45:00; gap +3.7%
+SILENT | T✓ D✗ O✓ A✓ V✓ G✓ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | GAIL 200 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹3.25; fixed target ₹3.55
+Rule values: OI 805 lots | last trade 7.1s ago | vol/OI 0.77 | depth 1 lots | gamma 0.03660; touch ₹3.60 at 15:02:48 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✗ G✗ E✓ I✓ P✗ S✓ Q✗ R✓ X✓ Y✗ Z✗ | 7/15 rules passed | HAL 5500 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹128.50; fixed target ₹136.17
+Rule values: OI 1839 lots | last trade 34.5s ago | vol/OI 4.51 | depth 1 lots | gamma 0.00110; touch ₹137.05 at 15:41:40 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | DELHIVERY 465 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹11.55; fixed target ₹12.17
+Rule values: OI 45 lots | last trade 71.3s ago | vol/OI 1.27 | depth 1 lots | gamma 0.01320; last observed ₹11.80 at 15:45:00; gap +3.0%
+SILENT | T✓ D✓ O✓ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | HDFCBANK 860 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹13.75; fixed target ₹14.67
+Rule values: OI 5912 lots | last trade 37.2s ago | vol/OI 1.15 | depth 6 lots | gamma 0.00960; touch ₹14.85 at 13:59:00 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | SBICARD 560 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹14.25; fixed target ₹15.20
+Rule values: OI 521 lots | last trade 77.4s ago | vol/OI 0.76 | depth 2 lots | gamma 0.01040; touch ₹15.30 at 15:06:04 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✗ G✗ E✓ I✗ P✗ S✓ Q✗ R✓ X✗ Y✗ Z✗ | 4/15 rules passed | SYRMA 1660 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹62.00; fixed target ₹67.29
+Rule values: OI 137 lots | last trade 74.7s ago | vol/OI 3.06 | depth 1 lots | gamma 0.00250; last observed ₹58.10 at 15:45:00; gap +13.7%
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | VBL 425 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹10.20; fixed target ₹11.08
+Rule values: OI 277 lots | last trade 36.5s ago | vol/OI 1.10 | depth 1 lots | gamma 0.01400; touch ₹11.10 at 13:52:41 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | PAGEIND 31500 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹570.80; fixed target ₹613.29
+Rule values: OI 165 lots | last trade 66.0s ago | vol/OI 0.19 | depth 1 lots | gamma 0.00020; touch ₹613.29 at 15:45:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹618.20
+SILENT | T✓ D✓ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | RELIANCE 1290 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹21.95; fixed target ₹23.61
+Rule values: OI 2448 lots | last trade 0.4s ago | vol/OI 1.60 | depth 9 lots | gamma 0.00580; touch ₹23.70 at 13:54:50 IST (fresh polled LTP)
+SILENT | T✓ D✓ O✓ A✓ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 9/15 rules passed | TATAPOWER 325 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹5.70; fixed target ₹6.13
+Rule values: OI 1904 lots | last trade 9.7s ago | vol/OI 0.31 | depth 10 lots | gamma 0.02200; touch ₹6.25 at 14:40:40 IST (fresh polled LTP)
+SILENT | T✓ D✓ O✓ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | IDFCFIRSTB 83 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹1.97; fixed target ₹2.08
+Rule values: OI 609 lots | last trade 16.5s ago | vol/OI 1.12 | depth 3 lots | gamma 0.07070; last observed ₹1.89 at 15:45:00; gap +9.1%
+SILENT | T✓ D✗ O✗ A✗ V✗ G✓ E✓ I✗ P✗ S✓ Q✗ R✓ X✗ Y✗ Z✗ | 5/15 rules passed | MOTHERSON 167.5 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹3.97; fixed target ₹4.20
+Rule values: OI 147 lots | last trade 48.3s ago | vol/OI 4.95 | depth 2 lots | gamma 0.03130; touch ₹4.20 at 14:19:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹4.19
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | OFSS 9500 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹229.00; fixed target ₹245.64
+Rule values: OI 1104 lots | last trade 12.4s ago | vol/OI 0.66 | depth 1 lots | gamma 0.00050; last observed ₹225.50 at 15:45:00; gap +8.2%
+SILENT | T✓ D✓ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | RELIANCE 1280 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹24.55; fixed target ₹25.99
+Rule values: OI 3153 lots | last trade 0.2s ago | vol/OI 2.86 | depth 3 lots | gamma 0.00560; touch ₹26.00 at 14:13:03 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✓ V✓ G✗ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | AUROPHARMA 1880 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹37.10; fixed target ₹40.56
+Rule values: OI 318 lots | last trade 0.7s ago | vol/OI 2.16 | depth 1 lots | gamma 0.00400; touch ₹41.30 at 14:28:30 IST (fresh polled LTP)
+SILENT | T✓ D✓ O✓ A✓ V✓ G✓ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | COALINDIA 385 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹4.20; fixed target ₹4.71
+Rule values: OI 1347 lots | last trade 2.1s ago | vol/OI 0.68 | depth 4 lots | gamma 0.02440; touch ₹4.75 at 15:23:33 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | HEROMOTOCO 5400 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹110.20; fixed target ₹116.52
+Rule values: OI 818 lots | last trade 19.4s ago | vol/OI 1.55 | depth 1 lots | gamma 0.00120; last observed ₹114.40 at 15:45:00; gap +1.8%
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✓ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | MARUTI 13600 CE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹294.60; fixed target ₹312.41
+Rule values: OI 1397 lots | last trade 4.0s ago | vol/OI 2.80 | depth 1 lots | gamma 0.00060; touch ₹312.90 at 15:21:20 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | MAZDOCK 1920 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹64.00; fixed target ₹67.52
+Rule values: OI 559 lots | last trade 35.6s ago | vol/OI 1.13 | depth 1 lots | gamma 0.00250; last observed ₹62.35 at 15:45:00; gap +7.7%
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | NESTLEIND 1280 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹21.70; fixed target ₹23.03
+Rule values: OI 209 lots | last trade 19.7s ago | vol/OI 0.45 | depth 1 lots | gamma 0.00570; last observed ₹21.80 at 15:45:00; gap +5.3%
+SILENT | T✓ D✓ O✓ A✗ V✓ G✓ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 8/15 rules passed | NTPC 315 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹4.40; fixed target ₹4.71
+Rule values: OI 563 lots | last trade 101.1s ago | vol/OI 2.60 | depth 40 lots | gamma 0.02750; touch ₹4.75 at 15:09:22 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | PAYTM 1700 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹46.60; fixed target ₹49.25
+Rule values: OI 1385 lots | last trade 0.2s ago | vol/OI 0.93 | depth 1 lots | gamma 0.00290; last observed ₹46.90 at 15:45:00; gap +4.8%
+SILENT | T✓ D✗ O✓ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | PIIND 1580 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹39.40; fixed target ₹42.03
+Rule values: OI 864 lots | last trade 25.3s ago | vol/OI 0.59 | depth 1 lots | gamma 0.00320; last observed ₹40.20 at 15:45:00; gap +4.4%
+SILENT | T✓ D✗ O✓ A✗ V✗ G✓ E✓ I✗ P✗ S✓ Q✗ R✓ X✗ Y✗ Z✗ | 6/15 rules passed | SAIL 160 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹4.98; fixed target ₹5.38
+Rule values: OI 738 lots | last trade 32.8s ago | vol/OI 3.46 | depth 1 lots | gamma 0.03290; touch ₹5.38 at 14:35:00 IST (completed 1m candle high/low; time is candle end); touching-candle close ₹5.38
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | TVSMOTOR 4300 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹86.10; fixed target ₹91.75
+Rule values: OI 690 lots | last trade 8.5s ago | vol/OI 1.78 | depth 1 lots | gamma 0.00150; last observed ₹85.35 at 15:45:00; gap +7.0%
+SILENT | T✓ D✗ O✗ A✗ V✓ G✗ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 4/15 rules passed | UNOMINDA 1420 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹39.20; fixed target ₹42.55
+Rule values: OI 316 lots | last trade 23.0s ago | vol/OI 1.02 | depth 1 lots | gamma 0.00370; touch ₹43.35 at 15:44:01 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✓ V✗ G✗ E✓ I✓ P✗ S✓ Q✗ R✓ X✓ Y✗ Z✗ | 7/15 rules passed | AUROPHARMA 1860 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹33.20; fixed target ₹35.56
+Rule values: OI 194 lots | last trade 1.5s ago | vol/OI 3.71 | depth 1 lots | gamma 0.00380; touch ₹37.40 at 15:15:54 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✓ A✓ V✓ G✗ E✓ I✓ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 7/15 rules passed | DMART 3550 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹77.10; fixed target ₹82.59
+Rule values: OI 612 lots | last trade 3.1s ago | vol/OI 1.17 | depth 1 lots | gamma 0.00190; last observed ₹69.60 at 15:45:00; gap +15.7%
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✗ P✗ S✓ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | LICHSGFIN 575 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹12.30; fixed target ₹13.07
+Rule values: OI 55 lots | last trade 13.6s ago | vol/OI 1.02 | depth 1 lots | gamma 0.01050; touch ₹13.25 at 15:31:33 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✗ G✓ E✓ I✗ P✗ S✓ Q✗ R✓ X✗ Y✗ Z✗ | 5/15 rules passed | SAIL 157.5 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹4.01; fixed target ₹4.27
+Rule values: OI 210 lots | last trade 21.1s ago | vol/OI 5.70 | depth 1 lots | gamma 0.03290; touch ₹4.35 at 14:56:04 IST (fresh polled LTP)
+SILENT | T✓ D✗ O✗ A✗ V✓ G✓ E✓ I✓ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 5/15 rules passed | CONCOR 405 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS
+Reference ₹8.85; fixed target ₹9.47
+Rule values: OI 116 lots | last trade 126.7s ago | vol/OI 0.24 | depth 1 lots | gamma 0.01520; last observed ₹9.10 at 15:45:00; gap +3.9%
+SILENT | T✓ D✗ O✓ A✓ V✓ G✓ E✓ I✗ P✗ S✗ Q✗ R✗ X✗ Y✗ Z✗ | 6/15 rules passed | MOTHERSON 165 PE (2026-12-29) | UP | VALUE_REACHED
+Reference ₹3.79; fixed target ₹4.01
+Rule values: OI 546 lots | last trade 2.1s ago | vol/OI 2.14 | depth 2 lots | gamma 0.03280; touch ₹4.25 at 15:27:00 IST (fresh polled LTP)
+
+WHY CONTRACTS WERE SKIPPED (checks, not unique contracts)
+atm_shift_during_request: 14
+chains_received: 3949
+context_polls: 356
+existing_open_stock_watch: 36
+gap_below_threshold: 1590
+insufficient_peer_iv: 1878
+liquidity: 109
+new_alerts: 3
+new_silent_records: 138
+no_liquid_contracts: 65
+non_atm_excluded: 17796
+sell_direction_excluded: 1850
+stale_option_or_missing_quote: 15035
+stale_underlying: 1
