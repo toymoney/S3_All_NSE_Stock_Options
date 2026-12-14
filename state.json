@@ -14689,6 +14689,120 @@
       "candles_saved": 110,
       "candles_failed": 0,
       "reported": true
+    },
+    "2026-12-14": {
+      "date": "2026-12-14",
+      "cursor": 17,
+      "sweeps": 0,
+      "symbols": {
+        "360ONE": {
+          "checked_at": "2026-12-14T09:20:15.122337+05:30",
+          "status": "chain_received"
+        },
+        "ABB": {
+          "checked_at": "2026-12-14T09:20:19.128519+05:30",
+          "status": "chain_received"
+        },
+        "ABCAPITAL": {
+          "checked_at": "2026-12-14T09:20:23.145329+05:30",
+          "status": "chain_received"
+        },
+        "ACUTAAS": {
+          "checked_at": "2026-12-14T09:20:27.151416+05:30",
+          "status": "chain_received"
+        },
+        "ADANIENSOL": {
+          "checked_at": "2026-12-14T09:20:31.165550+05:30",
+          "status": "chain_received"
+        },
+        "ADANIENT": {
+          "checked_at": "2026-12-14T09:20:35.190834+05:30",
+          "status": "chain_received"
+        },
+        "ADANIGREEN": {
+          "checked_at": "2026-12-14T09:20:39.206906+05:30",
+          "status": "chain_received"
+        },
+        "ADANIPORTS": {
+          "checked_at": "2026-12-14T09:20:43.209447+05:30",
+          "status": "chain_received"
+        },
+        "ADANIPOWER": {
+          "checked_at": "2026-12-14T09:20:47.249951+05:30",
+          "status": "chain_received"
+        },
+        "ALKEM": {
+          "checked_at": "2026-12-14T09:20:51.248722+05:30",
+          "status": "chain_received"
+        },
+        "AMBER": {
+          "checked_at": "2026-12-14T09:20:54.064837+05:30",
+          "status": "chain_received"
+        },
+        "AMBUJACEM": {
+          "checked_at": "2026-12-14T09:20:58.080137+05:30",
+          "status": "chain_received"
+        },
+        "ANANDRATHI": {
+          "checked_at": "2026-12-14T09:21:00.906114+05:30",
+          "status": "chain_received"
+        },
+        "ANGELONE": {
+          "checked_at": "2026-12-14T09:21:03.736233+05:30",
+          "status": "chain_received"
+        },
+        "APARINDS": {
+          "checked_at": "2026-12-14T09:21:07.755065+05:30",
+          "status": "chain_received"
+        },
+        "APLAPOLLO": {
+          "checked_at": "2026-12-14T09:21:10.586906+05:30",
+          "status": "chain_received"
+        },
+        "APOLLOHOSP": {
+          "checked_at": "2026-12-14T09:21:13.420316+05:30",
+          "status": "chain_received"
+        }
+      },
+      "counts": {
+        "context_polls": 1,
+        "chains_received": 17,
+        "stale_option_or_missing_quote": 31,
+        "insufficient_peer_iv": 5,
+        "non_atm_excluded": 68,
+        "sell_direction_excluded": 9,
+        "liquidity": 2,
+        "gap_below_threshold": 5,
+        "no_liquid_contracts": 5
+      },
+      "last_error": null,
+      "universe_count": 218,
+      "filter_policy": "BUY_ATM_ACTIVITY_V7",
+      "filter_settings": {
+        "rule": "D12",
+        "letter": "Z",
+        "side": "CE",
+        "min_target_vs_entry_pct": 7.39,
+        "max_spread_pct": 0.978,
+        "min_call_otm_pct_of_spot": 0.424,
+        "max_target_vs_entry_pct": 12.0,
+        "first_qualifying_contract_signal_per_day": true
+      },
+      "v5_comparison_settings": {
+        "gap_min_pct": 5.0,
+        "gap_max_exclusive_pct": 7.0,
+        "min_ask_upside_pct": 5.0,
+        "min_abs_delta": 0.5,
+        "max_iv_pct": 28.0,
+        "min_oi_lots": 500.0,
+        "min_volume_lots": 100.0,
+        "max_spread_pct": 1.0,
+        "max_trade_age_s": 40.0,
+        "min_depth_lots": 1.0
+      },
+      "recorded_events": 13,
+      "sweep_started": "2026-12-14T09:20:13.992149+05:30",
+      "observed_rows": 102
     }
   },
   "watches": [
@@ -210491,6 +210605,11 @@
     {
       "id": "error-2026121116-1:0",
       "text": "S3 stock scanner issue: Telegram connection failed; pending message retained\n",
+      "sent": true
+    },
+    {
+      "id": "online-BUY_ATM_ACTIVITY_V7-2026-12-14:0",
+      "text": "S3 STOCK OPTIONS ONLINE | 2026-12-14 | ACTIVITY RESEARCH V7\nBUY-ONLY ATM: CE or PE, only when its premium must RISE to the target.\nUniverse: 218 NSE F&O stocks; expiry more than 5 calendar days away (automatic rollover). ATM \u00b12 supplies IV peers; only ATM can alert.\nMain alert filter (Z): Rule D12 = Rule D and target/entry LTP-1<=12%; first qualifying contract alert/day\nBroader research candidate gap: 5% to below 30%. Alert format: BUY <stock> <strike> <CE/PE> AT <ask> TARGET <price> STOPLOSS <price> | TIME EXIT <time>. Stoploss and time-exit alerts follow if they trigger.\nCandidates failing the main filter are recorded silently; the other rules are comparison only unless set as an alert route.\nRules: T=tier OI (gap below 17%: any; 17-<30%: >= 2000 lots) | D=depth >= 3 lots on best bid AND ask | O=OI >= 500 lots | A=last trade <= 10 s old | V=volume/OI <= 3 | G=gamma >= 0.006 | E=|delta| >= 0.35 | I=IV <= 28% | P=gap 15% to below 17% AND depth >= 3 lots on best bid and ask | S=gap 5% to 8% AND alert before 15:00 IST | Q=5<=gap<7%; ask upside>=5%; |delta|>=0.50; IV<=28%; OI>=500 lots; volume>=100 lots; spread<=1%; trade age 0..40s; depth>=1 lot each | R=volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day | X=R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day | Y=Rule D: call only; target/entry LTP-1>=7.39%; spread<=0.978%; call OTM by >=0.424% of spot | Z=Rule D12 = Rule D and target/entry LTP-1<=12%; first qualifying contract alert/day\nR entries 09:20 to before 15:00 IST, Mon-Fri. Scanning and silent recording continue until 15:20 IST. Every ATM contract and available peer band scanned is logged for later filter checks. One active MAIN and one active SILENT record per stock. Daily report around 16:15 IST.\n",
       "sent": true
     }
   ]
