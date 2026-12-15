@@ -15719,7 +15719,7 @@
     },
     "2026-12-15": {
       "date": "2026-12-15",
-      "cursor": 18,
+      "cursor": 48,
       "sweeps": 0,
       "symbols": {
         "360ONE": {
@@ -15811,13 +15811,166 @@
           "checked_at": "2026-12-15T11:10:41.130455+05:30",
           "status": "error",
           "reason": "Upstox retry limit"
+        },
+        "ASIANPAINT": {
+          "checked_at": "2026-12-15T11:10:56.182274+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "ASTRAL": {
+          "checked_at": "2026-12-15T11:11:06.609089+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "ATHERENERG": {
+          "checked_at": "2026-12-15T11:11:17.016151+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "AUBANK": {
+          "checked_at": "2026-12-15T11:11:27.434305+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "AUROPHARMA": {
+          "checked_at": "2026-12-15T11:11:37.846245+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "AXISBANK": {
+          "checked_at": "2026-12-15T11:11:48.265554+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BAJAJ-AUTO": {
+          "checked_at": "2026-12-15T11:11:59.886555+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BAJAJFINSV": {
+          "checked_at": "2026-12-15T11:12:10.325886+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BAJFINANCE": {
+          "checked_at": "2026-12-15T11:12:20.775111+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BANDHANBNK": {
+          "checked_at": "2026-12-15T11:12:31.213886+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BANKBARODA": {
+          "checked_at": "2026-12-15T11:12:41.639397+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BANKINDIA": {
+          "checked_at": "2026-12-15T11:12:52.059194+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BDL": {
+          "checked_at": "2026-12-15T11:13:03.693454+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BEL": {
+          "checked_at": "2026-12-15T11:13:14.105048+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BHARATFORG": {
+          "checked_at": "2026-12-15T11:13:24.544214+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BHARTIARTL": {
+          "checked_at": "2026-12-15T11:13:34.995189+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BHEL": {
+          "checked_at": "2026-12-15T11:13:45.417316+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BIOCON": {
+          "checked_at": "2026-12-15T11:13:55.852909+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BLUESTARCO": {
+          "checked_at": "2026-12-15T11:14:07.507659+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BOSCHLTD": {
+          "checked_at": "2026-12-15T11:14:17.949535+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BPCL": {
+          "checked_at": "2026-12-15T11:14:28.552866+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BRITANNIA": {
+          "checked_at": "2026-12-15T11:14:38.987647+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "BSE": {
+          "checked_at": "2026-12-15T11:14:49.438947+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "CAMS": {
+          "checked_at": "2026-12-15T11:14:59.877594+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "CANBK": {
+          "checked_at": "2026-12-15T11:15:11.597657+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "CDSL": {
+          "checked_at": "2026-12-15T11:15:22.044604+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "CGPOWER": {
+          "checked_at": "2026-12-15T11:15:32.548164+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
+        },
+        "CHOLAFIN": {
+          "checked_at": "2026-12-15T11:15:35.495002+05:30",
+          "status": "chain_received"
+        },
+        "CIPLA": {
+          "checked_at": "2026-12-15T11:15:39.644118+05:30",
+          "status": "chain_received"
+        },
+        "COALINDIA": {
+          "checked_at": "2026-12-15T11:15:43.792775+05:30",
+          "status": "chain_received"
         }
       },
       "counts": {
-        "context_polls": 3,
-        "symbol_errors": 18
+        "context_polls": 8,
+        "symbol_errors": 45,
+        "chains_received": 3,
+        "stale_option_or_missing_quote": 7,
+        "non_atm_excluded": 18,
+        "insufficient_peer_iv": 1,
+        "gap_below_threshold": 3,
+        "sell_direction_excluded": 1
       },
-      "last_error": "ASHOKLEY: Upstox retry limit",
+      "last_error": "CGPOWER: Upstox retry limit",
       "universe_count": 218,
       "filter_policy": "BUY_ATM_ACTIVITY_V7",
       "filter_settings": {
@@ -15842,8 +15995,9 @@
         "max_trade_age_s": 40.0,
         "min_depth_lots": 1.0
       },
-      "recorded_events": 3,
-      "sweep_started": "2026-12-15T11:07:32.660267+05:30"
+      "recorded_events": 11,
+      "sweep_started": "2026-12-15T11:07:32.660267+05:30",
+      "observed_rows": 24
     }
   },
   "watches": [
