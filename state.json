@@ -17574,6 +17574,38 @@
       "candles_saved": 124,
       "candles_failed": 0,
       "reported": true
+    },
+    "2026-12-17": {
+      "date": "2026-12-17",
+      "cursor": 0,
+      "sweeps": 0,
+      "symbols": {},
+      "counts": {},
+      "last_error": null,
+      "universe_count": 218,
+      "filter_policy": "BUY_ATM_ACTIVITY_V7",
+      "filter_settings": {
+        "rule": "D12",
+        "letter": "Z",
+        "side": "CE",
+        "min_target_vs_entry_pct": 7.39,
+        "max_spread_pct": 0.978,
+        "min_call_otm_pct_of_spot": 0.424,
+        "max_target_vs_entry_pct": 12.0,
+        "first_qualifying_contract_signal_per_day": true
+      },
+      "v5_comparison_settings": {
+        "gap_min_pct": 5.0,
+        "gap_max_exclusive_pct": 7.0,
+        "min_ask_upside_pct": 5.0,
+        "min_abs_delta": 0.5,
+        "max_iv_pct": 28.0,
+        "min_oi_lots": 500.0,
+        "min_volume_lots": 100.0,
+        "max_spread_pct": 1.0,
+        "max_trade_age_s": 40.0,
+        "min_depth_lots": 1.0
+      }
     }
   },
   "watches": [
@@ -284041,6 +284073,11 @@
     {
       "id": "report-2026-12-16:13",
       "text": "Reference \u20b93.60; fixed target \u20b93.82\nRule values: OI 870 lots | last trade 14.3s ago | vol/OI 2.01 | depth 8 lots | gamma 0.03460; last observed \u20b93.75 at 15:45:00; gap +1.8%\nSILENT | T\u2713 D\u2717 O\u2713 A\u2713 V\u2717 G\u2717 E\u2713 I\u2713 P\u2717 S\u2713 Q\u2717 R\u2713 X\u2713 Y\u2717 Z\u2717 | 8/15 rules passed | LT 4300 CE (2026-12-29) | UP | VALUE_REACHED\nReference \u20b949.20; fixed target \u20b952.27\nRule values: OI 5941 lots | last trade 0.6s ago | vol/OI 6.08 | depth 2 lots | gamma 0.00290; touch \u20b953.00 at 15:07:32 IST (fresh polled LTP)\nSILENT | T\u2713 D\u2717 O\u2713 A\u2713 V\u2717 G\u2713 E\u2713 I\u2717 P\u2717 S\u2717 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 5/15 rules passed | MAHABANK 95 CE (2026-12-29) | UP | VALUE_REACHED\nReference \u20b92.92; fixed target \u20b93.15\nRule values: OI 1420 lots | last trade 7.4s ago | vol/OI 6.36 | depth 1 lots | gamma 0.05300; touch \u20b93.17 at 15:10:45 IST (fresh polled LTP)\nSILENT | T\u2713 D\u2713 O\u2717 A\u2713 V\u2713 G\u2713 E\u2713 I\u2713 P\u2717 S\u2717 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 7/15 rules passed | PFC 315 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b95.20; fixed target \u20b95.58\nRule values: OI 474 lots | last trade 1.0s ago | vol/OI 1.58 | depth 5 lots | gamma 0.02810; last observed \u20b95.10 at 15:45:00; gap +8.6%\nSILENT | T\u2713 D\u2717 O\u2713 A\u2713 V\u2717 G\u2713 E\u2713 I\u2717 P\u2717 S\u2717 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 5/15 rules passed | PREMIERENE 780 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b917.25; fixed target \u20b918.41\nRule values: OI 770 lots | last trade 1.7s ago | vol/OI 3.60 | depth 2 lots | gamma 0.00910; last observed \u20b917.50 at 15:45:00; gap +5.0%\nSILENT | T\u2713 D\u2713 O\u2713 A\u2713 V\u2713 G\u2713 E\u2713 I\u2717 P\u2717 S\u2717 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 7/15 rules passed | TMPV 260 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b95.70; fixed target \u20b96.01\nRule values: OI 4864 lots | last trade 9.7s ago | vol/OI 1.01 | depth 6 lots | gamma 0.02820; last observed \u20b95.15 at 15:45:00; gap +14.4%\nSILENT | T\u2713 D\u2717 O\u2717 A\u2717 V\u2713 G\u2717 E\u2713 I\u2713 P\u2717 S\u2717 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 4/15 rules passed | ABB 7400 PE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b9114.85; fixed target \u20b9128.01\nRule values: OI 481 lots | last trade 44.1s ago | vol/OI 2.50 | depth 1 lots | gamma 0.00100; last observed \u20b9117.00 at 15:45:00; gap +8.6%\nSILENT | T\u2713 D\u2717 O\u2713 A\u2717 V\u2713 G\u2713 E\u2713 I\u2713 P\u2717 S\u2717 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 6/15 rules passed | ABCAPITAL 410 PE (2026-12-29) | UP | VALUE_REACHED\nReference \u20b97.85; fixed target \u20b98.52\nRule values: OI 757 lots | last trade 117.7s ago | vol/OI 0.93 | depth 2 lots | gamma 0.02050; touch \u20b98.55 at 15:21:49 IST (fresh polled LTP)\nSILENT | T\u2713 D\u2717 O\u2713 A\u2713 V\u2713 G\u2713 E\u2713 I\u2713 P\u2717 S\u2717 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 7/15 rules passed | DABUR 400 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b97.50; fixed target \u20b98.06\nRule values: OI 1606 lots | last trade 3.4s ago | vol/OI 1.06 | depth 1 lots | gamma 0.02310; last observed \u20b97.45 at 15:45:00; gap +7.6%\nSILENT | T\u2713 D\u2713 O\u2717 A\u2717 V\u2713 G\u2713 E\u2713 I\u2713 P\u2717 S\u2717 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 6/15 rules passed | HINDPETRO 395 CE (2026-12-29) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b97.20; fixed target \u20b97.67\nRule values: OI 422 lots | last trade 59.2s ago | vol/OI 2.91 | depth 5 lots | gamma 0.02000; last observed \u20b96.60 at 15:45:00; gap +14.0%\n\nWHY CONTRACTS WERE SKIPPED (checks, not unique contracts)\natm_shift_during_request: 12\nchains_received: 2217\ncontext_polls: 365\nexisting_open_stock_watch: 42\ngap_below_threshold: 1215\ninsufficient_peer_iv: 968\nliquidity: 80\nnew_silent_records: 120\nno_liquid_contracts: 42\nnon_atm_excluded: 11397\nsell_direction_excluded: 1149\nstale_option_or_missing_quote: 6562\nsymbol_errors: 723\nLast data issue: LICI: Upstox retry limit\n",
+      "sent": true
+    },
+    {
+      "id": "online-BUY_ATM_ACTIVITY_V7-2026-12-17:0",
+      "text": "S3 STOCK OPTIONS ONLINE | 2026-12-17 | ACTIVITY RESEARCH V7\nBUY-ONLY ATM: CE or PE, only when its premium must RISE to the target.\nUniverse: 218 NSE F&O stocks; expiry more than 5 calendar days away (automatic rollover). ATM \u00b12 supplies IV peers; only ATM can alert.\nMain alert filter (Z): Rule D12 = Rule D and target/entry LTP-1<=12%; first qualifying contract alert/day\nBroader research candidate gap: 5% to below 30%. Alert format: BUY <stock> <strike> <CE/PE> AT <ask> TARGET <price> STOPLOSS <price> | TIME EXIT <time>. Stoploss and time-exit alerts follow if they trigger.\nCandidates failing the main filter are recorded silently; the other rules are comparison only unless set as an alert route.\nRules: T=tier OI (gap below 17%: any; 17-<30%: >= 2000 lots) | D=depth >= 3 lots on best bid AND ask | O=OI >= 500 lots | A=last trade <= 10 s old | V=volume/OI <= 3 | G=gamma >= 0.006 | E=|delta| >= 0.35 | I=IV <= 28% | P=gap 15% to below 17% AND depth >= 3 lots on best bid and ask | S=gap 5% to 8% AND alert before 15:00 IST | Q=5<=gap<7%; ask upside>=5%; |delta|>=0.50; IV<=28%; OI>=500 lots; volume>=100 lots; spread<=1%; trade age 0..40s; depth>=1 lot each | R=volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day | X=R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day | Y=Rule D: call only; target/entry LTP-1>=7.39%; spread<=0.978%; call OTM by >=0.424% of spot | Z=Rule D12 = Rule D and target/entry LTP-1<=12%; first qualifying contract alert/day\nR entries 09:20 to before 15:00 IST, Mon-Fri. Scanning and silent recording continue until 15:20 IST. Every ATM contract and available peer band scanned is logged for later filter checks. One active MAIN and one active SILENT record per stock. Daily report around 16:15 IST.\n",
       "sent": true
     }
   ]
