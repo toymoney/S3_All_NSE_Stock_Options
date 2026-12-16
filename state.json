@@ -16649,7 +16649,7 @@
     },
     "2026-12-16": {
       "date": "2026-12-16",
-      "cursor": 184,
+      "cursor": 209,
       "sweeps": 5,
       "symbols": {
         "360ONE": {
@@ -17483,104 +17483,129 @@
           "reason": "Upstox retry limit"
         },
         "SOLARINDS": {
-          "checked_at": "2026-12-16T10:54:43.208502+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:26:08.534808+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "SONACOMS": {
-          "checked_at": "2026-12-16T10:54:48.674549+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:26:22.635623+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "SRF": {
-          "checked_at": "2026-12-16T10:54:56.521744+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:26:34.319622+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "SUNPHARMA": {
-          "checked_at": "2026-12-16T10:55:06.078689+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:26:45.990083+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "SUPREMEIND": {
-          "checked_at": "2026-12-16T10:55:11.529410+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:26:57.698410+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "SUZLON": {
-          "checked_at": "2026-12-16T10:55:16.970930+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:27:09.580588+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "SWIGGY": {
-          "checked_at": "2026-12-16T10:55:22.412310+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:27:23.656866+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "SYRMA": {
-          "checked_at": "2026-12-16T10:55:27.926979+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:27:35.349630+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TATACONSUM": {
-          "checked_at": "2026-12-16T10:55:33.297778+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:27:47.016299+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TATAELXSI": {
-          "checked_at": "2026-12-16T10:55:38.723587+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:27:58.688617+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TATAPOWER": {
-          "checked_at": "2026-12-16T10:55:44.183107+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:28:10.388850+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TATASTEEL": {
-          "checked_at": "2026-12-16T10:55:49.631488+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:28:24.485250+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TCS": {
-          "checked_at": "2026-12-16T10:55:57.885493+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:28:36.187518+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TECHM": {
-          "checked_at": "2026-12-16T10:56:02.903325+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:28:47.857412+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TIINDIA": {
-          "checked_at": "2026-12-16T10:56:08.359513+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:28:59.560704+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TITAN": {
-          "checked_at": "2026-12-16T10:56:13.806166+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:29:11.322274+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TMPV": {
-          "checked_at": "2026-12-16T10:56:19.246145+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:29:25.431516+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TORNTPHARM": {
-          "checked_at": "2026-12-16T10:56:25.036389+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:29:37.140630+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TRENT": {
-          "checked_at": "2026-12-16T10:56:30.148888+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:29:48.840394+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "TVSMOTOR": {
-          "checked_at": "2026-12-16T10:56:35.592315+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:30:00.539910+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "UJJIVANSFB": {
-          "checked_at": "2026-12-16T10:56:41.033213+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:30:12.252528+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "ULTRACEMCO": {
-          "checked_at": "2026-12-16T10:56:46.500413+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:30:26.359268+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "UNIONBANK": {
-          "checked_at": "2026-12-16T10:56:51.898124+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:30:38.035990+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "UNITDSPR": {
-          "checked_at": "2026-12-16T10:56:59.760638+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:30:49.722278+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "UNOMINDA": {
-          "checked_at": "2026-12-16T10:57:05.203603+05:30",
-          "status": "chain_received"
+          "checked_at": "2026-12-16T11:31:01.425656+05:30",
+          "status": "error",
+          "reason": "Upstox retry limit"
         },
         "UPL": {
           "checked_at": "2026-12-16T10:57:10.879174+05:30",
@@ -17620,7 +17645,7 @@
         }
       },
       "counts": {
-        "context_polls": 121,
+        "context_polls": 126,
         "chains_received": 1180,
         "stale_option_or_missing_quote": 2934,
         "non_atm_excluded": 6519,
@@ -17632,9 +17657,9 @@
         "liquidity": 53,
         "atm_shift_during_request": 6,
         "existing_open_stock_watch": 15,
-        "symbol_errors": 94
+        "symbol_errors": 119
       },
-      "last_error": "SIEMENS: Upstox retry limit",
+      "last_error": "UNOMINDA: Upstox retry limit",
       "universe_count": 218,
       "filter_policy": "BUY_ATM_ACTIVITY_V7",
       "filter_settings": {
@@ -17659,7 +17684,7 @@
         "max_trade_age_s": 40.0,
         "min_depth_lots": 1.0
       },
-      "recorded_events": 7866,
+      "recorded_events": 8221,
       "sweep_started": "2026-12-16T10:57:55.693094+05:30",
       "observed_rows": 8879,
       "last_sweep_finished": "2026-12-16T10:57:55.693084+05:30",
@@ -252970,7 +252995,7 @@
       "last_price": 3.88,
       "last_observed_at": "2026-12-16T09:24:09.873297+05:30",
       "checked_until": "2026-12-16T09:21:59.761579+05:30",
-      "last_candle_attempt": "2026-12-16T11:19:28.365462+05:30",
+      "last_candle_attempt": "2026-12-16T11:26:48.832219+05:30",
       "hit_time": "2026-12-16T09:24:09.873297+05:30",
       "hit_price": 3.88,
       "hit_evidence": "fresh polled LTP",
@@ -253064,7 +253089,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:18:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:25:00+05:30",
       "sampled_ltp_max_return_pct": 55.98885793871866,
       "sampled_ltp_min_return_pct": 1.671309192200554,
       "fixed_5pct_ltp_touch": {
@@ -253198,7 +253223,7 @@
       "last_price": 6.0,
       "last_observed_at": "2026-12-16T09:25:11.329544+05:30",
       "checked_until": "2026-12-16T09:22:05.181279+05:30",
-      "last_candle_attempt": "2026-12-16T11:19:45.137523+05:30",
+      "last_candle_attempt": "2026-12-16T11:27:26.496303+05:30",
       "hit_time": "2026-12-16T09:25:11.329544+05:30",
       "hit_price": 6.0,
       "hit_evidence": "fresh polled LTP",
@@ -253281,7 +253306,7 @@
       "sampled_ltp_max_return_pct": 72.97297297297298,
       "sampled_ltp_min_return_pct": 0.0,
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:18:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:26:00+05:30",
       "fixed_5pct_ltp_touch": {
         "t": "2026-12-16T09:24:09.873297+05:30",
         "price": 5.95,
@@ -253413,7 +253438,7 @@
       "last_price": 4.4,
       "last_observed_at": "2026-12-16T09:23:08.714414+05:30",
       "checked_until": "2026-12-16T09:22:12.994509+05:30",
-      "last_candle_attempt": "2026-12-16T11:19:50.829365+05:30",
+      "last_candle_attempt": "2026-12-16T11:27:38.192245+05:30",
       "hit_time": "2026-12-16T09:23:08.714414+05:30",
       "hit_price": 4.4,
       "hit_evidence": "fresh polled LTP",
@@ -253494,7 +253519,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:18:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:26:00+05:30",
       "sampled_ltp_max_return_pct": 73.83863080684598,
       "sampled_ltp_min_return_pct": 5.623471882640607,
       "fixed_5pct_ltp_touch": {
@@ -253624,10 +253649,10 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:22:47.706589+05:30",
       "status": "OPEN",
-      "last_price": 897.4,
-      "last_observed_at": "2026-12-16T11:20:00+05:30",
-      "checked_until": "2026-12-16T11:19:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:20:19.108660+05:30",
+      "last_price": 936.55,
+      "last_observed_at": "2026-12-16T11:29:14.405143+05:30",
+      "checked_until": "2026-12-16T11:27:00+05:30",
+      "last_candle_attempt": "2026-12-16T11:28:39.034269+05:30",
       "hit_time": null,
       "hit_price": null,
       "hit_evidence": null,
@@ -253726,7 +253751,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:19:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:27:00+05:30",
       "sampled_ltp_max_return_pct": 1.1880627976050384,
       "sampled_ltp_min_return_pct": -21.738720475225115
     },
@@ -253850,9 +253875,9 @@
       "entered": "2026-12-16T09:23:37.512201+05:30",
       "status": "OPEN",
       "last_price": 21.2,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
-      "checked_until": "2026-12-16T11:20:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:21:25.761061+05:30",
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
+      "checked_until": "2026-12-16T11:29:00+05:30",
+      "last_candle_attempt": "2026-12-16T11:30:52.562541+05:30",
       "hit_time": null,
       "hit_price": null,
       "hit_evidence": null,
@@ -253938,7 +253963,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:20:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:29:00+05:30",
       "sampled_ltp_max_return_pct": 0.7648183556405508,
       "sampled_ltp_min_return_pct": -21.60611854684512
     },
@@ -254061,8 +254086,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:23:42.932107+05:30",
       "status": "OPEN",
-      "last_price": 46.8,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 46.9,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:20:00+05:30",
       "last_candle_attempt": "2026-12-16T11:21:31.235663+05:30",
       "hit_time": null,
@@ -254286,8 +254311,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:23:56.812724+05:30",
       "status": "OPEN",
-      "last_price": 30.3,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 30.25,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:20:00+05:30",
       "last_candle_attempt": "2026-12-16T11:21:53.023585+05:30",
       "hit_time": null,
@@ -254377,7 +254402,7 @@
       "candle_error": false,
       "recorded_candle_until": "2026-12-16T11:20:00+05:30",
       "sampled_ltp_max_return_pct": 1.2089810017271274,
-      "sampled_ltp_min_return_pct": -47.668393782383426
+      "sampled_ltp_min_return_pct": -49.05008635578584
     },
     {
       "key": "NSE_FO|88009",
@@ -254497,8 +254522,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:24:34.046105+05:30",
       "status": "OPEN",
-      "last_price": 250.75,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 248.15,
+      "last_observed_at": "2026-12-16T11:29:14.405143+05:30",
       "checked_until": "2026-12-16T11:21:00+05:30",
       "last_candle_attempt": "2026-12-16T11:22:28.192305+05:30",
       "hit_time": null,
@@ -254953,8 +254978,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:25:50.165029+05:30",
       "status": "OPEN",
-      "last_price": 40.2,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 40.4,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:22:00+05:30",
       "last_candle_attempt": "2026-12-16T11:23:19.749235+05:30",
       "hit_time": null,
@@ -255647,7 +255672,7 @@
       "last_price": 120.55,
       "last_observed_at": "2026-12-16T09:37:35.377845+05:30",
       "checked_until": "2026-12-16T09:31:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:20:13.642804+05:30",
+      "last_candle_attempt": "2026-12-16T11:28:27.332695+05:30",
       "hit_time": "2026-12-16T09:37:35.377845+05:30",
       "hit_price": 120.55,
       "hit_evidence": "fresh polled LTP",
@@ -255746,7 +255771,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:19:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:27:00+05:30",
       "sampled_ltp_max_return_pct": 20.878623188405786,
       "sampled_ltp_min_return_pct": -3.079710144927539,
       "fixed_5pct_ltp_touch": {
@@ -256108,8 +256133,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:29:20.048350+05:30",
       "status": "OPEN",
-      "last_price": 25.2,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 26.45,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:20:00+05:30",
       "last_candle_attempt": "2026-12-16T11:21:58.738467+05:30",
       "hit_time": null,
@@ -256559,7 +256584,7 @@
       "last_price": 5.15,
       "last_observed_at": "2026-12-16T09:36:35.043442+05:30",
       "checked_until": "2026-12-16T09:33:32.221902+05:30",
-      "last_candle_attempt": "2026-12-16T11:21:03.944084+05:30",
+      "last_candle_attempt": "2026-12-16T11:30:03.382355+05:30",
       "hit_time": "2026-12-16T09:36:35.043442+05:30",
       "hit_price": 5.15,
       "hit_evidence": "fresh polled LTP",
@@ -256658,9 +256683,9 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:20:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:29:00+05:30",
       "sampled_ltp_max_return_pct": 23.15789473684209,
-      "sampled_ltp_min_return_pct": -1.0526315789473606,
+      "sampled_ltp_min_return_pct": -2.1052631578947323,
       "fixed_5pct_ltp_touch": {
         "t": "2026-12-16T09:36:35.043442+05:30",
         "price": 5.15,
@@ -256890,7 +256915,7 @@
       "candle_error": false,
       "recorded_candle_until": "2026-12-16T11:21:00+05:30",
       "sampled_ltp_max_return_pct": 8.280254777070063,
-      "sampled_ltp_min_return_pct": -48.61995753715499,
+      "sampled_ltp_min_return_pct": -49.044585987261144,
       "fixed_5pct_ltp_touch": {
         "t": "2026-12-16T09:42:52.907149+05:30",
         "price": 25.5,
@@ -257018,8 +257043,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:35:11.768709+05:30",
       "status": "OPEN",
-      "last_price": 103.15,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 103.0,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:21:00+05:30",
       "last_candle_attempt": "2026-12-16T11:22:44.598458+05:30",
       "hit_time": null,
@@ -257458,10 +257483,10 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:38:45.836339+05:30",
       "status": "OPEN",
-      "last_price": 55.05,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
-      "checked_until": "2026-12-16T11:20:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:21:20.309311+05:30",
+      "last_price": 53.95,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
+      "checked_until": "2026-12-16T11:29:00+05:30",
+      "last_candle_attempt": "2026-12-16T11:30:40.868773+05:30",
       "hit_time": null,
       "hit_price": null,
       "hit_evidence": null,
@@ -257547,7 +257572,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:20:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:29:00+05:30",
       "sampled_ltp_max_return_pct": 0.7246376811594235,
       "sampled_ltp_min_return_pct": -20.772946859903374
     },
@@ -258363,8 +258388,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:45:43.906830+05:30",
       "status": "OPEN",
-      "last_price": 1.54,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 1.51,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:22:00+05:30",
       "last_candle_attempt": "2026-12-16T11:23:14.294237+05:30",
       "hit_time": null,
@@ -258591,8 +258616,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:46:05.640212+05:30",
       "status": "OPEN",
-      "last_price": 7.0,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 7.25,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:22:00+05:30",
       "last_candle_attempt": "2026-12-16T11:23:25.204052+05:30",
       "hit_time": null,
@@ -258805,8 +258830,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:46:32.285542+05:30",
       "status": "OPEN",
-      "last_price": 56.9,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 54.35,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:22:00+05:30",
       "last_candle_attempt": "2026-12-16T11:23:41.589600+05:30",
       "hit_time": null,
@@ -259498,7 +259523,7 @@
       "last_price": 22.9,
       "last_observed_at": "2026-12-16T10:13:34.085217+05:30",
       "checked_until": "2026-12-16T10:08:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:20:56.351980+05:30",
+      "last_candle_attempt": "2026-12-16T11:29:51.681910+05:30",
       "hit_time": "2026-12-16T10:13:34.085217+05:30",
       "hit_price": 22.9,
       "hit_evidence": "fresh polled LTP",
@@ -259584,7 +259609,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:19:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:28:00+05:30",
       "sampled_ltp_max_return_pct": 24.697336561743356,
       "sampled_ltp_min_return_pct": -3.874092009685215,
       "fixed_5pct_ltp_touch": {
@@ -260173,7 +260198,7 @@
       "last_price": 21.65,
       "last_observed_at": "2026-12-16T09:56:50.513271+05:30",
       "checked_until": "2026-12-16T09:53:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:19:39.276453+05:30",
+      "last_candle_attempt": "2026-12-16T11:27:12.670113+05:30",
       "hit_time": "2026-12-16T09:54:00+05:30",
       "hit_price": 22.7977,
       "hit_evidence": "completed 1m candle high/low; time is candle end",
@@ -260272,9 +260297,9 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:18:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:26:00+05:30",
       "sampled_ltp_max_return_pct": 5.39906103286385,
-      "sampled_ltp_min_return_pct": -15.492957746478876,
+      "sampled_ltp_min_return_pct": -15.962441314553999,
       "fixed_5pct_ltp_touch": {
         "t": "2026-12-16T09:54:47.641403+05:30",
         "price": 22.45,
@@ -260860,7 +260885,7 @@
       "last_price": 21.6,
       "last_observed_at": "2026-12-16T10:43:32.183011+05:30",
       "checked_until": "2026-12-16T10:39:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:20:24.557219+05:30",
+      "last_candle_attempt": "2026-12-16T11:28:50.699768+05:30",
       "hit_time": "2026-12-16T10:43:32.183011+05:30",
       "hit_price": 21.6,
       "hit_evidence": "fresh polled LTP",
@@ -260959,7 +260984,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:19:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:27:00+05:30",
       "sampled_ltp_max_return_pct": 24.937027707808568,
       "sampled_ltp_min_return_pct": -8.564231738035277,
       "fixed_5pct_ltp_touch": {
@@ -261084,10 +261109,10 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T09:59:17.587237+05:30",
       "status": "OPEN",
-      "last_price": 29.7,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
-      "checked_until": "2026-12-16T11:19:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:20:40.938122+05:30",
+      "last_price": 31.65,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
+      "checked_until": "2026-12-16T11:28:00+05:30",
+      "last_candle_attempt": "2026-12-16T11:29:28.275144+05:30",
       "hit_time": null,
       "hit_price": null,
       "hit_evidence": null,
@@ -261186,7 +261211,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:19:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:28:00+05:30",
       "sampled_ltp_max_return_pct": 4.938271604938271,
       "sampled_ltp_min_return_pct": -10.956790123456784
     },
@@ -261312,7 +261337,7 @@
       "last_price": 89.0,
       "last_observed_at": "2026-12-16T10:04:12.842687+05:30",
       "checked_until": "2026-12-16T09:59:59.252432+05:30",
-      "last_candle_attempt": "2026-12-16T11:21:14.848236+05:30",
+      "last_candle_attempt": "2026-12-16T11:30:29.207224+05:30",
       "hit_time": "2026-12-16T10:04:12.842687+05:30",
       "hit_price": 89.0,
       "hit_evidence": "fresh polled LTP",
@@ -261410,10 +261435,10 @@
           "share_up_from_open": 0.4068
         }
       },
-      "sampled_ltp_max_return_pct": 20.422098075729366,
+      "sampled_ltp_max_return_pct": 21.973929236499078,
       "sampled_ltp_min_return_pct": -11.483550589695845,
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:20:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:29:00+05:30",
       "fixed_5pct_ltp_touch": {
         "t": "2026-12-16T10:04:12.842687+05:30",
         "price": 89.0,
@@ -261537,8 +261562,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:02:38.449440+05:30",
       "status": "OPEN",
-      "last_price": 5.9,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 5.7,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:23:00+05:30",
       "last_candle_attempt": "2026-12-16T11:24:42.863804+05:30",
       "hit_time": null,
@@ -261766,7 +261791,7 @@
       "last_price": 18.65,
       "last_observed_at": "2026-12-16T10:52:00+05:30",
       "checked_until": "2026-12-16T10:51:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:19:57.256179+05:30",
+      "last_candle_attempt": "2026-12-16T11:27:49.865685+05:30",
       "hit_time": "2026-12-16T10:52:00+05:30",
       "hit_price": 18.6146,
       "hit_evidence": "completed 1m candle high/low; time is candle end",
@@ -261865,7 +261890,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:18:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:26:00+05:30",
       "sampled_ltp_max_return_pct": 56.21468926553672,
       "sampled_ltp_min_return_pct": -9.6045197740113,
       "fixed_5pct_ltp_touch": {
@@ -261995,10 +262020,10 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:04:47.313736+05:30",
       "status": "OPEN",
-      "last_price": 9.75,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
-      "checked_until": "2026-12-16T11:19:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:20:50.640338+05:30",
+      "last_price": 9.4,
+      "last_observed_at": "2026-12-16T11:29:00+05:30",
+      "checked_until": "2026-12-16T11:28:00+05:30",
+      "last_candle_attempt": "2026-12-16T11:29:39.978264+05:30",
       "hit_time": null,
       "hit_price": null,
       "hit_evidence": null,
@@ -262097,7 +262122,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:19:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:28:00+05:30",
       "sampled_ltp_max_return_pct": 1.449275362318847,
       "sampled_ltp_min_return_pct": -12.077294685990337
     },
@@ -262440,7 +262465,7 @@
       "last_price": 46.45,
       "last_observed_at": "2026-12-16T11:11:37.354925+05:30",
       "checked_until": "2026-12-16T11:09:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:20:30.024180+05:30",
+      "last_candle_attempt": "2026-12-16T11:29:02.400485+05:30",
       "hit_time": "2026-12-16T11:10:00+05:30",
       "hit_price": 49.0641,
       "hit_evidence": "completed 1m candle high/low; time is candle end",
@@ -262539,9 +262564,14 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:19:00+05:30",
-      "sampled_ltp_max_return_pct": 4.366812227074246,
-      "sampled_ltp_min_return_pct": -13.427947598253276
+      "recorded_candle_until": "2026-12-16T11:28:00+05:30",
+      "sampled_ltp_max_return_pct": 7.969432314410496,
+      "sampled_ltp_min_return_pct": -13.427947598253276,
+      "fixed_5pct_ltp_touch": {
+        "t": "2026-12-16T11:26:11.603897+05:30",
+        "price": 48.65,
+        "evidence": "fresh polled LTP"
+      }
     },
     {
       "key": "NSE_FO|142170",
@@ -262666,8 +262696,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:11:04.698498+05:30",
       "status": "OPEN",
-      "last_price": 28.1,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 28.5,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:21:00+05:30",
       "last_candle_attempt": "2026-12-16T11:22:11.826829+05:30",
       "hit_time": null,
@@ -263126,8 +263156,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:13:09.268406+05:30",
       "status": "OPEN",
-      "last_price": 66.75,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 64.8,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:24:00+05:30",
       "last_candle_attempt": "2026-12-16T11:25:06.502347+05:30",
       "hit_time": null,
@@ -263585,10 +263615,10 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:18:32.598142+05:30",
       "status": "OPEN",
-      "last_price": 19.8,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
-      "checked_until": "2026-12-16T11:18:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:19:17.481787+05:30",
+      "last_price": 19.5,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
+      "checked_until": "2026-12-16T11:25:00+05:30",
+      "last_candle_attempt": "2026-12-16T11:26:25.482791+05:30",
       "hit_time": null,
       "hit_price": null,
       "hit_evidence": null,
@@ -263687,7 +263717,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:18:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:25:00+05:30",
       "sampled_ltp_max_return_pct": 6.266318537859017,
       "sampled_ltp_min_return_pct": -3.9164490861618773,
       "fixed_5pct_ltp_touch": {
@@ -263811,10 +263841,10 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:18:38.061660+05:30",
       "status": "OPEN",
-      "last_price": 154.7,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
-      "checked_until": "2026-12-16T11:18:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:19:22.918059+05:30",
+      "last_price": 150.6,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
+      "checked_until": "2026-12-16T11:25:00+05:30",
+      "last_candle_attempt": "2026-12-16T11:26:37.158587+05:30",
       "hit_time": null,
       "hit_price": null,
       "hit_evidence": null,
@@ -263913,7 +263943,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:18:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:25:00+05:30",
       "sampled_ltp_max_return_pct": 4.94296577946769,
       "sampled_ltp_min_return_pct": -16.203568294823047
     },
@@ -264039,10 +264069,10 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:18:51.380309+05:30",
       "status": "OPEN",
-      "last_price": 20.0,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
-      "checked_until": "2026-12-16T11:18:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:19:33.816079+05:30",
+      "last_price": 20.6,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
+      "checked_until": "2026-12-16T11:25:00+05:30",
+      "last_candle_attempt": "2026-12-16T11:27:00.540349+05:30",
       "hit_time": null,
       "hit_price": null,
       "hit_evidence": null,
@@ -264141,7 +264171,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:18:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:25:00+05:30",
       "sampled_ltp_max_return_pct": -1.8475750577367167,
       "sampled_ltp_min_return_pct": -15.473441108545028
     },
@@ -264265,10 +264295,10 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:19:22.074591+05:30",
       "status": "OPEN",
-      "last_price": 6.4,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
-      "checked_until": "2026-12-16T11:19:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:20:02.724133+05:30",
+      "last_price": 5.6,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
+      "checked_until": "2026-12-16T11:27:00+05:30",
+      "last_candle_attempt": "2026-12-16T11:28:01.534293+05:30",
       "hit_time": null,
       "hit_price": null,
       "hit_evidence": null,
@@ -264354,9 +264384,9 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:19:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:27:00+05:30",
       "sampled_ltp_max_return_pct": 4.761904761904767,
-      "sampled_ltp_min_return_pct": -9.523809523809524
+      "sampled_ltp_min_return_pct": -11.111111111111116
     },
     {
       "key": "NSE_FO|134960",
@@ -264706,8 +264736,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:28:01.050175+05:30",
       "status": "OPEN",
-      "last_price": 6.5,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 6.55,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:23:00+05:30",
       "last_candle_attempt": "2026-12-16T11:24:11.290522+05:30",
       "hit_time": null,
@@ -264936,7 +264966,7 @@
       "last_price": 24.45,
       "last_observed_at": "2026-12-16T11:18:48.060940+05:30",
       "checked_until": "2026-12-16T11:17:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:19:12.028143+05:30",
+      "last_candle_attempt": "2026-12-16T11:26:11.613782+05:30",
       "hit_time": "2026-12-16T11:18:00+05:30",
       "hit_price": 24.6845,
       "hit_evidence": "completed 1m candle high/low; time is candle end",
@@ -265022,7 +265052,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:18:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:25:00+05:30",
       "sampled_ltp_max_return_pct": 10.917030567685583,
       "sampled_ltp_min_return_pct": -8.951965065502176,
       "fixed_5pct_ltp_touch": {
@@ -265143,10 +265173,10 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:35:37.969784+05:30",
       "status": "OPEN",
-      "last_price": 77.35,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
-      "checked_until": "2026-12-16T11:19:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:20:35.480762+05:30",
+      "last_price": 80.0,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
+      "checked_until": "2026-12-16T11:28:00+05:30",
+      "last_candle_attempt": "2026-12-16T11:29:14.415496+05:30",
       "hit_time": null,
       "hit_price": null,
       "hit_evidence": null,
@@ -265245,7 +265275,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:19:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:28:00+05:30",
       "sampled_ltp_max_return_pct": -2.7214823393167276,
       "sampled_ltp_min_return_pct": -13.6653155761436
     },
@@ -265376,7 +265406,7 @@
       "last_price": 44.0,
       "last_observed_at": "2026-12-16T10:46:38.163210+05:30",
       "checked_until": "2026-12-16T10:45:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:20:08.194675+05:30",
+      "last_candle_attempt": "2026-12-16T11:28:13.480083+05:30",
       "hit_time": "2026-12-16T10:46:38.163210+05:30",
       "hit_price": 44.0,
       "hit_evidence": "fresh polled LTP",
@@ -265475,7 +265505,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:19:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:27:00+05:30",
       "sampled_ltp_max_return_pct": 13.12272174969622,
       "sampled_ltp_min_return_pct": -5.2247873633049835,
       "fixed_5pct_ltp_touch": {
@@ -265603,7 +265633,7 @@
       "last_price": 27.35,
       "last_observed_at": "2026-12-16T11:20:56.342158+05:30",
       "checked_until": "2026-12-16T11:14:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:21:09.404015+05:30",
+      "last_candle_attempt": "2026-12-16T11:30:15.371329+05:30",
       "hit_time": "2026-12-16T11:15:00+05:30",
       "hit_price": 28.0902,
       "hit_evidence": "completed 1m candle high/low; time is candle end",
@@ -265689,7 +265719,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:20:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:29:00+05:30",
       "sampled_ltp_max_return_pct": 6.060606060606055,
       "sampled_ltp_min_return_pct": -4.924242424242409,
       "fixed_5pct_ltp_touch": {
@@ -265822,7 +265852,7 @@
       "last_price": 14.8,
       "last_observed_at": "2026-12-16T11:07:27.603276+05:30",
       "checked_until": "2026-12-16T10:56:00+05:30",
-      "last_candle_attempt": "2026-12-16T11:19:06.580815+05:30",
+      "last_candle_attempt": "2026-12-16T11:25:59.699749+05:30",
       "hit_time": "2026-12-16T11:07:27.603276+05:30",
       "hit_price": 14.8,
       "hit_evidence": "fresh polled LTP",
@@ -265921,7 +265951,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-16T11:18:00+05:30",
+      "recorded_candle_until": "2026-12-16T11:24:00+05:30",
       "sampled_ltp_max_return_pct": 13.214285714285712,
       "sampled_ltp_min_return_pct": -5.35714285714286,
       "fixed_5pct_ltp_touch": {
@@ -266282,8 +266312,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:55:12.717690+05:30",
       "status": "OPEN",
-      "last_price": 44.3,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 41.9,
+      "last_observed_at": "2026-12-16T11:29:14.405143+05:30",
       "checked_until": "2026-12-16T11:22:00+05:30",
       "last_candle_attempt": "2026-12-16T11:23:08.830232+05:30",
       "hit_time": null,
@@ -266386,7 +266416,7 @@
       "candle_error": false,
       "recorded_candle_until": "2026-12-16T11:22:00+05:30",
       "sampled_ltp_max_return_pct": -1.105990783410138,
-      "sampled_ltp_min_return_pct": -19.53917050691244
+      "sampled_ltp_min_return_pct": -28.110599078341014
     },
     {
       "key": "NSE_FO|152636",
@@ -266508,8 +266538,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T10:57:00.953758+05:30",
       "status": "OPEN",
-      "last_price": 21.0,
-      "last_observed_at": "2026-12-16T11:25:00+05:30",
+      "last_price": 20.55,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:24:00+05:30",
       "last_candle_attempt": "2026-12-16T11:25:32.040998+05:30",
       "hit_time": null,
@@ -266598,8 +266628,13 @@
       },
       "candle_error": false,
       "recorded_candle_until": "2026-12-16T11:24:00+05:30",
-      "sampled_ltp_max_return_pct": 2.941176470588247,
-      "sampled_ltp_min_return_pct": -9.313725490196067
+      "sampled_ltp_max_return_pct": 5.392156862745101,
+      "sampled_ltp_min_return_pct": -9.313725490196067,
+      "fixed_5pct_ltp_touch": {
+        "t": "2026-12-16T11:28:13.469984+05:30",
+        "price": 21.5,
+        "evidence": "fresh polled LTP"
+      }
     },
     {
       "key": "NSE_FO|134394",
@@ -266724,8 +266759,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T11:18:13.419785+05:30",
       "status": "OPEN",
-      "last_price": 8.5,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 8.75,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:23:00+05:30",
       "last_candle_attempt": "2026-12-16T11:24:22.197804+05:30",
       "hit_time": null,
@@ -266946,8 +266981,8 @@
       "day": "2026-12-16",
       "entered": "2026-12-16T11:24:24.823412+05:30",
       "status": "OPEN",
-      "last_price": 17.5,
-      "last_observed_at": "2026-12-16T11:25:06.492131+05:30",
+      "last_price": 16.7,
+      "last_observed_at": "2026-12-16T11:30:15.361282+05:30",
       "checked_until": "2026-12-16T11:24:24.823412+05:30",
       "last_candle_attempt": "2026-12-16T11:24:27.664116+05:30",
       "hit_time": null,
@@ -267049,8 +267084,8 @@
       },
       "candle_error": false,
       "recorded_candle_until": "2026-12-16T11:23:00+05:30",
-      "sampled_ltp_max_return_pct": -0.8498583569405027,
-      "sampled_ltp_min_return_pct": -0.8498583569405027
+      "sampled_ltp_max_return_pct": 0.0,
+      "sampled_ltp_min_return_pct": -5.3824362606232246
     }
   ],
   "outbox": [
