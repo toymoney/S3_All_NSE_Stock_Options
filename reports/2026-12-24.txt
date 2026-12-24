@@ -1,0 +1,62 @@
+S3 STOCK OPTIONS DAILY REPORT | 2026-12-24
+MAIN ALERTS sent to Telegram (all of Z passed): 0
+SILENT RECORDS (failed at least one main rule; no Telegram alert): 0; 0 targets touched
+Legacy watches from earlier rules: 0; included separately in the full totals below.
+Stocks in universe: 217; stocks with a successful latest chain check: 0
+Completed sweeps: 0; last completed sweep: none
+Last sweep duration: unknown seconds
+All records: 0 | model targets touched: 0
+No touch in monitored full-minute bars: 0 | unverified: 0
+The partial entry minute is excluded from candle checks; its unobserved movements are unknown.
+A model-value touch is not a profitable buy trade. DOWN watches describe falling option premiums.
+
+MAIN CE: 0/0 targets touched
+MAIN PE: 0/0 targets touched
+SILENT CE: 0/0 targets touched
+SILENT PE: 0/0 targets touched
+
+RULE LAB | THIS DAY
+Rules: T=tier OI (gap below 17%: any; 17-<30%: >= 2000 lots) | D=depth >= 3 lots on best bid AND ask | O=OI >= 500 lots | A=last trade <= 10 s old | V=volume/OI <= 3 | G=gamma >= 0.006 | E=|delta| >= 0.35 | I=IV <= 28% | P=gap 15% to below 17% AND depth >= 3 lots on best bid and ask | S=gap 5% to 8% AND alert before 15:00 IST | Q=5<=gap<7%; ask upside>=5%; |delta|>=0.50; IV<=28%; OI>=500 lots; volume>=100 lots; spread<=1%; trade age 0..40s; depth>=1 lot each | R=volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day | X=R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day | Y=Rule D: call only; target/entry LTP-1>=7.39%; spread<=0.978%; call OTM by >=0.424% of spot | Z=Rule D12 = Rule D and target/entry LTP-1<=12%; first qualifying contract alert/day
+Records: 0; resolved: 0 (touch rate counts only resolved records)
+No resolved records yet.
+
+RULE LAB | ALL DAYS SO FAR (18 days; this report includes today)
+Rules: T=tier OI (gap below 17%: any; 17-<30%: >= 2000 lots) | D=depth >= 3 lots on best bid AND ask | O=OI >= 500 lots | A=last trade <= 10 s old | V=volume/OI <= 3 | G=gamma >= 0.006 | E=|delta| >= 0.35 | I=IV <= 28% | P=gap 15% to below 17% AND depth >= 3 lots on best bid and ask | S=gap 5% to 8% AND alert before 15:00 IST | Q=5<=gap<7%; ask upside>=5%; |delta|>=0.50; IV<=28%; OI>=500 lots; volume>=100 lots; spread<=1%; trade age 0..40s; depth>=1 lot each | R=volume/OI>=3; entry before 15:00 IST; first qualifying contract alert/day | X=R + option IV<=30%: volume/OI>=3; entry before 15:00 IST; option IV>0 and <=30%; first qualifying contract alert/day | Y=Rule D: call only; target/entry LTP-1>=7.39%; spread<=0.978%; call OTM by >=0.424% of spot | Z=Rule D12 = Rule D and target/entry LTP-1<=12%; first qualifying contract alert/day
+Records: 2179; resolved: 1979 (touch rate counts only resolved records)
+T pass 1378/1940 (71.0%), misses end -16% vs entry on average | fail 18/39 (46.2%), misses end -17% vs entry on average
+D pass 194/269 (72.1%), misses end -17% vs entry on average | fail 1202/1710 (70.3%), misses end -15% vs entry on average
+O pass 855/1195 (71.5%), misses end -16% vs entry on average | fail 541/784 (69.0%), misses end -16% vs entry on average
+A pass 561/739 (75.9%), misses end -19% vs entry on average | fail 835/1240 (67.3%), misses end -14% vs entry on average
+V pass 1237/1750 (70.7%), misses end -16% vs entry on average | fail 159/229 (69.4%), misses end -12% vs entry on average
+G pass 743/1012 (73.4%), misses end -17% vs entry on average | fail 653/967 (67.5%), misses end -14% vs entry on average
+E pass 1395/1978 (70.5%), misses end -16% vs entry on average | fail 1/1 (100.0%)
+I pass 866/1199 (72.2%), misses end -17% vs entry on average | fail 530/780 (67.9%), misses end -14% vs entry on average
+P pass 2/3 (66.7%), misses end -20% vs entry on average | fail 1394/1976 (70.5%), misses end -16% vs entry on average
+S pass 936/1258 (74.4%), misses end -17% vs entry on average | fail 460/721 (63.8%), misses end -14% vs entry on average
+Q pass 21/27 (77.8%), misses end -13% vs entry on average | fail 1375/1952 (70.4%), misses end -16% vs entry on average
+R pass 152/210 (72.4%), misses end -14% vs entry on average | fail 1244/1769 (70.3%), misses end -16% vs entry on average
+X pass 92/132 (69.7%), misses end -14% vs entry on average | fail 1304/1847 (70.6%), misses end -16% vs entry on average
+Y pass 27/41 (65.9%), misses end -14% vs entry on average | fail 1369/1938 (70.6%), misses end -16% vs entry on average
+Z pass 20/28 (71.4%), misses end -6% vs entry on average | fail 1376/1951 (70.5%), misses end -16% vs entry on average
+MAIN channel (Z): 40/62 (64.5%), misses end -11% vs entry on average
+Gap 5-8%: all records 961/1326 (72.5%), misses end -15% vs entry on average | MAIN channel 26/38 (68.4%), misses end -16% vs entry on average
+Gap 8-15%: all records 404/582 (69.4%), misses end -17% vs entry on average | MAIN channel 13/22 (59.1%), misses end -5% vs entry on average
+Gap 15-30%: all records 31/71 (43.7%), misses end -15% vs entry on average | MAIN channel 1/2 (50.0%), misses end -10% vs entry on average
+All main rules except Z passed: 1396/1979 (70.5%), misses end -16% vs entry on average
+11/15 rules passed: 0/1 (0.0%), misses end -1% vs entry on average
+10/15 rules passed: 7/9 (77.8%), misses end -10% vs entry on average
+9/15 rules passed: 42/53 (79.2%), misses end -26% vs entry on average
+8/15 rules passed: 174/220 (79.1%), misses end -18% vs entry on average
+7/15 rules passed: 298/397 (75.1%), misses end -15% vs entry on average
+6/15 rules passed: 378/534 (70.8%), misses end -18% vs entry on average
+5/15 rules passed: 329/476 (69.1%), misses end -15% vs entry on average
+4/15 rules passed: 140/223 (62.8%), misses end -12% vs entry on average
+3/15 rules passed: 24/56 (42.9%), misses end -11% vs entry on average
+2/15 rules passed: 4/10 (40.0%), misses end -7% vs entry on average
+
+OBSERVATION LOG | no snapshots were saved today
+
+MAIN ALERTS
+none
+
+WHY CONTRACTS WERE SKIPPED (checks, not unique contracts)
