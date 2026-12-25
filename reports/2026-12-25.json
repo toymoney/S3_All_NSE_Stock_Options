@@ -1,0 +1,38 @@
+{
+  "day": {
+    "date": "2026-12-25",
+    "cursor": 0,
+    "sweeps": 0,
+    "symbols": {},
+    "counts": {},
+    "last_error": null,
+    "universe_count": 217,
+    "filter_policy": "BUY_ATM_ACTIVITY_V7",
+    "filter_settings": {
+      "rule": "D12",
+      "letter": "Z",
+      "side": "CE",
+      "min_target_vs_entry_pct": 7.39,
+      "max_spread_pct": 0.978,
+      "min_call_otm_pct_of_spot": 0.424,
+      "max_target_vs_entry_pct": 12.0,
+      "first_qualifying_contract_signal_per_day": true
+    },
+    "v5_comparison_settings": {
+      "gap_min_pct": 5.0,
+      "gap_max_exclusive_pct": 7.0,
+      "min_ask_upside_pct": 5.0,
+      "min_abs_delta": 0.5,
+      "max_iv_pct": 28.0,
+      "min_oi_lots": 500.0,
+      "min_volume_lots": 100.0,
+      "max_spread_pct": 1.0,
+      "max_trade_age_s": 40.0,
+      "min_depth_lots": 1.0
+    },
+    "candles_recorded": true,
+    "candles_saved": 25,
+    "candles_failed": 0
+  },
+  "watches": []
+}
