@@ -20,11 +20,14 @@ import math
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 import requests
+
+import zp_strategy as zp
 
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -652,10 +655,16 @@ def active_filter_settings():
     if "Y" in MAIN_ALSO_IF or "Y" in MAIN_RULES:
         settings["also_alert_rule_d"] = dict(RULE_D_SETTINGS)
 
+    if zp.ENABLED:
+        settings["alerts"] = dict(zp.SETTINGS)
+
     return settings
 
 
 def main_rule_text():
+    if zp.ENABLED:
+        return "Z+ or P"
+
     return MAIN_RULES + (
         f" or {MAIN_ALSO_IF}" if MAIN_ALSO_IF else ""
     )
@@ -1574,6 +1583,8 @@ class Scanner:
         self.hist = {}
         self.last_context_poll = None
 
+        self.desk = zp.TradeDesk(self, sys.modules[__name__])
+
     def save(self):
         temporary = self.path.with_suffix(".tmp")
         temporary.write_text(
@@ -1788,6 +1799,9 @@ class Scanner:
             self.count(day, "context_poll_error")
             return
 
+        if zp.ENABLED and not self.hist.get(("IDX", "Nifty 50")):
+            self.backfill_nifty(t)
+
         minute = t.hour * 60 + t.minute + t.second / 60
 
         for name, info in self.index_map.items():
@@ -1805,6 +1819,39 @@ class Scanner:
             {"type": "index_quotes", "t": iso(t), "quotes": quotes},
         )
         self.count(day, "context_polls")
+
+    def backfill_nifty(self, t):
+        """After a (re)start, rebuild today's Nifty history from candles
+        so the 15-minute change used by Z+ is known straight away."""
+        info = self.index_map.get("Nifty 50")
+
+        if not info:
+            return
+
+        try:
+            bars = self.api.candles(info["key"], t.date().isoformat())
+        except AuthError:
+            raise
+        except APIError:
+            return
+
+        for bar in bars:
+            end = parse(bar[0]) + timedelta(minutes=1)
+
+            if end.date() == t.date() and end <= t:
+                self.note_history(
+                    ("IDX", "Nifty 50"),
+                    end.hour * 60 + end.minute,
+                    num(bar[4]),
+                )
+
+    def nifty_15m(self, t):
+        last = self.index_last.get("Nifty 50")
+
+        if not last or t.hour * 60 + t.minute - last["minute"] > 5:
+            return None
+
+        return self.change_over(("IDX", "Nifty 50"), last["minute"], 15)
 
     def level(self, compact, hist_key, minute):
         ltp = compact.get("ltp")
@@ -2081,6 +2128,35 @@ class Scanner:
 
             value, reason = candidate(c, verified, spot, t)
 
+            if value and zp.ENABLED:
+                seen_before = any(
+                    watch["day"] == day["date"]
+                    and (
+                        watch["key"] == c["key"]
+                        or (
+                            watch["underlying"] == c["underlying"]
+                            and watch["status"] == "OPEN"
+                        )
+                    )
+                    for watch in self.state["watches"]
+                )
+                name, failed = zp.classify(
+                    value,
+                    c["side"],
+                    spot,
+                    self.nifty_15m(t),
+                    t,
+                    fresh_signal=not seen_before,
+                )
+                value["strategy"] = name
+                value["strategy_failures"] = failed
+                value["channel"] = "MAIN" if name else "SILENT"
+                value["header"] = (
+                    (f"MAIN {name}" if name else "SILENT")
+                    + " | "
+                    + value["header"].split(" | ", 1)[1]
+                )
+
             if OBSERVE_ALL:
                 rows[c["key"]] = snapshot_row(
                     c,
@@ -2141,6 +2217,10 @@ class Scanner:
                     or watch["underlying"] != underlying
                     or watch["status"] != "OPEN"
                 ):
+                    continue
+
+                # A finished Z+/P trade no longer blocks the same stock.
+                if watch.get("paper") and watch["paper"]["status"] != "OPEN":
                     continue
 
                 if channel == "MAIN" and (
@@ -2481,6 +2561,10 @@ class Scanner:
         if channel == "SILENT":
             return watch
 
+        if value.get("strategy"):
+            self.desk.open(watch, t)
+            return watch
+
         ref = (
             num(value.get("entry_ask"))
             or num(c["market"].get("ask_price"))
@@ -2551,7 +2635,8 @@ class Scanner:
                 },
             )
 
-        if watch.get("channel") == "SILENT":
+        # Z+/P trades get their messages from the trade desk.
+        if watch.get("channel") == "SILENT" or watch.get("paper"):
             return
 
         after = (
@@ -2902,6 +2987,9 @@ class Scanner:
 
     def exit_alerts(self, watch, q, observed, is_fresh):
         """One stoploss or time-exit alert per MAIN watch."""
+        if watch.get("paper"):
+            return
+
         if watch.get("stoploss_alert") or watch.get("time_exit_alert"):
             return
 
@@ -3527,15 +3615,42 @@ class Scanner:
         day["reported"] = True
         self.save()
 
+    def note_session(self, day, t):
+        """Report any time the bot was not running in alert hours."""
+        opens = t.replace(hour=9, minute=20, second=0, microsecond=0)
+        closes = t.replace(hour=15, minute=20, second=0, microsecond=0)
+        last = parse(day["last_tick"]) if day.get("last_tick") else opens
+        last = max(last, opens)
+        until = min(t, closes)
+        day["last_tick"] = iso(t)
+
+        if (until - last).total_seconds() < 600:
+            return
+
+        gap = [f"{last:%H:%M}", f"{until:%H:%M}"]
+        day.setdefault("gaps", []).append(gap)
+        self.emit(
+            f'gap-{day["date"]}-{gap[0]}',
+            f"BOT WAS OFFLINE {gap[0]} to {gap[1]}. It is running again.\n"
+            "Alerts in that time were missed. Open trades are being "
+            "checked from the price history.",
+        )
+
     def tick(self, t):
         if t.weekday() >= 5:
             return
 
         day = self.prepare(t)
 
+        if zp.ENABLED:
+            day["strategy_on"] = True
+            self.note_session(day, t)
+
         self.emit(
             "online-" + FILTER_POLICY + "-" + day["date"],
-            (
+            ZP_ONLINE.format(date=day["date"], n=len(self.universe))
+            if zp.ENABLED
+            else (
                 f'S3 STOCK OPTIONS ONLINE | {day["date"]} '
                 "| ACTIVITY RESEARCH V7\n"
                 "BUY-ONLY ATM: CE or PE, only when its premium "
@@ -3573,6 +3688,9 @@ class Scanner:
             ),
         )
 
+        if zp.ENABLED:
+            self.desk.summaries(t)
+
         for date, old in list(self.state["days"].items()):
             if date < day["date"] and not old.get("reported"):
                 self.report(old, t)
@@ -3585,6 +3703,9 @@ class Scanner:
             return
 
         if t.time() <= stock_close(t):
+            if zp.ENABLED:
+                self.desk.poll(t)
+
             self.monitor_quotes(t)
 
         self.monitor_candles(
@@ -3602,6 +3723,25 @@ class Scanner:
 
         if t.time() <= alert_cutoff(t):
             self.scan_one(day, now())
+
+
+ZP_ONLINE = (
+    "S3 STOCK OPTIONS ONLINE | {date}\n"
+    "Alerts: Z+ (calls) and P (puts), 09:20 to 14:00. PAPER TEST.\n"
+    "Stocks scanned: {n}\n"
+    "BUY 1 lot at the alert | STOPLOSS 15% | EXIT in 90 minutes\n"
+    "CONFIRMED = target raised 3%\n"
+    "WARNING 1 = stock 0.1% against you\n"
+    "WARNING 2 = stock 0.2% against you\n"
+    "Warnings are information. The plan is to hold with the stoploss.\n"
+    "Paper summary around 15:20."
+)
+
+
+def session_end(start):
+    """One run may last 5 h 15 min; the workflow then starts the next."""
+    last = start.replace(hour=16, minute=45, second=0, microsecond=0)
+    return min(last, start + timedelta(hours=5, minutes=15))
 
 
 def main():
@@ -3651,22 +3791,7 @@ def main():
         scanner.sync(force=True)
         return
 
-    if start.time() < dt_time(13, 30):
-        end = start.replace(
-            hour=14,
-            minute=10,
-            second=0,
-            microsecond=0,
-        )
-    else:
-        end = start.replace(
-            hour=16,
-            minute=45,
-            second=0,
-            microsecond=0,
-        )
-
-    end = min(end, start + timedelta(hours=5, minutes=15))
+    end = session_end(start)
     failures = 0
 
     try:
@@ -3679,7 +3804,17 @@ def main():
                 scanner.sync()
                 failures = 0
 
-            except AuthError:
+            except AuthError as error:
+                scanner.emit(
+                    f"auth-{t:%Y%m%d}",
+                    "S3 BOT STOPPED: Upstox login failed. Update the "
+                    "UPSTOX_ACCESS_TOKEN secret on GitHub. The bot tries "
+                    f"again automatically.\n{error}",
+                )
+                try:
+                    scanner.flush()
+                except Exception:
+                    pass
                 raise
 
             except Exception as error:

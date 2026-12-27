@@ -1,3 +1,26 @@
+# Z+ and P alerts (December 2026)
+
+Paper test with Telegram alerts only. The bot never places broker orders.
+
+Files: `stock_s3_bot.py`, `zp_strategy.py`, `.github/workflows/stock_s3.yml`,
+`tests/test_zp_strategy.py`. The bot does not start without `zp_strategy.py`.
+
+- **Z+ (calls):** rule Z, volume/OI up to 3, Nifty up no more than 0.05% in 15 min.
+- **P (puts):** spread up to 1%, option moves at least 20% per 1% stock move,
+  stock must move at least 0.3% to reach the target, fresh signal only.
+- ATM only, 09:20 to 14:00. Stoploss 15%, time exit 90 minutes.
+- **CONFIRMED:** stock 0.05% in favour within 10 min; target raised by 3%.
+- **WARNING 1 / 2:** stock 0.1% / 0.2% against. Information only: the paper
+  trade stays open so both choices can be compared.
+- **Paper summary** around 15:20, 1 lot per alert after estimated charges.
+- **Schedule:** a start is tried every 30 minutes, one run works at a time, and
+  a finished run starts the next. Offline time is reported on Telegram.
+- Switch off: set `STRATEGY: ''` in the workflow.
+
+The older notes below describe the scanner that Z+ and P are built on.
+
+---
+
 # S3 NSE stock options — Activity Research V7
 
 Replacement package for toymoney/S3_All_NSE_Stock_Options.

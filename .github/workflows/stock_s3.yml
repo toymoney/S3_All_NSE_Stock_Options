@@ -14,12 +14,16 @@ on:
           - once
 
   schedule:
-    - cron: '27 3 * * 1-5'   # 08:57 IST
-    - cron: '37 8 * * 1-5'   # 14:07 IST
+    # Every 30 minutes, 07:37 to 16:07 IST. GitHub often starts these late
+    # or skips some, so there are many chances to start. Only one run works
+    # at a time; one more waits and takes over as soon as it ends or stops.
+    # Runs shown as "Cancelled" were only waiting ones. That is normal.
+    - cron: '7,37 2-10 * * 1-5'
     - cron: '47 10 * * 1-5'  # 16:17 IST report recovery
 
 permissions:
   contents: write
+  actions: write   # lets a finished run start the next one
 
 concurrency:
   group: s3-stock-options-state
@@ -74,6 +78,12 @@ jobs:
           SCANNER_MODE: ${{ inputs.mode || 'run' }}
           PYTHONUNBUFFERED: '1'
 
+          # ZP = Telegram alerts for Z+ (calls) and P (puts) before 14:00,
+          # with CONFIRMED, WARNING 1 and WARNING 2 messages and a daily
+          # paper summary. Plain Z is still recorded silently.
+          # Set to '' to go back to the old plain MAIN_RULES alerts.
+          STRATEGY: 'ZP'
+
           # Z = Rule D12: calls only; target/entry LTP-1 between 7.39% and 12%;
           # spread <= 0.978%; call OTM by >= 0.424% of spot. First qualifying
           # contract per day. Rules X, Y (Rule D) and R stay recorded.
@@ -114,4 +124,18 @@ jobs:
             fi
 
             git -C .s3-state push origin HEAD:s3-stock-state
+          fi
+
+      - name: Start the next run if the market day is not over
+        if: success() && (github.event_name == 'schedule' || inputs.mode == 'run')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          day=$(TZ=Asia/Kolkata date +%u)
+          clock=$((10#$(TZ=Asia/Kolkata date +%H%M)))
+
+          if [ "$day" -le 5 ] && [ "$clock" -lt 1615 ]; then
+            gh workflow run stock_s3.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mode=run \
+              || echo 'Could not start the next run; the schedule will do it.'
           fi
