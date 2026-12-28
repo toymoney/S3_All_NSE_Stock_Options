@@ -13,7 +13,8 @@ Files: `stock_s3_bot.py`, `zp_strategy.py`, `.github/workflows/stock_s3.yml`,
 - **WARNING 1 / 2:** stock 0.1% / 0.2% against. Information only: the paper
   trade stays open so both choices can be compared.
 - **Paper summary** around 15:20, 1 lot per alert after estimated charges.
-- **Schedule:** a start is tried every 30 minutes, one run works at a time, and
+- **Schedule:** a start is tried every 30 minutes from 00:41 IST (early runs
+  wait until 08:45), one run works at a time, and
   a finished run starts the next. Offline time is reported on Telegram.
 - Switch off: set `STRATEGY: ''` in the workflow.
 

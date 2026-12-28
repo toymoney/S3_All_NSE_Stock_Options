@@ -3744,6 +3744,26 @@ def session_end(start):
     return min(last, start + timedelta(hours=5, minutes=15))
 
 
+def wait_for_morning(start, end):
+    """Early weekday starts wait quietly until 08:45 IST.
+
+    GitHub often delivers scheduled starts hours late, so they are requested
+    from midnight. Returns False when this run ends before the morning; the
+    workflow then starts the next one.
+    """
+    ready = start.replace(hour=8, minute=45, second=0, microsecond=0)
+
+    if start.weekday() >= 5 or start >= ready:
+        return True
+
+    print(f"Waiting until {min(ready, end):%H:%M} IST", flush=True)
+
+    while now() < min(ready, end):
+        time.sleep(30)
+
+    return end > ready
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -3753,8 +3773,12 @@ def main():
     )
     args = parser.parse_args()
 
-    scanner = Scanner(API())
     start = now()
+
+    if args.mode == "run" and not wait_for_morning(start, session_end(start)):
+        return
+
+    scanner = Scanner(API())
 
     if args.mode == "test":
         scanner.prepare(start)

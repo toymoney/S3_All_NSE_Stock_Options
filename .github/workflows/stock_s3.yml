@@ -14,11 +14,14 @@ on:
           - once
 
   schedule:
-    # Every 30 minutes, 07:37 to 16:07 IST. GitHub often starts these late
-    # or skips some, so there are many chances to start. Only one run works
+    # Every 30 minutes, 00:41 to 16:07 IST. GitHub often starts these hours
+    # late or skips them, so they begin at night. An early run waits quietly
+    # until 08:45 IST. Only one run works
     # at a time; one more waits and takes over as soon as it ends or stops.
     # Runs shown as "Cancelled" were only waiting ones. That is normal.
-    - cron: '7,37 2-10 * * 1-5'
+    - cron: '11,41 19-23 * * 0-4'  # 00:41 to 05:11 IST, Mon-Fri
+    - cron: '11,41 0-1 * * 1-5'    # 05:41 to 07:11 IST
+    - cron: '7,37 2-10 * * 1-5'    # 07:37 to 16:07 IST
     - cron: '47 10 * * 1-5'  # 16:17 IST report recovery
 
 permissions:

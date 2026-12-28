@@ -237,6 +237,20 @@ class SessionTests(unittest.TestCase):
         start = T0.replace(hour=13, minute=0)
         self.assertEqual(bot.session_end(start).strftime("%H:%M"), "16:45")
 
+    def test_early_run_waits_for_morning(self):
+        def run(start):
+            clock = [start]
+            with mock.patch.object(bot, "now", lambda: clock[0]), \
+                    mock.patch.object(bot.time, "sleep", lambda s: clock.__setitem__(
+                        0, clock[0] + timedelta(seconds=s))):
+                ok = bot.wait_for_morning(start, bot.session_end(start))
+            return ok, clock[0].strftime("%H:%M")
+
+        at = lambda h, m: T0.replace(hour=h, minute=m, second=0)
+        self.assertEqual(run(at(1, 0)), (False, "06:15"))
+        self.assertEqual(run(at(6, 16)), (True, "08:45"))
+        self.assertEqual(run(at(10, 0)), (True, "10:00"))
+
     def test_gap_is_reported(self):
         s = bot.Scanner(Api(), tempfile.mkdtemp())
         day = {"date": "2026-12-28"}
