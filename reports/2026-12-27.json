@@ -1,0 +1,61 @@
+{
+  "day": {
+    "date": "2026-12-27",
+    "cursor": 0,
+    "sweeps": 0,
+    "symbols": {},
+    "counts": {},
+    "last_error": null,
+    "universe_count": 217,
+    "filter_policy": "BUY_ATM_ACTIVITY_V7",
+    "filter_settings": {
+      "rule": "D12",
+      "letter": "Z",
+      "side": "CE",
+      "min_target_vs_entry_pct": 7.39,
+      "max_spread_pct": 0.978,
+      "min_call_otm_pct_of_spot": 0.424,
+      "max_target_vs_entry_pct": 12.0,
+      "first_qualifying_contract_signal_per_day": true,
+      "alerts": {
+        "strategy": "Z+ and P",
+        "entry_before_ist": "14:00",
+        "z_plus": {
+          "base_rule": "Z",
+          "max_volume_oi": 3.0,
+          "max_nifty_15m_change_pct": 0.05
+        },
+        "p": {
+          "side": "PE",
+          "max_spread_pct": 1.0,
+          "min_option_move_pct_per_1pct_stock": 20.0,
+          "min_stock_move_to_target_pct": 0.3,
+          "fresh_signal_only": true
+        },
+        "confirm_pct": 0.05,
+        "confirm_minutes": 10,
+        "target_raise_pct_of_entry": 3.0,
+        "warnings_pct": [
+          0.1,
+          0.2
+        ]
+      }
+    },
+    "v5_comparison_settings": {
+      "gap_min_pct": 5.0,
+      "gap_max_exclusive_pct": 7.0,
+      "min_ask_upside_pct": 5.0,
+      "min_abs_delta": 0.5,
+      "max_iv_pct": 28.0,
+      "min_oi_lots": 500.0,
+      "min_volume_lots": 100.0,
+      "max_spread_pct": 1.0,
+      "max_trade_age_s": 40.0,
+      "min_depth_lots": 1.0
+    },
+    "candles_recorded": true,
+    "candles_saved": 25,
+    "candles_failed": 0
+  },
+  "watches": []
+}
