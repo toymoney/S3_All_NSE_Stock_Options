@@ -23301,10 +23301,85 @@
     },
     "2026-12-29": {
       "date": "2026-12-29",
-      "cursor": 0,
+      "cursor": 16,
       "sweeps": 0,
-      "symbols": {},
-      "counts": {},
+      "symbols": {
+        "360ONE": {
+          "checked_at": "2026-12-29T09:20:12.597172+05:30",
+          "status": "chain_received"
+        },
+        "ABB": {
+          "checked_at": "2026-12-29T09:20:17.726102+05:30",
+          "status": "chain_received"
+        },
+        "ABCAPITAL": {
+          "checked_at": "2026-12-29T09:20:22.836434+05:30",
+          "status": "chain_received"
+        },
+        "ACUTAAS": {
+          "checked_at": "2026-12-29T09:20:26.774042+05:30",
+          "status": "chain_received"
+        },
+        "ADANIENSOL": {
+          "checked_at": "2026-12-29T09:20:30.709900+05:30",
+          "status": "chain_received"
+        },
+        "ADANIENT": {
+          "checked_at": "2026-12-29T09:20:35.806602+05:30",
+          "status": "chain_received"
+        },
+        "ADANIGREEN": {
+          "checked_at": "2026-12-29T09:20:40.925793+05:30",
+          "status": "chain_received"
+        },
+        "ADANIPORTS": {
+          "checked_at": "2026-12-29T09:20:46.047002+05:30",
+          "status": "chain_received"
+        },
+        "ADANIPOWER": {
+          "checked_at": "2026-12-29T09:20:51.157951+05:30",
+          "status": "chain_received"
+        },
+        "ALKEM": {
+          "checked_at": "2026-12-29T09:20:56.268201+05:30",
+          "status": "chain_received"
+        },
+        "AMBER": {
+          "checked_at": "2026-12-29T09:21:00.196329+05:30",
+          "status": "chain_received"
+        },
+        "AMBUJACEM": {
+          "checked_at": "2026-12-29T09:21:05.319223+05:30",
+          "status": "chain_received"
+        },
+        "ANANDRATHI": {
+          "checked_at": "2026-12-29T09:21:09.243336+05:30",
+          "status": "chain_received"
+        },
+        "ANGELONE": {
+          "checked_at": "2026-12-29T09:21:14.371786+05:30",
+          "status": "chain_received"
+        },
+        "APARINDS": {
+          "checked_at": "2026-12-29T09:21:19.479378+05:30",
+          "status": "chain_received"
+        },
+        "APLAPOLLO": {
+          "checked_at": "2026-12-29T09:21:23.412351+05:30",
+          "status": "chain_received"
+        }
+      },
+      "counts": {
+        "context_polls": 2,
+        "chains_received": 16,
+        "stale_option_or_missing_quote": 50,
+        "insufficient_peer_iv": 7,
+        "non_atm_excluded": 37,
+        "no_liquid_contracts": 6,
+        "liquidity": 3,
+        "gap_below_threshold": 2,
+        "sell_direction_excluded": 1
+      },
       "last_error": null,
       "universe_count": 217,
       "filter_policy": "BUY_ATM_ACTIVITY_V7",
@@ -23354,7 +23429,10 @@
         "min_depth_lots": 1.0
       },
       "strategy_on": true,
-      "last_tick": "2026-12-29T09:16:20.388242+05:30"
+      "last_tick": "2026-12-29T09:21:22.612165+05:30",
+      "recorded_events": 12,
+      "sweep_started": "2026-12-29T09:20:11.176766+05:30",
+      "observed_rows": 69
     }
   },
   "watches": [
