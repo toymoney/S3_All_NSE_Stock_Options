@@ -25229,7 +25229,7 @@
     },
     "2026-12-31": {
       "date": "2026-12-31",
-      "cursor": 49,
+      "cursor": 50,
       "sweeps": 5,
       "symbols": {
         "360ONE": {
@@ -25429,7 +25429,7 @@
           "status": "chain_received"
         },
         "COFORGE": {
-          "checked_at": "2026-12-31T10:51:20.533399+05:30",
+          "checked_at": "2026-12-31T11:14:46.216978+05:30",
           "status": "chain_received"
         },
         "COLPAL": {
@@ -26131,11 +26131,11 @@
       },
       "counts": {
         "context_polls": 110,
-        "chains_received": 1169,
-        "stale_option_or_missing_quote": 4646,
-        "non_atm_excluded": 5082,
+        "chains_received": 1170,
+        "stale_option_or_missing_quote": 4650,
+        "non_atm_excluded": 5086,
         "liquidity": 72,
-        "insufficient_peer_iv": 601,
+        "insufficient_peer_iv": 602,
         "gap_below_threshold": 449,
         "sell_direction_excluded": 506,
         "no_liquid_contracts": 20,
@@ -26143,7 +26143,7 @@
         "gap_above_band": 4,
         "atm_shift_during_request": 6,
         "new_alerts": 3,
-        "existing_open_stock_watch": 3
+        "existing_open_stock_watch": 4
       },
       "last_error": null,
       "universe_count": 224,
@@ -26194,10 +26194,10 @@
         "min_depth_lots": 1.0
       },
       "strategy_on": true,
-      "last_tick": "2026-12-31T11:14:33.960915+05:30",
-      "recorded_events": 4225,
+      "last_tick": "2026-12-31T11:14:43.157153+05:30",
+      "recorded_events": 4227,
       "sweep_started": "2026-12-31T11:09:29.325147+05:30",
-      "observed_rows": 7420,
+      "observed_rows": 7426,
       "last_sweep_finished": "2026-12-31T11:09:29.325141+05:30",
       "last_sweep_seconds": 1395
     }
@@ -561902,7 +561902,7 @@
       "last_price": 153.7,
       "last_observed_at": "2026-12-31T10:44:17.082855+05:30",
       "checked_until": "2026-12-31T10:42:00+05:30",
-      "last_candle_attempt": "2026-12-31T11:09:37.621822+05:30",
+      "last_candle_attempt": "2026-12-31T11:14:44.204853+05:30",
       "hit_time": "2026-12-31T10:44:17.082855+05:30",
       "hit_price": 153.7,
       "hit_evidence": "fresh polled LTP",
@@ -561988,7 +561988,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-31T11:08:00+05:30",
+      "recorded_candle_until": "2026-12-31T11:13:00+05:30",
       "sampled_ltp_max_return_pct": 10.845070422535219,
       "sampled_ltp_min_return_pct": -20.4225352112676,
       "fixed_5pct_ltp_touch": {
