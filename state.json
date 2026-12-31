@@ -25229,8 +25229,8 @@
     },
     "2026-12-31": {
       "date": "2026-12-31",
-      "cursor": 223,
-      "sweeps": 4,
+      "cursor": 0,
+      "sweeps": 5,
       "symbols": {
         "360ONE": {
           "checked_at": "2026-12-31T10:46:21.437746+05:30",
@@ -26125,17 +26125,17 @@
           "status": "chain_received"
         },
         "ZYDUSLIFE": {
-          "checked_at": "2026-12-31T10:46:13.179969+05:30",
+          "checked_at": "2026-12-31T11:09:28.144907+05:30",
           "status": "chain_received"
         }
       },
       "counts": {
         "context_polls": 105,
-        "chains_received": 1119,
-        "stale_option_or_missing_quote": 4406,
-        "non_atm_excluded": 4883,
+        "chains_received": 1120,
+        "stale_option_or_missing_quote": 4412,
+        "non_atm_excluded": 4886,
         "liquidity": 72,
-        "insufficient_peer_iv": 579,
+        "insufficient_peer_iv": 580,
         "gap_below_threshold": 429,
         "sell_direction_excluded": 490,
         "no_liquid_contracts": 20,
@@ -26194,12 +26194,12 @@
         "min_depth_lots": 1.0
       },
       "strategy_on": true,
-      "last_tick": "2026-12-31T11:08:53.274498+05:30",
-      "recorded_events": 3966,
-      "sweep_started": "2026-12-31T10:46:14.365298+05:30",
-      "observed_rows": 7121,
-      "last_sweep_finished": "2026-12-31T10:46:14.365293+05:30",
-      "last_sweep_seconds": 1369
+      "last_tick": "2026-12-31T11:09:23.890669+05:30",
+      "recorded_events": 3968,
+      "sweep_started": "2026-12-31T11:09:29.325147+05:30",
+      "observed_rows": 7126,
+      "last_sweep_finished": "2026-12-31T11:09:29.325141+05:30",
+      "last_sweep_seconds": 1395
     }
   },
   "watches": [
@@ -563734,7 +563734,7 @@
       "last_price": 34.65,
       "last_observed_at": "2026-12-31T09:50:38.463166+05:30",
       "checked_until": "2026-12-31T09:46:43.336960+05:30",
-      "last_candle_attempt": "2026-12-31T11:03:59.206232+05:30",
+      "last_candle_attempt": "2026-12-31T11:09:26.675788+05:30",
       "hit_time": "2026-12-31T09:50:38.463166+05:30",
       "hit_price": 34.65,
       "hit_evidence": "fresh polled LTP",
@@ -563833,7 +563833,7 @@
         }
       },
       "candle_error": false,
-      "recorded_candle_until": "2026-12-31T11:02:00+05:30",
+      "recorded_candle_until": "2026-12-31T11:08:00+05:30",
       "sampled_ltp_max_return_pct": 12.658227848101266,
       "sampled_ltp_min_return_pct": -25.158227848101276,
       "fixed_5pct_ltp_touch": {
@@ -564354,10 +564354,10 @@
           "t": "2026-12-31T10:02:25.139017+05:30",
           "price": 121.1
         },
-        "bars_until": "2026-12-31T11:05:00+05:30",
-        "last_candle_try": "2026-12-31T11:06:50.057813+05:30",
+        "bars_until": "2026-12-31T11:08:00+05:30",
+        "last_candle_try": "2026-12-31T11:09:24.529461+05:30",
         "confirm_checked": "09:50",
-        "last_close": 117.0
+        "last_close": 116.8
       },
       "candle_error": false,
       "recorded_candle_until": "2026-12-31T11:04:00+05:30",
@@ -574499,6 +574499,11 @@
     {
       "id": "confirm-4653a8388c7cd8ef:0",
       "text": "CONFIRMED: HCLTECH 1420 CE moving in your favour (+0.15%)\nNEW TARGET 48.33 (was 47.05) | STOPLOSS 36.20 stays\nOption now 43.00 | HCLTECH 1415.40, was 1413.30 at alert\n10:35:13 IST | ID 4653a8388c7cd8ef\n",
+      "sent": true
+    },
+    {
+      "id": "error-2026123111-1:0",
+      "text": "S3 stock scanner issue: Cannot checkpoint state; check Actions write permission\n",
       "sent": true
     }
   ]
