@@ -26205,6 +26205,63 @@
       "candles_saved": 67,
       "candles_failed": 0,
       "reported": true
+    },
+    "2027-01-01": {
+      "date": "2027-01-01",
+      "cursor": 0,
+      "sweeps": 0,
+      "symbols": {},
+      "counts": {},
+      "last_error": null,
+      "universe_count": 224,
+      "filter_policy": "BUY_ATM_ACTIVITY_V7",
+      "filter_settings": {
+        "rule": "D12",
+        "letter": "Z",
+        "side": "CE",
+        "min_target_vs_entry_pct": 7.39,
+        "max_spread_pct": 0.978,
+        "min_call_otm_pct_of_spot": 0.424,
+        "max_target_vs_entry_pct": 12.0,
+        "first_qualifying_contract_signal_per_day": true,
+        "alerts": {
+          "strategy": "Z+ and P",
+          "entry_before_ist": "14:00",
+          "z_plus": {
+            "base_rule": "Z",
+            "max_volume_oi": 3.0,
+            "max_nifty_15m_change_pct": 0.05
+          },
+          "p": {
+            "side": "PE",
+            "max_spread_pct": 1.0,
+            "min_option_move_pct_per_1pct_stock": 20.0,
+            "min_stock_move_to_target_pct": 0.3,
+            "fresh_signal_only": true
+          },
+          "confirm_pct": 0.05,
+          "confirm_minutes": 10,
+          "target_raise_pct_of_entry": 3.0,
+          "warnings_pct": [
+            0.1,
+            0.2
+          ]
+        }
+      },
+      "v5_comparison_settings": {
+        "gap_min_pct": 5.0,
+        "gap_max_exclusive_pct": 7.0,
+        "min_ask_upside_pct": 5.0,
+        "min_abs_delta": 0.5,
+        "max_iv_pct": 28.0,
+        "min_oi_lots": 500.0,
+        "min_volume_lots": 100.0,
+        "max_spread_pct": 1.0,
+        "max_trade_age_s": 40.0,
+        "min_depth_lots": 1.0
+      },
+      "strategy_on": true,
+      "last_tick": "2027-01-01T08:45:23.518239+05:30"
     }
   },
   "watches": [
@@ -579742,6 +579799,11 @@
     {
       "id": "report-2026-12-31:7",
       "text": "Rule values: OI 653 lots | last trade 16.1s ago | vol/OI 2.21 | depth 2 lots | gamma 0.00070; last observed \u20b9190.90 at 15:45:00; gap +10.1%\nSILENT | T\u2713 D\u2713 O\u2717 A\u2717 V\u2713 G\u2713 E\u2713 I\u2713 P\u2717 S\u2713 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 7/15 rules passed | INDHOTEL 920 PE (2027-01-25) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b921.35; fixed target \u20b922.49\nRule values: OI 170 lots | last trade 84.1s ago | vol/OI 2.82 | depth 3 lots | gamma 0.00660; last observed \u20b919.60 at 15:45:00; gap +12.9%\nSILENT | T\u2713 D\u2717 O\u2713 A\u2717 V\u2713 G\u2717 E\u2713 I\u2713 P\u2717 S\u2713 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 6/15 rules passed | HEROMOTOCO 5300 PE (2027-01-25) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b9122.85; fixed target \u20b9131.98\nRule values: OI 775 lots | last trade 20.9s ago | vol/OI 1.04 | depth 1 lots | gamma 0.00100; last observed \u20b9116.00 at 15:45:00; gap +12.1%\nSILENT | T\u2713 D\u2717 O\u2713 A\u2713 V\u2713 G\u2717 E\u2713 I\u2713 P\u2717 S\u2713 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 7/15 rules passed | HINDUNILVR 2120 PE (2027-01-25) | UP | VALUE_REACHED\nReference \u20b938.50; fixed target \u20b940.76\nRule values: OI 554 lots | last trade 6.5s ago | vol/OI 1.10 | depth 1 lots | gamma 0.00360; touch \u20b941.05 at 14:43:15 IST (fresh polled LTP)\nSILENT | T\u2713 D\u2717 O\u2713 A\u2717 V\u2717 G\u2717 E\u2713 I\u2713 P\u2717 S\u2713 Q\u2717 R\u2713 X\u2713 Y\u2717 Z\u2717 | 7/15 rules passed | ICICIBANK 1620 PE (2027-01-25) | UP | VALUE_REACHED\nReference \u20b926.85; fixed target \u20b928.42\nRule values: OI 853 lots | last trade 22.8s ago | vol/OI 3.28 | depth 1 lots | gamma 0.00460; touch \u20b928.42 at 14:58:00 IST (completed 1m candle high/low; time is candle end); touching-candle close \u20b928.15\nSILENT | T\u2713 D\u2717 O\u2713 A\u2717 V\u2713 G\u2713 E\u2713 I\u2713 P\u2717 S\u2713 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 7/15 rules passed | INDUSTOWER 360 PE (2027-01-25) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b97.80; fixed target \u20b98.40\nRule values: OI 950 lots | last trade 97.2s ago | vol/OI 0.55 | depth 2 lots | gamma 0.01780; last observed \u20b98.05 at 15:45:00; gap +4.2%\nSILENT | T\u2713 D\u2717 O\u2717 A\u2717 V\u2713 G\u2717 E\u2713 I\u2717 P\u2717 S\u2717 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 3/15 rules passed | COFORGE 2280 CE (2027-01-25) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b974.50; fixed target \u20b986.76\nRule values: OI 162 lots | last trade 14.2s ago | vol/OI 2.02 | depth 2 lots | gamma 0.00190; last observed \u20b977.70 at 15:45:00; gap +10.4%\nSILENT | T\u2713 D\u2717 O\u2717 A\u2717 V\u2713 G\u2717 E\u2713 I\u2717 P\u2717 S\u2717 Q\u2717 R\u2717 X\u2717 Y\u2717 Z\u2717 | 3/15 rules passed | HYUNDAI 1820 CE (2027-01-25) | UP | NO_TOUCH_IN_MONITORED_BARS\nReference \u20b957.00; fixed target \u20b962.81\nRule values: OI 209 lots | last trade 46.2s ago | vol/OI 1.36 | depth 1 lots | gamma 0.00270; last observed \u20b957.00 at 15:45:00; gap +9.2%\n\nWHY CONTRACTS WERE SKIPPED (checks, not unique contracts)\natm_shift_during_request: 22\nchains_received: 3312\ncontext_polls: 365\nexisting_open_stock_watch: 21\ngap_above_band: 14\ngap_below_threshold: 1165\ninsufficient_peer_iv: 1664\nliquidity: 141\nnew_alerts: 3\nnew_silent_records: 49\nno_liquid_contracts: 49\nnon_atm_excluded: 12953\nsell_direction_excluded: 1276\nstale_option_or_missing_quote: 14996\n",
+      "sent": true
+    },
+    {
+      "id": "online-BUY_ATM_ACTIVITY_V7-2027-01-01:0",
+      "text": "S3 STOCK OPTIONS ONLINE | 2027-01-01\nAlerts: Z+ (calls) and P (puts), 09:20 to 14:00. PAPER TEST.\nStocks scanned: 224\nBUY 1 lot at the alert | STOPLOSS 15% | EXIT in 90 minutes\nCONFIRMED = target raised 3%\nWARNING 1 = stock 0.1% against you\nWARNING 2 = stock 0.2% against you\nWarnings are information. The plan is to hold with the stoploss.\nPaper summary around 15:20.\n",
       "sent": true
     }
   ]
