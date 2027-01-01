@@ -26208,10 +26208,74 @@
     },
     "2027-01-01": {
       "date": "2027-01-01",
-      "cursor": 0,
+      "cursor": 13,
       "sweeps": 0,
-      "symbols": {},
-      "counts": {},
+      "symbols": {
+        "360ONE": {
+          "checked_at": "2027-01-01T09:20:09.621177+05:30",
+          "status": "chain_received"
+        },
+        "ABB": {
+          "checked_at": "2027-01-01T09:20:15.103691+05:30",
+          "status": "chain_received"
+        },
+        "ABCAPITAL": {
+          "checked_at": "2027-01-01T09:20:20.114087+05:30",
+          "status": "chain_received"
+        },
+        "ACUTAAS": {
+          "checked_at": "2027-01-01T09:20:25.063642+05:30",
+          "status": "chain_received"
+        },
+        "ADANIENSOL": {
+          "checked_at": "2027-01-01T09:20:28.857630+05:30",
+          "status": "chain_received"
+        },
+        "ADANIENT": {
+          "checked_at": "2027-01-01T09:20:33.809334+05:30",
+          "status": "chain_received"
+        },
+        "ADANIGREEN": {
+          "checked_at": "2027-01-01T09:20:38.727476+05:30",
+          "status": "chain_received"
+        },
+        "ADANIPORTS": {
+          "checked_at": "2027-01-01T09:20:43.636788+05:30",
+          "status": "chain_received"
+        },
+        "ADANIPOWER": {
+          "checked_at": "2027-01-01T09:20:48.532267+05:30",
+          "status": "chain_received"
+        },
+        "ALKEM": {
+          "checked_at": "2027-01-01T09:20:53.521114+05:30",
+          "status": "chain_received"
+        },
+        "AMBER": {
+          "checked_at": "2027-01-01T09:20:57.279157+05:30",
+          "status": "chain_received"
+        },
+        "AMBUJACEM": {
+          "checked_at": "2027-01-01T09:21:02.261755+05:30",
+          "status": "chain_received"
+        },
+        "ANANDRATHI": {
+          "checked_at": "2027-01-01T09:21:07.214488+05:30",
+          "status": "chain_received"
+        }
+      },
+      "counts": {
+        "context_polls": 1,
+        "chains_received": 13,
+        "stale_option_or_missing_quote": 44,
+        "insufficient_peer_iv": 5,
+        "liquidity": 4,
+        "non_atm_excluded": 41,
+        "atm_shift_during_request": 1,
+        "no_liquid_contracts": 2,
+        "gap_below_threshold": 4,
+        "sell_direction_excluded": 2
+      },
       "last_error": null,
       "universe_count": 224,
       "filter_policy": "BUY_ATM_ACTIVITY_V7",
@@ -26261,7 +26325,10 @@
         "min_depth_lots": 1.0
       },
       "strategy_on": true,
-      "last_tick": "2027-01-01T09:16:03.315599+05:30"
+      "last_tick": "2027-01-01T09:21:06.439357+05:30",
+      "recorded_events": 12,
+      "sweep_started": "2027-01-01T09:20:08.190940+05:30",
+      "observed_rows": 67
     }
   },
   "watches": [
